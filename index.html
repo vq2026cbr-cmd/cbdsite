@@ -201,7 +201,7 @@
       <div class="vq-band" aria-hidden="true" style="margin-top: 120px"><div class="vq-band-track"><sc-for list="{{ bandItems }}" as="t" hint-placeholder-count="8"><span>{{ t }}</span><i></i></sc-for></div></div>
       <div style="background: #0b0b0b; color: #ffffff">
         <div style="max-width: 1400px; margin: 0 auto; padding: 100px 32px 120px">
-          <h2 style="font-size: clamp(34px, 4.4vw, 60px); font-weight: 700; line-height: 1.2; margin: 0 0 56px">ジャンルから選ぶ</h2>
+          <h2 style="font-size: clamp(34px, 4.4vw, 60px); font-weight: 700; line-height: 1.2; margin: 0 0 56px">カテゴリから選ぶ</h2>
           <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 300px), 1fr)); gap: 28px">
             <sc-for list="{{ genreTiles }}" as="g" hint-placeholder-count="4">
               <button type="button" onClick="{{ g.open }}" style="position: relative; border: none; padding: 0; cursor: pointer; font-family: inherit; aspect-ratio: 1 / 1; border-radius: 12px; overflow: hidden; background-color: #c9c6c1; background-image: url('{{ g.img }}'); background-size: cover; background-position: center; color: #ffffff; transition: transform 300ms" style-hover="transform:translateY(-2px)">
