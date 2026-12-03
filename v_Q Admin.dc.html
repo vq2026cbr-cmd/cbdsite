@@ -489,6 +489,21 @@
                 </sc-for>
               </div>
             </div>
+            <div style="background: #ffffff; border: 1px solid #e0e2e6; border-radius: 4px; padding: 18px">
+              <div style="font-size: 13px; font-weight: 700; margin-bottom: 4px">注文確認メール（EmailJS）</div>
+              <div style="font-size: 11.5px; color: #6b7280; line-height: 1.8; margin-bottom: 16px">ご注文時に、注文内容とお支払い方法をお客様へメールで送ります（文章のみ）。領収書はお客様がマイページの注文履歴から、入金確認後にダウンロードします。</div>
+              <div style="display: flex; flex-direction: column; gap: 12px">
+                <label style="display: flex; gap: 8px; align-items: center; font-size: 12px; cursor: pointer"><input type="checkbox" checked="{{ mailOn }}" onChange="{{ setMailOn }}" /> 注文確認メールを送る</label>
+                <label style="display: block"><span style="display: block; font-size: 11px; font-weight: 500; color: #4b5563; margin-bottom: 6px">Service ID</span><input type="text" value="{{ mailService }}" onChange="{{ setMailService }}" placeholder="service_xxxxxxx" style="width: 100%; box-sizing: border-box; border: 1px solid #d3d6db; border-radius: 3px; padding: 8px 10px; font-size: 12px; font-family: 'Roboto Mono', monospace" /></label>
+                <label style="display: block"><span style="display: block; font-size: 11px; font-weight: 500; color: #4b5563; margin-bottom: 6px">Template ID</span><input type="text" value="{{ mailTemplate }}" onChange="{{ setMailTemplate }}" placeholder="template_xxxxxxx" style="width: 100%; box-sizing: border-box; border: 1px solid #d3d6db; border-radius: 3px; padding: 8px 10px; font-size: 12px; font-family: 'Roboto Mono', monospace" /></label>
+                <label style="display: block"><span style="display: block; font-size: 11px; font-weight: 500; color: #4b5563; margin-bottom: 6px">Public Key</span><input type="text" value="{{ mailKey }}" onChange="{{ setMailKey }}" placeholder="xxxxxxxxxxxxxxxx" style="width: 100%; box-sizing: border-box; border: 1px solid #d3d6db; border-radius: 3px; padding: 8px 10px; font-size: 12px; font-family: 'Roboto Mono', monospace" /></label>
+                <div style="display: flex; gap: 8px; flex-wrap: wrap">
+                  <button type="button" onClick="{{ saveMail }}" style="border: none; background: #16181c; color: #ffffff; padding: 9px 16px; font-size: 12px; font-weight: 700; border-radius: 3px; cursor: pointer" style-hover="background:#1a6b3c">メール設定を保存</button>
+                  <button type="button" onClick="{{ testMail }}" style="border: 1px solid #1a6b3c; background: #ffffff; color: #1a6b3c; padding: 8px 14px; font-size: 12px; font-weight: 700; border-radius: 3px; cursor: pointer">{{ testMailLabel }}</button>
+                </div>
+                <sc-if value="{{ hasMailMsg }}" hint-placeholder-val="{{ false }}"><div style="font-size: 12px; line-height: 1.7; color: {{ mailMsgFg }}">{{ mailMsg }}</div></sc-if>
+              </div>
+            </div>
             <button type="button" onClick="{{ saveShipCfg }}" style="border: none; background: #16181c; color: #ffffff; padding: 12px 18px; font-size: 12.5px; font-weight: 700; border-radius: 3px; cursor: pointer" style-hover="background:#1a6b3c">{{ shipSaveLabel }}</button>
             <div style="background: #fff9e8; border: 1px solid #ecd9a0; border-radius: 4px; padding: 14px 16px; font-size: 12px; line-height: 1.9; color: #6b5a25">
               <b>出荷の流れ</b><br />
@@ -672,6 +687,27 @@ const SHIP_DEFAULT = {
   billingCode: '', billingClass: '', freightNo: '01', slipType: '0', itemName: 'リキッド', handling: '',
   issuerName: 'V_Q Store', issuerPerson: '高木 三暉', issuerEmail: '', invoiceNo: ''
 };
+
+// 注文確認メール（EmailJS・無料枠）— 設定は管理画面「出荷・帳票設定」→ Firestore settings/store.mail
+const sendMailJS = (cfg, params) => {
+  if (!cfg || !cfg.enabled || !cfg.serviceId || !cfg.templateId || !cfg.publicKey) return Promise.resolve(false);
+  return fetch('https://api.emailjs.com/api/v1.0/email/send', { method: 'POST', headers: { 'Content-Type': 'application/json' },
+    body: JSON.stringify({ service_id: cfg.serviceId, template_id: cfg.templateId, user_id: cfg.publicKey, template_params: params }) })
+    .then(r => { if (!r.ok) return r.text().then(t => { throw new Error(t || ('HTTP ' + r.status)); }); return true; });
+};
+const orderMailParams = (o, st, shop) => {
+  const bank = (st && st.bankAccount) || {}, days = (st && st.bankPayDays) || 7;
+  const items = (o.lines || []).map(l => '・' + l.name + ' × ' + l.qty + '　¥' + Number((l.price || 0) * l.qty).toLocaleString('ja-JP')).join('\n');
+  const payInfo = o.pay === 'paypay'
+    ? 'お支払い方法：PayPay\n決済ページからお支払いを完了してください。お支払い確認後に発送準備を開始します。'
+    : 'お支払い方法：銀行振込\n以下の口座へ、ご注文から' + days + '日以内にお振込みください。\n'
+      + (bank.bank ? [bank.bank, (bank.branch || '') + (bank.branchNo ? '（店番号 ' + bank.branchNo + '）' : ''), ((bank.type || '') + ' ' + (bank.number || '')).trim(), bank.holder ? '口座名義：' + bank.holder : ''].filter(x => x && x.trim()).join('\n') : '振込先口座は、ご注文完了画面でご確認ください。')
+      + '\n※振込名義の先頭に注文番号（' + o.no + '）をご入力ください。振込手数料はお客様のご負担となります。';
+  return { to_email: o.email, to_name: o.customer || 'お客様', order_no: o.no, order_date: o.date, items: items,
+    subtotal: '¥' + Number(o.subtotal || 0).toLocaleString('ja-JP'), shipping: o.shippingFee ? '¥' + Number(o.shippingFee).toLocaleString('ja-JP') : '無料',
+    total: '¥' + Number(o.total || 0).toLocaleString('ja-JP'), pay_info: payInfo, ship_to: o.shipTo || '',
+    mypage_url: shop.url, shop_name: shop.name };
+};
 const STORE_ITEMS = {
   'vq-day': ['v_Q DAY — CITRUS 1.0 mL', 'VQ-DAY-CT10', 4980], 'vq-night': ['v_Q NIGHT — CBX 1.0 mL', 'VQ-NGT-GL10', 4980],
   'vq-chill': ['v_Q CHILL — OG KUSH 1.0 mL', 'VQ-CHL-OG10', 4980], 'vq-focus': ['v_Q FOCUS — LEMON HAZE 1.0 mL', 'VQ-FCS-LH10', 4980],
@@ -706,6 +742,7 @@ const safeImg = u => { if (!u || !/^data:/.test(u)) return u; if (__blobCache[u]
 class Component extends DCLogic {
   state = { auth: false, email: '', pw: '', err: '', page: 'dash', orderFilter: 'ALL',
     orders: [], shipFor: null, shipCarrier: 'ヤマト運輸', shipTrack: '',
+    mail: { enabled: false, serviceId: '', templateId: '', publicKey: '' }, mailMsg: '', mailOk: true, mailBusy: false,
     shipCfg: Object.assign({}, SHIP_DEFAULT), shipSaved: false, b2Msg: '', b2Ok: true,
     refundFor: null, rf: { amount: '', reason: '', restock: true },
     nc: { open: false, label: '', note: '', msg: '', ok: false, busy: false }, localCats: [],
@@ -758,7 +795,7 @@ class Component extends DCLogic {
       this.setState({ products: list.sort((x, y) => (x.sort || 0) - (y.sort || 0)).map(p => ({ id: p.id, name: p.name, sku: p.sku, price: p.price, stock: p.stock, pub: p.published !== false, img: p.img || '', category: p.category || 'cbd', body: p.body || '', specs: p.specs || '', notes: p.notes || '' })) });
     }, e => this.setState({ fireErr: e.code || String(e) }));
     if (this.unSet) this.unSet();
-    this.unSet = F.subscribeSettings(st => { if (st) this.setState({ storeSettings: st }); if (st && st.shipping) this.setState({ shipCfg: Object.assign({}, SHIP_DEFAULT, st.shipping) }); }, e => this.setState({ fireErr: e.code || String(e) }));
+    this.unSet = F.subscribeSettings(st => { if (st) this.setState({ storeSettings: st }); if (st && st.mail && !this.mailDirty) this.setState({ mail: Object.assign({ enabled: false, serviceId: '', templateId: '', publicKey: '' }, st.mail) }); if (st && st.shipping) this.setState({ shipCfg: Object.assign({}, SHIP_DEFAULT, st.shipping) }); }, e => this.setState({ fireErr: e.code || String(e) }));
     if (this.unCoa) this.unCoa();
     this.unCoa = F.subscribeCoa(list => this.setState({ coaList: list.map(c => ({ id: c.id, productId: c.productId, lot: c.lot, lab: c.lab, thc: c.thc, date: c.date,
       fileName: c.fileName || '', chunks: c.chunks || 0, url: null })) }), e => this.setState({ fireErr: e.code || String(e) }));
@@ -805,6 +842,28 @@ class Component extends DCLogic {
     const t = String(o.shipTo || ''), m = /(〒?\d{3}-?\d{4})/.exec(t);
     if (!m) return { name: o.customer || '', zip: '', addr: t, tel: '' };
     return { name: t.slice(0, m.index).trim() || o.customer || '', zip: m[1], addr: t.slice(m.index + m[1].length).trim(), tel: '' };
+  }
+  mailSet(k, v) { this.mailDirty = true; this.setState(s => ({ mail: Object.assign({}, s.mail, { [k]: v }), mailMsg: '' })); }
+  saveMail() {
+    const m = this.state.mail, F = window.VQFire;
+    const data = { enabled: !!m.enabled, serviceId: String(m.serviceId || '').trim(), templateId: String(m.templateId || '').trim(), publicKey: String(m.publicKey || '').trim() };
+    if (data.enabled && (!data.serviceId || !data.templateId || !data.publicKey)) return this.setState({ mailMsg: 'Service ID・Template ID・Public Key をすべて入力してください。', mailOk: false });
+    if (!this.state.fireOn) return this.setState({ mailMsg: 'Firebase に接続していないため保存できません。', mailOk: false });
+    F.saveSettings({ mail: data }).then(() => { this.mailDirty = false; this.setState({ mailMsg: '保存しました。' + (data.enabled ? '次のご注文から確認メールが送られます。' : '（送信はオフです）'), mailOk: true }); })
+      .catch(e => this.setState({ mailMsg: F.msg(e), mailOk: false }));
+  }
+  testMail() {
+    const m = this.state.mail, F = window.VQFire, to = F && F.user && F.user.email;
+    if (this.state.mailBusy) return;
+    if (!to) return this.setState({ mailMsg: '管理者アカウントでログインしてください。', mailOk: false });
+    const cfg = Object.assign({}, m, { enabled: true });
+    const st = this.state.storeSettings || {};
+    const sample = { no: 'VQ-TEST-0001', date: new Date().getFullYear() + '年' + (new Date().getMonth() + 1) + '月' + new Date().getDate() + '日', pay: 'bank', email: to, customer: 'テスト', subtotal: 4980, shippingFee: 550, total: 5530,
+      shipTo: '〒000-0000 テスト住所', lines: [{ name: 'v_Q テスト商品 1.0 mL', qty: 1, price: 4980 }] };
+    this.setState({ mailBusy: true, mailMsg: '' });
+    sendMailJS(cfg, orderMailParams(sample, st, { url: location.origin + location.pathname.replace(/[^/]*$/, ''), name: (st.shipping && st.shipping.issuerName) || 'v_Q' }))
+      .then(ok => this.setState({ mailBusy: false, mailOk: !!ok, mailMsg: ok ? to + ' にテストメールを送りました。届いているか確認してください。' : 'Service ID・Template ID・Public Key を入力してください。' }))
+      .catch(e => this.setState({ mailBusy: false, mailOk: false, mailMsg: '送信できませんでした：' + (e && e.message || e) }));
   }
   receiptHtml(o) {
     const c = this.state.shipCfg, sp = this.shipParts(o), mny = this.orderMoney(o);
@@ -1165,6 +1224,11 @@ class Component extends DCLogic {
       b2Fields: [['senderName', 'ご依頼主名', 'V_Q Store'], ['senderZip', 'ご依頼主 郵便番号', '1500042'], ['senderAddr', 'ご依頼主 住所', '東京都渋谷区…'], ['senderTel', 'ご依頼主 電話番号', '03-0000-0000'],
         ['billingCode', '請求先顧客コード（必須）', '10〜12桁'], ['billingClass', '請求先分類コード（任意）', ''], ['freightNo', '運賃管理番号', '01'], ['itemName', '品名（送り状に印字）', 'リキッド'], ['handling', '荷扱い（任意）', 'ワレ物注意']]
         .map(([k, label, ph]) => ({ label: label, ph: ph, value: s.shipCfg[k] || '', set: e => this.setState({ shipCfg: Object.assign({}, this.state.shipCfg, { [k]: e.target.value }), shipSaved: false }) })),
+      mailOn: !!s.mail.enabled, setMailOn: e => this.mailSet('enabled', e.target.checked),
+      mailService: s.mail.serviceId, mailTemplate: s.mail.templateId, mailKey: s.mail.publicKey,
+      setMailService: e => this.mailSet('serviceId', e.target.value), setMailTemplate: e => this.mailSet('templateId', e.target.value), setMailKey: e => this.mailSet('publicKey', e.target.value),
+      saveMail: () => this.saveMail(), testMail: () => this.testMail(), testMailLabel: s.mailBusy ? '送信中…' : '自分にテスト送信',
+      hasMailMsg: !!s.mailMsg, mailMsg: s.mailMsg, mailMsgFg: s.mailOk ? '#1a6b3c' : '#a32222',
       issuerFields: [['issuerName', '発行者名', 'V_Q Store'], ['issuerPerson', '担当者名', '高木 三暉'], ['issuerEmail', '連絡先メール（任意）', ''], ['invoiceNo', '適格請求書 登録番号（任意）', 'T1234567890123']]
         .map(([k, label, ph]) => ({ label: label, ph: ph, value: s.shipCfg[k] || '', set: e => this.setState({ shipCfg: Object.assign({}, this.state.shipCfg, { [k]: e.target.value }), shipSaved: false }) })),
       slipType: s.shipCfg.slipType || '0', slipOpts: SLIP_TYPES.map(([v, label]) => ({ v: v, label: label })),
