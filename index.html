@@ -1329,7 +1329,9 @@ class Component extends DCLogic {
     this.onFire = e => this.fireAuth(e.detail);
     window.addEventListener('vqfire-auth', this.onFire);
     const fireStart = () => { const F = window.VQFire; if (!F) return;
-      this.unP = F.subscribeProducts(list => { syncProducts(list); this.setState(st => ({ cart: st.cart.filter(l => { const p = byId(l.id); return p && !p.hidden; }) })); this.forceUpdate(); },
+      this.unP = F.subscribeProducts(list => { syncProducts(list); this.setState(st => { const gone = id => { const p = byId(id); return !p || p.hidden; };
+          // 管理画面で削除・非公開にした商品は、カート・お気に入り・表示中の商品ページからも外す
+          return { cart: st.cart.filter(l => !gone(l.id)), favs: (st.favs || []).filter(id => !gone(id)), screen: st.screen === 'detail' && gone(st.pid) ? 'list' : st.screen }; }); this.forceUpdate(); },
         e => { PSTATE.error = e.code || e.message || String(e); console.warn('[VQFire products]', PSTATE.error); this.forceUpdate(); });
       if (this.unCoa) this.unCoa();
       if (F.subscribeCoa) this.unCoa = F.subscribeCoa(list => this.setState({ coa: list }), e => console.warn('[VQFire coa]', e.code || e));
@@ -1602,7 +1604,7 @@ class Component extends DCLogic {
     const threshold = this.shipRule().th;
     const authed = !!(s.user || s.admin);
     const gate = (this.props.ageGate ?? true) && !s.verified && !s.declined && !authed;
-    const p = MASTER.find(x => x.id === s.pid) || null;
+    const p = MASTER.find(x => x.id === s.pid && !x.hidden) || null;
     const shown = g => g.key === 'ALL' || PRODUCTS.some(x => inGroup(x, g.key));
     const hk = GROUPS.some(g => g.key === s.homeTab) ? s.homeTab : 'ALL';
     const fk = GROUPS.some(g => g.key === s.filter) ? s.filter : 'ALL';

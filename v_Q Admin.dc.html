@@ -984,7 +984,11 @@ class Component extends DCLogic {
   }
   removeProduct(p) {
     if (this.state.delFor !== p.id) return this.setState({ delFor: p.id });
-    if (this.state.fireOn) window.VQFire.deleteProduct(p.id).catch(e => this.setState({ fireErr: e.code || String(e) }));
+    if (this.state.fireOn) {
+      window.VQFire.deleteProduct(p.id).catch(e => this.setState({ fireErr: e.code || String(e) }));
+      // その商品のCOA（分析書）も一緒に削除
+      this.state.coaList.filter(c => c.productId === p.id && !String(c.id).startsWith('demo-')).forEach(c => window.VQFire.deleteCoa(c.id).catch(() => {}));
+    }
     else this.setState(s => ({ products: s.products.filter(x => x.id !== p.id) }));
     this.setState({ delFor: null });
   }
