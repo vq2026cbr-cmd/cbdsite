@@ -219,16 +219,36 @@
 
       <sc-if value="{{ isProducts }}" hint-placeholder-val="{{ false }}">
         <div>
+          <div style="display: flex; justify-content: flex-end; margin-bottom: 10px">
+            <button type="button" onClick="{{ toggleNewCatList }}" style="border: 1px solid #1a6b3c; background: #ffffff; color: #1a6b3c; padding: 8px 14px; font-size: 12px; font-weight: 700; border-radius: 3px; cursor: pointer; white-space: nowrap" style-hover="background:#e8f3ec">{{ newCatBtnList }}</button>
+          </div>
+          <sc-if value="{{ newCatOpenList }}" hint-placeholder-val="{{ false }}">
+            <div style="margin-bottom: 14px; background: #ffffff; border: 1px solid #e0e2e6; border-radius: 4px; padding: 14px; display: flex; flex-wrap: wrap; gap: 12px; align-items: flex-end">
+              <label style="display: block"><span style="display: block; font-size: 11px; font-weight: 500; color: #4b5563; margin-bottom: 6px">新しいカテゴリ名</span><input type="text" value="{{ newCatLabel }}" onChange="{{ setNewCatLabel }}" placeholder="例：RELAX" style="width: 180px; box-sizing: border-box; border: 1px solid #d3d6db; border-radius: 3px; padding: 8px 10px; font-size: 12px" /></label>
+              <label style="display: block; flex: 1 1 240px; min-width: 0"><span style="display: block; font-size: 11px; font-weight: 500; color: #4b5563; margin-bottom: 6px">説明（任意・ストアの一覧に表示）</span><input type="text" value="{{ newCatNote }}" onChange="{{ setNewCatNote }}" placeholder="例：くつろぎの時間に合わせた配合。" style="width: 100%; box-sizing: border-box; border: 1px solid #d3d6db; border-radius: 3px; padding: 8px 10px; font-size: 12px" /></label>
+              <button type="button" onClick="{{ addCategory }}" style="border: none; background: #1a6b3c; color: #ffffff; padding: 9px 16px; font-size: 12px; font-weight: 700; border-radius: 3px; cursor: pointer">{{ addCatLabel }}</button>
+              <sc-if value="{{ hasCustomCats }}" hint-placeholder-val="{{ true }}">
+                <div style="flex-basis: 100%; display: flex; flex-wrap: wrap; gap: 6px; align-items: center; font-size: 11px; color: #4b5563">
+                  <span>追加したカテゴリ：</span>
+                  <sc-for list="{{ customCats }}" as="c" hint-placeholder-count="2"><span style="display: inline-flex; align-items: center; gap: 4px; background: #ffffff; border: 1px solid #d3d6db; border-radius: 12px; padding: 3px 4px 3px 10px; font-size: 11px; color: #16181c">{{ c.label }}<span style="color: #4b5563">（{{ c.count }}）</span><button type="button" onClick="{{ c.remove }}" aria-label="{{ c.removeAria }}" style="border: none; background: transparent; color: #a32222; width: 22px; height: 22px; border-radius: 50%; cursor: pointer; font-size: 13px; line-height: 1">×</button></span></sc-for>
+                </div>
+              </sc-if>
+              <sc-if value="{{ hasCatMsg }}" hint-placeholder-val="{{ false }}"><div style="flex-basis: 100%; font-size: 12px; color: {{ catMsgFg }}">{{ catMsg }}</div></sc-if>
+            </div>
+          </sc-if>
           <div style="background: #ffffff; border: 1px solid #e0e2e6; border-radius: 4px; overflow-x: auto; margin-bottom: 14px">
-            <div style="min-width: 940px">
-              <div style="display: grid; grid-template-columns: 52px minmax(0, 1fr) 140px 108px 88px 84px 220px; gap: 12px; padding: 11px 16px; border-bottom: 1px solid #e0e2e6; background: #f7f8f9; font-size: 11px; font-weight: 700; color: #4b5563">
-                <span></span><span>商品名</span><span>SKU</span><span>価格（税込）</span><span>在庫</span><span>公開</span><span>操作</span>
+            <div style="min-width: 1080px">
+              <div style="display: grid; grid-template-columns: 52px minmax(0, 1fr) 140px 130px 108px 88px 84px 220px; gap: 12px; padding: 11px 16px; border-bottom: 1px solid #e0e2e6; background: #f7f8f9; font-size: 11px; font-weight: 700; color: #4b5563">
+                <span></span><span>商品名</span><span>SKU</span><span>カテゴリ</span><span>価格（税込）</span><span>在庫</span><span>公開</span><span>操作</span>
               </div>
               <sc-for list="{{ productRows }}" as="p" hint-placeholder-count="5">
-                <div style="display: grid; grid-template-columns: 52px minmax(0, 1fr) 140px 108px 88px 84px 220px; gap: 12px; padding: 11px 16px; border-bottom: 1px solid #eceef1; background: {{ p.rowBg }}; font-size: 12px; align-items: center">
+                <div style="display: grid; grid-template-columns: 52px minmax(0, 1fr) 140px 130px 108px 88px 84px 220px; gap: 12px; padding: 11px 16px; border-bottom: 1px solid #eceef1; background: {{ p.rowBg }}; font-size: 12px; align-items: center">
                   <span style="width: 40px; height: 40px; background: #eceef1 url({{ p.imgUrl }}) center/cover no-repeat; border-radius: 2px; display: block"></span>
                   <input type="text" value="{{ p.name }}" onChange="{{ p.setName }}" style="width: 100%; box-sizing: border-box; border: 1px solid #d3d6db; border-radius: 3px; padding: 7px 9px; font-size: 12px" />
                   <input type="text" value="{{ p.sku }}" onChange="{{ p.setSku }}" style="width: 100%; box-sizing: border-box; border: 1px solid #d3d6db; border-radius: 3px; padding: 7px 9px; font-family: 'Roboto Mono', monospace; font-size: 11px; color: #4b5563" />
+                  <select value="{{ p.cat }}" onChange="{{ p.setCat }}" aria-label="{{ p.catAria }}" style="width: 100%; box-sizing: border-box; border: 1px solid #d3d6db; border-radius: 3px; padding: 7px 6px; font-size: 12px; background: #ffffff">
+                    <sc-for list="{{ p.catOpts }}" as="o" hint-placeholder-count="3"><option value="{{ o.key }}">{{ o.label }}</option></sc-for>
+                  </select>
                   <input type="text" value="{{ p.price }}" onChange="{{ p.setPrice }}" style="width: 100%; box-sizing: border-box; border: 1px solid #d3d6db; border-radius: 3px; padding: 7px 9px; font-family: 'Roboto Mono', monospace; font-size: 12px; text-align: right" />
                   <input type="text" value="{{ p.stock }}" onChange="{{ p.setStock }}" style="width: 100%; box-sizing: border-box; border: 1px solid {{ p.stockBd }}; border-radius: 3px; padding: 7px 9px; font-family: 'Roboto Mono', monospace; font-size: 12px; text-align: right; color: {{ p.stockFg }}" />
                   <button type="button" onClick="{{ p.toggle }}" style="border: 1px solid {{ p.pubBd }}; background: {{ p.pubBg }}; color: {{ p.pubFg }}; padding: 6px 9px; font-size: 11px; border-radius: 3px; cursor: pointer">{{ p.pubLabel }}</button>
@@ -256,7 +276,7 @@
                   <button type="button" onClick="{{ toggleNewCat }}" style="border: 1px solid #1a6b3c; background: #ffffff; color: #1a6b3c; padding: 8px 10px; font-size: 11px; font-weight: 700; border-radius: 3px; cursor: pointer; white-space: nowrap" style-hover="background:#e8f3ec">{{ newCatBtn }}</button>
                 </div>
               </div>
-              <sc-if value="{{ newCatOpen }}" hint-placeholder-val="{{ false }}">
+              <sc-if value="{{ newCatOpenForm }}" hint-placeholder-val="{{ false }}">
                 <div style="flex-basis: 100%; background: #f7f8f9; border: 1px solid #e0e2e6; border-radius: 4px; padding: 14px; display: flex; flex-wrap: wrap; gap: 12px; align-items: flex-end">
                   <label style="display: block"><span style="display: block; font-size: 11px; font-weight: 500; color: #4b5563; margin-bottom: 6px">新しいカテゴリ名</span><input type="text" value="{{ newCatLabel }}" onChange="{{ setNewCatLabel }}" placeholder="例：RELAX" style="width: 180px; box-sizing: border-box; border: 1px solid #d3d6db; border-radius: 3px; padding: 8px 10px; font-size: 12px" /></label>
                   <label style="display: block; flex: 1 1 240px; min-width: 0"><span style="display: block; font-size: 11px; font-weight: 500; color: #4b5563; margin-bottom: 6px">説明（任意・ストアの一覧に表示）</span><input type="text" value="{{ newCatNote }}" onChange="{{ setNewCatNote }}" placeholder="例：くつろぎの時間に合わせた配合。" style="width: 100%; box-sizing: border-box; border: 1px solid #d3d6db; border-radius: 3px; padding: 8px 10px; font-size: 12px" /></label>
@@ -282,7 +302,7 @@
             </div>
             <sc-if value="{{ npHasMsg }}" hint-placeholder-val="{{ false }}"><div style="margin-top: 12px; font-size: 12px; color: {{ npMsgFg }}">{{ npMsg }}</div></sc-if>
           </div>
-          <div style="background: #fff9e8; border: 1px solid #ecd9a0; border-radius: 4px; padding: 14px 16px; font-size: 12px; line-height: 1.85; color: #6b5a25">商品名・SKU・価格・在庫・公開状態の変更は「保存」でストアに反映されます。カテゴリや画像を変えるときは「編集」を押し、フォームで変更して「更新」してください。在庫が10個を下回った商品は在庫アラートに表示されます。削除はボタンを2回押すと確定します。</div>
+          <div style="background: #fff9e8; border: 1px solid #ecd9a0; border-radius: 4px; padding: 14px 16px; font-size: 12px; line-height: 1.85; color: #6b5a25">商品名・SKU・価格・在庫・公開状態の変更は「保存」でストアに反映されます。カテゴリは一覧で選んで「保存」、新しいカテゴリは「＋ カテゴリ追加」から作れます。画像や説明文を変えるときは「編集」を押し、フォームで変更して「更新」してください。在庫が10個を下回った商品は在庫アラートに表示されます。削除はボタンを2回押すと確定します。</div>
         </div>
       </sc-if>
 
@@ -890,6 +910,7 @@ class Component extends DCLogic {
     if (s.rf.restock) this.restock(o.lines);
     this.setState({ refundFor: null });
   }
+  catOptsFor(key) { const all = BASE_CATS.concat(this.customCats()); return !key || all.some(c => c.key === key) ? all : all.concat([{ key: key, label: key === 'referral' ? '紹介コード限定（廃止）' : key }]); }
   customCats() { const st = this.state.storeSettings; return this.state.fireOn ? ((st && Array.isArray(st.categories)) ? st.categories : []) : this.state.localCats; }
   ncSet(k, v) { this.setState(s => ({ nc: Object.assign({}, s.nc, { [k]: v, msg: '' }) })); }
   saveCats(next, after) {
@@ -906,7 +927,9 @@ class Component extends DCLogic {
     if (BASE_CATS.concat(cats).some(c => String(c.label).toLowerCase() === label.toLowerCase())) return this.ncSet('msg', '同じ名前のカテゴリがすでにあります。');
     const key = 'c-' + Date.now().toString(36);
     const next = cats.concat([{ key: key, label: label, en: /^[\x20-\x7e]+$/.test(label) ? label.toUpperCase() + ' LINE' : label, note: n.note.trim() }]);
-    this.saveCats(next, () => this.setState(s => ({ np: Object.assign({}, s.np, { cat: key }), nc: { open: true, label: '', note: '', msg: '「' + label + '」を追加しました。この商品のカテゴリに設定しています。', ok: true, busy: false } })));
+    this.saveCats(next, () => this.setState(s => s.nc.where === 'list'
+      ? { nc: { open: true, where: 'list', label: '', note: '', msg: '「' + label + '」を追加しました。一覧の「カテゴリ」欄から選んで「保存」してください。', ok: true, busy: false } }
+      : { np: Object.assign({}, s.np, { cat: key }), nc: { open: true, where: 'form', label: '', note: '', msg: '「' + label + '」を追加しました。この商品のカテゴリに設定しています。', ok: true, busy: false } }));
   }
   removeCategory(c) {
     const used = this.state.products.filter(p => p.category === c.key).length;
@@ -945,10 +968,15 @@ class Component extends DCLogic {
     im.onload = () => {
       const max = 800, k = Math.min(1, max / Math.max(im.width, im.height));
       const c = document.createElement('canvas'); c.width = Math.round(im.width * k); c.height = Math.round(im.height * k);
-      const ctx = c.getContext('2d'); ctx.fillStyle = '#ffffff'; ctx.fillRect(0, 0, c.width, c.height); ctx.drawImage(im, 0, 0, c.width, c.height);
+      const ctx = c.getContext('2d');
+      const alpha = /png|webp|gif/.test(f.type);
+      if (!alpha) { ctx.fillStyle = '#ffffff'; ctx.fillRect(0, 0, c.width, c.height); }
+      ctx.drawImage(im, 0, 0, c.width, c.height);
       URL.revokeObjectURL(url);
-      let q = 0.85, d = c.toDataURL('image/jpeg', q);
-      while (d.length > 700000 && q > 0.4) { q -= 0.1; d = c.toDataURL('image/jpeg', q); }
+      let q = 0.85, d = alpha ? c.toDataURL('image/png') : c.toDataURL('image/jpeg', q);
+      if (alpha && d.length > 700000) { q = 0.9; d = c.toDataURL('image/webp', q); if (!/^data:image\/webp/.test(d)) d = ''; while (d && d.length > 700000 && q > 0.4) { q -= 0.1; d = c.toDataURL('image/webp', q); } }
+      if (!d || d.length > 700000) { ctx.globalCompositeOperation = 'destination-over'; ctx.fillStyle = '#ffffff'; ctx.fillRect(0, 0, c.width, c.height); q = 0.85; d = c.toDataURL('image/jpeg', q);
+        while (d.length > 700000 && q > 0.4) { q -= 0.1; d = c.toDataURL('image/jpeg', q); } }
       this.setState(s => ({ np: Object.assign({}, s.np, { img: d, msg: '画像を読み込みました（' + Math.round(d.length * 0.75 / 1024) + 'KB）', ok: true }) }));
     };
     im.onerror = () => { URL.revokeObjectURL(url); this.npSet('msg', '画像を読み込めませんでした。'); };
@@ -996,7 +1024,7 @@ class Component extends DCLogic {
   saveProduct(p) {
     const F = window.VQFire;
     if (!this.state.fireOn) return this.setState({ savedId: p.id });
-    F.saveProduct(p.id, { name: String(p.name || '').trim(), sku: String(p.sku || '').trim(), price: Number(p.price) || 0, stock: Number(p.stock) || 0, published: !!p.pub })
+    F.saveProduct(p.id, { name: String(p.name || '').trim(), sku: String(p.sku || '').trim(), price: Number(p.price) || 0, stock: Number(p.stock) || 0, published: !!p.pub, category: p.category || 'cbd', requiresCode: false })
       .then(() => this.setState({ savedId: p.id })).catch(e => this.setState({ fireErr: e.code || String(e) }));
   }
   go(page) { this.setState({ page: page }); window.scrollTo(0, 0); }
@@ -1148,9 +1176,12 @@ class Component extends DCLogic {
       setNpName: e => this.npSet('name', e.target.value), setNpSku: e => this.npSet('sku', e.target.value.toUpperCase()),
       setNpPrice: e => this.npSet('price', e.target.value.replace(/[^0-9]/g, '')), setNpStock: e => this.npSet('stock', e.target.value.replace(/[^0-9]/g, '')),
       setNpCat: e => this.npSet('cat', e.target.value),
-      catOpts: (() => { const all = BASE_CATS.concat(this.customCats()); return all.some(c => c.key === s.np.cat) ? all : all.concat([{ key: s.np.cat, label: s.np.cat === 'referral' ? '紹介コード限定（廃止）' : s.np.cat }]); })(),
-      newCatOpen: !!s.nc.open, newCatBtn: s.nc.open ? '閉じる' : '＋ カテゴリ追加',
-      toggleNewCat: () => this.setState(st => ({ nc: { open: !st.nc.open, label: '', note: '', msg: '', ok: false, busy: false } })),
+      catOpts: this.catOptsFor(s.np.cat),
+      newCatOpenForm: !!s.nc.open && s.nc.where !== 'list', newCatOpenList: !!s.nc.open && s.nc.where === 'list',
+      newCatBtn: s.nc.open && s.nc.where !== 'list' ? '閉じる' : '＋ カテゴリ追加',
+      newCatBtnList: s.nc.open && s.nc.where === 'list' ? 'カテゴリ追加を閉じる' : '＋ カテゴリ追加',
+      toggleNewCat: () => this.setState(st => ({ nc: { open: !(st.nc.open && st.nc.where !== 'list'), where: 'form', label: '', note: '', msg: '', ok: false, busy: false } })),
+      toggleNewCatList: () => this.setState(st => ({ nc: { open: !(st.nc.open && st.nc.where === 'list'), where: 'list', label: '', note: '', msg: '', ok: false, busy: false } })),
       newCatLabel: s.nc.label, newCatNote: s.nc.note,
       setNewCatLabel: e => this.ncSet('label', e.target.value), setNewCatNote: e => this.ncSet('note', e.target.value),
       addCategory: () => this.addCategory(), addCatLabel: s.nc.busy ? '保存中…' : 'カテゴリを追加',
@@ -1187,7 +1218,7 @@ class Component extends DCLogic {
       seedFire: () => { if (s.seeding) return; this.setState({ seeding: true });
         window.VQFire.seedMissing().then(() => this.setState({ seeding: false })).catch(e => this.setState({ seeding: false, fireErr: e.code || String(e) })); },
 
-      productRows: s.products.map(p => ({ name: p.name, sku: p.sku, imgUrl: "'" + safeImg(p.img) + "'",
+      productRows: s.products.map(p => ({ name: p.name, sku: p.sku, cat: p.category || 'cbd', catOpts: this.catOptsFor(p.category || 'cbd'), catAria: (p.name || '') + ' のカテゴリ', setCat: e => this.editProduct(p.id, 'category', e.target.value), imgUrl: "'" + safeImg(p.img) + "'",
         price: String(p.price), stock: String(p.stock),
         stockBd: Number(p.stock) < 10 ? '#f0c2c2' : '#d3d6db',
         stockFg: Number(p.stock) < 10 ? '#a32222' : '#16181c',

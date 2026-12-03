@@ -1040,6 +1040,7 @@ const LINEUP = [
   { key: 'AURORA', re: /AURORA/i, flavor: 'v_Q', img: 'assets/vq-s/aurora.svg', thumbs: ['assets/vq-s/aurora.svg'],
     body: '', specs: [['内容量', '1.0 mL']] }
 ];
+const lineupImg = key => { const p = MASTER.find(x => x.lineupKey === key && !x.hidden && x.fireImg); return p ? p.img : ''; };
 const lineupOf = d => LINEUP.find(t => t.re.test((d && d.name) || '') || t.re.test((d && d.sku) || ''));
 
 const PRODUCTS = [
@@ -1180,11 +1181,12 @@ const safeImg = u => { if (!u || !/^data:/.test(u)) return u; if (__blobCache[u]
     return (__blobCache[u] = URL.createObjectURL(new Blob([a], { type: m[1] || 'image/jpeg' }))); } catch (e) { return u; } };
 const makeProduct = d => { const base = byId(d.category === 'cbg' ? 'vq-day' : d.category === 'cbd' ? 'vq-chill' : 'vq-night'); const m = CAT_MAP[d.category] || CAT_MAP.cbd;
   const t = lineupOf(d);
-  const img = safeImg(d.img) || (t ? t.img : base.img);
+  const img = safeImg(d.img) || (t ? t.img : base.img), dimg = t ? t.img : base.img;
   return Object.assign({}, base, { id: d.id, line: m.line, vibe: t ? t.key : m.vibe, cat: t ? t.key : m.cat, spec: m.spec, locked: false, flavor: t ? t.flavor : '', img: img, main: img, thumbs: t ? [img].concat(t.thumbs.filter(u => u !== img)).slice(0, 4) : [img],
     sku: d.sku || '', name: d.name || d.id, nameJa: '', price: d.price || 0, was: 0, stock: d.stock || 0, rank: 99, isNew: true, lot: '',
     theme: t ? t.key : base.theme, lineupKey: t ? t.key : null, notes: t ? LINE_NOTES : base.notes,
-    body: d.body || (t ? t.body : ''), specs: t ? t.specs : [['内容量', '1.0 mL'], ['THC', '不検出（検出限界以下）']] }); };
+    body: d.body || (t ? t.body : ''), specs: t ? t.specs : [['内容量', '1.0 mL'], ['THC', '不検出（検出限界以下）']],
+    origImg: dimg, origMain: dimg, origThumbs: t ? t.thumbs.slice() : [dimg] }); };
 const PSTATE = { loaded: false, error: '' };
 const prodMode = () => !!window.VQ_PROD || /github\.io$/.test(location.hostname);
 if (prodMode()) { MASTER.forEach(p => { p.hidden = true; p.stock = 0; }); PRODUCTS.length = 0; }
@@ -1193,7 +1195,11 @@ const syncProducts = list => {
   const ids = {};
   list.forEach(d => { ids[d.id] = 1; let p = byId(d.id); if (!p) { p = makeProduct(d); MASTER.push(p); }
     if (typeof d.price === 'number') p.price = d.price; if (typeof d.stock === 'number') p.stock = d.stock;
-    if (d.img && /^(https?:|data:)/.test(d.img) && d.img !== p.fireImg) { if (!p.origThumbs) p.origThumbs = (p.thumbs || []).slice(); p.fireImg = d.img; const si = safeImg(d.img); p.img = si; p.main = si; p.thumbs = [si].concat(p.origThumbs.filter(u => u !== si)).slice(0, 4); }
+    const fimg = typeof d.img === 'string' ? d.img.trim() : '';
+    if (!p.origImg) { p.origImg = p.img; p.origMain = p.main || p.img; p.origThumbs = (p.thumbs || []).slice(); }
+    if (fimg && /^(https?:|data:|blob:|\.?\/?assets\/)/.test(fimg)) {
+      if (fimg !== p.fireImg) { p.fireImg = fimg; const si = safeImg(fimg); p.img = si; p.main = si; p.thumbs = [si].concat(p.origThumbs.filter(u => u !== si)).slice(0, 4); }
+    } else if (p.fireImg) { p.fireImg = ''; p.img = p.origImg; p.main = p.origMain; p.thumbs = p.origThumbs.slice(); }
     if (d.name && p.isNew && p.rank === 99) p.name = d.name; if (typeof d.body === 'string' && d.body.trim()) p.body = d.body;
     if (typeof d.specs === 'string' && d.specs.trim()) p.specs = d.specs.split('\n').map(l => l.trim()).filter(Boolean).map(l => { const i = l.search(/[：:]/); return i > 0 ? [l.slice(0, i).trim(), l.slice(i + 1).trim()] : ['', l]; });
     if (typeof d.notes === 'string' && d.notes.trim()) p.notes = d.notes.split('\n').map(l => l.trim()).filter(Boolean);
@@ -1750,13 +1756,13 @@ class Component extends DCLogic {
       legalRevised: LEGAL_REVISED,
       freeShipLabel: YEN(threshold),
       cartCount: s.cart.reduce((a, l) => a + l.qty, 0),
-      quick: LINEUP.map(q => ({ vibe: q.key, flavor: q.flavor + ' / 1.0 mL', img: q.img, open: () => this.openLineup(q.key) })),
-      vibes: LINEUP.map(q => ({ en: q.key, flavor: q.flavor, img: q.img, bg: VIBE[q.key].bg, fg: VIBE[q.key].fg, open: () => this.openLineup(q.key) })),
+      quick: LINEUP.map(q => ({ vibe: q.key, flavor: q.flavor + ' / 1.0 mL', img: lineupImg(q.key) || q.img, open: () => this.openLineup(q.key) })),
+      vibes: LINEUP.map(q => ({ en: q.key, flavor: q.flavor, img: lineupImg(q.key) || q.img, bg: VIBE[q.key].bg, fg: VIBE[q.key].fg, open: () => this.openLineup(q.key) })),
       goDay: e => { if (e) e.preventDefault(); this.openLineup('RISE'); },
       goNight: e => { if (e) e.preventDefault(); this.openLineup('VANQUISH'); },
       goDrift: e => { if (e) e.preventDefault(); this.openLineup('DRIFT'); },
       goAurora: e => { if (e) e.preventDefault(); this.openLineup('AURORA'); },
-      slides: SLIDES.map((sl, i) => ({ word: sl.key, num: '0' + (i + 1), obj: sl.obj || '', objCls: sl.shadow ? 'vq-shadow' : '', soon: sl.soon || '', name: sl.name, h1: sl.h1, h2: sl.h2, jp: sl.jp, base: sl.base, open: () => this.openLineup(sl.key),
+      slides: SLIDES.map((sl, i) => ({ word: sl.key, num: '0' + (i + 1), obj: lineupImg(sl.key) || sl.obj || '', objCls: sl.shadow && !lineupImg(sl.key) ? 'vq-shadow' : '', soon: lineupImg(sl.key) ? '' : (sl.soon || ''), name: sl.name, h1: sl.h1, h2: sl.h2, jp: sl.jp, base: sl.base, open: () => this.openLineup(sl.key),
         pe: i === s.slide ? 'auto' : 'none', aGlow: i === s.slide ? 'vq-glowin 1800ms ease-out 100ms both' : 'none', aWord: i === s.slide ? 'vq-wordin 2600ms cubic-bezier(.2,.7,.2,1) 300ms both' : 'none',
         aObj: i === s.slide ? 'vq-lit 2400ms cubic-bezier(.25,.6,.2,1) 1100ms both' : 'vq-fadeaway 1100ms ease-in both', aRefl: i === s.slide ? 'vq-reflin 1600ms ease 2500ms both' : 'none', aSoon: i === s.slide ? 'vq-fadein 1200ms ease 2600ms both' : 'none', aCopy: i === s.slide ? 'vq-copyin 1400ms cubic-bezier(.2,.7,.2,1) 1500ms both' : 'none',
         op: i === s.slide ? 1 : 0, dot: i === s.slide ? '#f2f2f0' : 'rgba(242,242,240,0.3)', w: i === s.slide ? '48px' : '16px', select: () => { this.setState({ slide: i }); this.startSlides && this.startSlides(); } })),
