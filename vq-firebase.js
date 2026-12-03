@@ -25,7 +25,7 @@ const SEED_PRODUCTS = [
   { id: 'vq-night', name: 'v_Q NIGHT — CBX 1.0 mL', sku: 'VQ-NGT-GL10', price: 4980, category: 'cbx', requiresCode: true, img: '' },
   { id: 'vq-tron', name: 'v_Q CBX — TRON Pro 1.0 mL', sku: 'VQ-CBX-TRN10', price: 6980, category: 'cbx', requiresCode: true, img: '' },
   { id: 'vq-glo', name: 'v_Q CBX — GLO Pro 1.0 mL', sku: 'VQ-CBX-GLO10', price: 7480, category: 'cbx', requiresCode: true, img: '' },
-  { id: 'vq-set', name: 'v_Q VIBE SET — 4本セット', sku: 'VQ-SET-4', price: 17800, category: 'referral', requiresCode: true, img: '' }
+  { id: 'vq-set', name: 'v_Q VIBE SET — 4本セット', sku: 'VQ-SET-4', price: 17800, category: 'cbx', requiresCode: false, img: '' }
 ];
 const SEED_SETTINGS = {
   shippingFee: 550, freeShippingThreshold: 8000,
@@ -80,15 +80,11 @@ const VQFire = {
     return d && d.exists() ? Object.assign({ id: d.id }, d.data()) : null;
   },
   async signUp(f) {
-    const c = f.code ? await VQFire.getCode(f.code) : null;
-    const type = c ? (c.issuerType || 'admin') : null;
-    const referredBy = c ? { type: type, id: c.issuerId || c.createdBy || '', name: type === 'member' ? (c.issuerName || '会員') : '管理者' } : null;
+    // 紹介制度は廃止 — 紹介コード・紹介者は保存しない
     const cred = await createUserWithEmailAndPassword(auth, f.email, f.pw);
-    const profile = { name: f.name, email: f.email, tel: '', birthDate: f.birthDate, referralCode: f.code || null, codeAccess: !!f.code,
-      referredBy: referredBy, canIssue: type === 'admin', ownCode: null,
+    const profile = { name: f.name, email: f.email, tel: '', birthDate: f.birthDate,
       status: 'active', favorites: [], mailOptIn: true, createdAt: serverTimestamp(), updatedAt: serverTimestamp() };
     await setDoc(doc(db, 'members', cred.user.uid), profile);
-    if (f.code) await updateDoc(doc(db, 'referralCodes', f.code), { usedCount: increment(1) }).catch(() => {});
     current = await resolveUser(cred.user); emit(); return current;
   },
   async signOut() { await signOut(auth); current = null; emit(); },
@@ -210,6 +206,26 @@ const VQFire = {
     b.set(doc(db, 'settings', 'store'), SEED_SETTINGS, { merge: true });
     SEED_CODES.forEach(c => b.set(doc(db, 'referralCodes', c), { active: true, label: '初期コード', maxUses: null, usedCount: 0, expiresAt: null, issuerType: 'admin', issuerName: '管理者', issuerId: current ? current.uid : '', createdBy: current ? current.uid : '', createdAt: serverTimestamp() }, { merge: true }));
     await b.commit();
+  },
+
+  // ストアの商品のうち、Firestore にまだ無いものだけを登録する（既存の商品の価格・在庫・公開状態は変更しない）
+  SEED_IDS: SEED_PRODUCTS.map(p => p.id),
+  async seedMissing() {
+    const snap = await getDocs(collection(db, 'products'));
+    const have = new Set(snap.docs.map(d => d.id));
+    const b = writeBatch(db);
+    let n = 0;
+    SEED_PRODUCTS.forEach((p, i) => {
+      if (have.has(p.id)) return;
+      n++;
+      b.set(doc(db, 'products', p.id), Object.assign({}, p, { stock: 50, published: true, sort: i, updatedAt: serverTimestamp() }));
+    });
+    if (!have.size) {
+      b.set(doc(db, 'settings', 'store'), SEED_SETTINGS, { merge: true });
+      SEED_CODES.forEach(c => b.set(doc(db, 'referralCodes', c), { active: true, label: '初期コード', maxUses: null, usedCount: 0, expiresAt: null, issuerType: 'admin', issuerName: '管理者', issuerId: current ? current.uid : '', createdBy: current ? current.uid : '', createdAt: serverTimestamp() }, { merge: true }));
+    }
+    await b.commit();
+    return n;
   }
 };
 

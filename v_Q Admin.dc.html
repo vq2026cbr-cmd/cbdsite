@@ -27,11 +27,11 @@
     <div style="width: 100%; max-width: 380px; background: #ffffff; padding: 38px 32px; border-radius: 4px">
       <div style="font-family: 'Roboto Mono', monospace; font-size: 10px; letter-spacing: 0.24em; color: #1a6b3c; margin-bottom: 10px">V_Q ADMIN</div>
       <div style="font-size: 20px; font-weight: 700; letter-spacing: 0.02em; margin-bottom: 6px">管理画面ログイン</div>
-      <p style="font-size: 12px; line-height: 1.85; color: #6b7280; margin: 0 0 26px">スタッフアカウントでログインしてください。</p>
+      <p style="font-size: 12px; line-height: 1.85; color: #6b7280; margin: 0 0 26px">Firebase に登録した管理者アカウントでログインしてください。</p>
       <div style="display: flex; flex-direction: column; gap: 16px">
         <label style="display: block">
           <span style="display: block; font-size: 11px; font-weight: 500; color: #4b5563; margin-bottom: 7px">メールアドレス</span>
-          <input type="email" value="{{ email }}" onChange="{{ setEmail }}" placeholder="admin@v-q.jp" style="width: 100%; box-sizing: border-box; border: 1px solid #d3d6db; border-radius: 3px; padding: 11px 12px; font-size: 13px" />
+          <input type="email" value="{{ email }}" onChange="{{ setEmail }}" placeholder="管理者のメールアドレス" style="width: 100%; box-sizing: border-box; border: 1px solid #d3d6db; border-radius: 3px; padding: 11px 12px; font-size: 13px" />
         </label>
         <label style="display: block">
           <span style="display: block; font-size: 11px; font-weight: 500; color: #4b5563; margin-bottom: 7px">パスワード</span>
@@ -42,7 +42,6 @@
         </sc-if>
         <button type="button" onClick="{{ doLogin }}" style="border: none; background: #16181c; color: #ffffff; padding: 13px; font-size: 13px; font-weight: 700; letter-spacing: 0.06em; border-radius: 3px; cursor: pointer" style-hover="background:#1a6b3c">ログイン</button>
       </div>
-      <div style="font-family: 'Roboto Mono', monospace; font-size: 10px; color: #9ca3af; margin-top: 20px; line-height: 1.8">DEMO — admin@v-q.jp / vqadmin</div>
     </div>
   </div>
 </sc-if>
@@ -76,7 +75,7 @@
     </sc-if>
     <sc-if value="{{ canSeed }}" hint-placeholder-val="{{ false }}">
       <div style="margin: 16px 26px 0; background: #e8f3ec; border: 1px solid #bcd9c6; color: #1a6b3c; padding: 12px 14px; border-radius: 4px; font-size: 12px; display: flex; align-items: center; gap: 12px; flex-wrap: wrap">
-        <span>Firebase に商品データがありません。初期データ（商品7点・共通設定・紹介コード3件）を投入できます。</span>
+        <span>ストアに表示している商品のうち {{ missingCount }} 件が、まだ管理画面（Firebase）に登録されていません。登録すると、ストアと管理画面が同じ商品データで連動します（登録済みの商品は変更しません）。</span>
         <button type="button" onClick="{{ seedFire }}" style="margin-left: auto; border: none; background: #1a6b3c; color: #ffffff; padding: 6px 14px; font-size: 11px; font-weight: 700; border-radius: 3px; cursor: pointer">{{ seedLabel }}</button>
       </div>
     </sc-if>
@@ -249,11 +248,28 @@
               <label style="display: block"><span style="display: block; font-size: 11px; font-weight: 500; color: #4b5563; margin-bottom: 6px">SKU</span><input type="text" value="{{ npSku }}" onChange="{{ setNpSku }}" placeholder="VQ-XXX-01" style="width: 140px; box-sizing: border-box; border: 1px solid #d3d6db; border-radius: 3px; padding: 8px 10px; font-family: 'Roboto Mono', monospace; font-size: 12px" /></label>
               <label style="display: block"><span style="display: block; font-size: 11px; font-weight: 500; color: #4b5563; margin-bottom: 6px">価格（税込）</span><input type="text" value="{{ npPrice }}" onChange="{{ setNpPrice }}" style="width: 100px; box-sizing: border-box; border: 1px solid #d3d6db; border-radius: 3px; padding: 8px 10px; font-family: 'Roboto Mono', monospace; font-size: 12px; text-align: right" /></label>
               <label style="display: block"><span style="display: block; font-size: 11px; font-weight: 500; color: #4b5563; margin-bottom: 6px">在庫</span><input type="text" value="{{ npStock }}" onChange="{{ setNpStock }}" style="width: 80px; box-sizing: border-box; border: 1px solid #d3d6db; border-radius: 3px; padding: 8px 10px; font-family: 'Roboto Mono', monospace; font-size: 12px; text-align: right" /></label>
-              <label style="display: block"><span style="display: block; font-size: 11px; font-weight: 500; color: #4b5563; margin-bottom: 6px">カテゴリ</span>
-                <select value="{{ npCat }}" onChange="{{ setNpCat }}" style="width: 150px; box-sizing: border-box; border: 1px solid #d3d6db; border-radius: 3px; padding: 8px 10px; font-size: 12px; background: #ffffff">
-                  <option value="cbg">CBG</option><option value="cbd">CBD</option><option value="cbx">CBX</option>
-                </select>
-              </label>
+              <div style="display: block"><label for="np-cat" style="display: block; font-size: 11px; font-weight: 500; color: #4b5563; margin-bottom: 6px">カテゴリ</label>
+                <div style="display: flex; gap: 6px; align-items: center">
+                  <select id="np-cat" value="{{ npCat }}" onChange="{{ setNpCat }}" style="width: 160px; box-sizing: border-box; border: 1px solid #d3d6db; border-radius: 3px; padding: 8px 10px; font-size: 12px; background: #ffffff">
+                    <sc-for list="{{ catOpts }}" as="c" hint-placeholder-count="4"><option value="{{ c.key }}">{{ c.label }}</option></sc-for>
+                  </select>
+                  <button type="button" onClick="{{ toggleNewCat }}" style="border: 1px solid #1a6b3c; background: #ffffff; color: #1a6b3c; padding: 8px 10px; font-size: 11px; font-weight: 700; border-radius: 3px; cursor: pointer; white-space: nowrap" style-hover="background:#e8f3ec">{{ newCatBtn }}</button>
+                </div>
+              </div>
+              <sc-if value="{{ newCatOpen }}" hint-placeholder-val="{{ false }}">
+                <div style="flex-basis: 100%; background: #f7f8f9; border: 1px solid #e0e2e6; border-radius: 4px; padding: 14px; display: flex; flex-wrap: wrap; gap: 12px; align-items: flex-end">
+                  <label style="display: block"><span style="display: block; font-size: 11px; font-weight: 500; color: #4b5563; margin-bottom: 6px">新しいカテゴリ名</span><input type="text" value="{{ newCatLabel }}" onChange="{{ setNewCatLabel }}" placeholder="例：RELAX" style="width: 180px; box-sizing: border-box; border: 1px solid #d3d6db; border-radius: 3px; padding: 8px 10px; font-size: 12px" /></label>
+                  <label style="display: block; flex: 1 1 240px; min-width: 0"><span style="display: block; font-size: 11px; font-weight: 500; color: #4b5563; margin-bottom: 6px">説明（任意・ストアの一覧に表示）</span><input type="text" value="{{ newCatNote }}" onChange="{{ setNewCatNote }}" placeholder="例：くつろぎの時間に合わせた配合。" style="width: 100%; box-sizing: border-box; border: 1px solid #d3d6db; border-radius: 3px; padding: 8px 10px; font-size: 12px" /></label>
+                  <button type="button" onClick="{{ addCategory }}" style="border: none; background: #1a6b3c; color: #ffffff; padding: 9px 16px; font-size: 12px; font-weight: 700; border-radius: 3px; cursor: pointer">{{ addCatLabel }}</button>
+                  <sc-if value="{{ hasCustomCats }}" hint-placeholder-val="{{ true }}">
+                    <div style="flex-basis: 100%; display: flex; flex-wrap: wrap; gap: 6px; align-items: center; font-size: 11px; color: #4b5563">
+                      <span>追加したカテゴリ：</span>
+                      <sc-for list="{{ customCats }}" as="c" hint-placeholder-count="2"><span style="display: inline-flex; align-items: center; gap: 4px; background: #ffffff; border: 1px solid #d3d6db; border-radius: 12px; padding: 3px 4px 3px 10px; font-size: 11px; color: #16181c">{{ c.label }}<span style="color: #4b5563">（{{ c.count }}）</span><button type="button" onClick="{{ c.remove }}" aria-label="{{ c.removeAria }}" style="border: none; background: transparent; color: #a32222; width: 22px; height: 22px; border-radius: 50%; cursor: pointer; font-size: 13px; line-height: 1">×</button></span></sc-for>
+                    </div>
+                  </sc-if>
+                  <sc-if value="{{ hasCatMsg }}" hint-placeholder-val="{{ false }}"><div style="flex-basis: 100%; font-size: 12px; color: {{ catMsgFg }}">{{ catMsg }}</div></sc-if>
+                </div>
+              </sc-if>
               <div style="display: block"><span style="display: block; font-size: 11px; font-weight: 500; color: #4b5563; margin-bottom: 6px">画像（任意）</span><div style="display: flex; align-items: center; gap: 8px"><span style="width: 36px; height: 36px; flex: none; background: #eceef1 url({{ npImgPreview }}) center/cover no-repeat; border: 1px solid #d3d6db; border-radius: 3px; display: block"></span><label style="border: 1px solid #16181c; background: #ffffff; color: #16181c; padding: 8px 12px; font-size: 12px; font-weight: 600; border-radius: 3px; cursor: pointer; white-space: nowrap" style-hover="background:#f3f4f6">{{ npImgBtn }}<input type="file" accept="image/*" onChange="{{ pickNpImg }}" style="display: none" /></label><input type="text" value="{{ npImgUrlField }}" onChange="{{ setNpImg }}" placeholder="またはURL https://…" style="width: 170px; box-sizing: border-box; border: 1px solid #d3d6db; border-radius: 3px; padding: 8px 10px; font-size: 12px" /></div></div>
               <div style="flex-basis: 100%; display: flex; flex-wrap: wrap; gap: 12px">
                 <label style="display: block; flex: 1 1 280px; min-width: 0"><span style="display: block; font-size: 11px; font-weight: 500; color: #4b5563; margin-bottom: 6px">商品説明</span><textarea value="{{ npBodyVal }}" onChange="{{ setNpBody }}" rows="5" placeholder="商品詳細ページに表示する説明文" style="width: 100%; box-sizing: border-box; border: 1px solid #d3d6db; border-radius: 3px; padding: 8px 10px; font-size: 12px; line-height: 1.7; font-family: inherit; resize: vertical"></textarea></label>
@@ -273,18 +289,15 @@
       <sc-if value="{{ isCustomers }}" hint-placeholder-val="{{ false }}">
         <div>
           <div style="background: #ffffff; border: 1px solid #e0e2e6; border-radius: 4px; overflow-x: auto">
-            <div style="min-width: 1120px">
-              <div style="display: grid; grid-template-columns: 104px minmax(0, 1fr) 180px 92px 150px 96px 64px 100px 80px; gap: 12px; padding: 11px 16px; border-bottom: 1px solid #e0e2e6; background: #f7f8f9; font-size: 11px; font-weight: 700; color: #4b5563">
-                <span>会員ID</span><span>氏名</span><span>メール</span><span>限定製品</span><span>紹介者（使用コード）</span><span>紹介権限</span><span>注文数</span><span>累計購入額</span><span>状態</span>
+            <div style="min-width: 760px">
+              <div style="display: grid; grid-template-columns: 104px minmax(0, 1fr) 220px 64px 100px 80px; gap: 12px; padding: 11px 16px; border-bottom: 1px solid #e0e2e6; background: #f7f8f9; font-size: 11px; font-weight: 700; color: #4b5563">
+                <span>会員ID</span><span>氏名</span><span>メール</span><span>注文数</span><span>累計購入額</span><span>状態</span>
               </div>
               <sc-for list="{{ customerRows }}" as="c" hint-placeholder-count="6">
-                <div style="display: grid; grid-template-columns: 104px minmax(0, 1fr) 180px 92px 150px 96px 64px 100px 80px; gap: 12px; padding: 12px 16px; border-bottom: 1px solid #eceef1; font-size: 12px; align-items: center">
+                <div style="display: grid; grid-template-columns: 104px minmax(0, 1fr) 220px 64px 100px 80px; gap: 12px; padding: 12px 16px; border-bottom: 1px solid #eceef1; font-size: 12px; align-items: center">
                   <span title="{{ c.fullId }}" style="font-family: 'Roboto Mono', monospace; font-size: 11px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; min-width: 0">{{ c.shortId }}</span>
                   <span style="overflow: hidden; text-overflow: ellipsis; white-space: nowrap">{{ c.name }}</span>
                   <span style="font-size: 11.5px; color: #6b7280; overflow: hidden; text-overflow: ellipsis; white-space: nowrap">{{ c.email }}</span>
-                  <span style="font-family: 'Roboto Mono', monospace; font-size: 11px; color: #1a6b3c">{{ c.code }}</span>
-                  <span style="display: flex; flex-direction: column; gap: 2px; min-width: 0"><span style="font-size: 12px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap">{{ c.inviter }}</span><span style="font-family: 'Roboto Mono', monospace; font-size: 10.5px; color: #9ca3af">{{ c.invitedBy }}</span></span>
-                  <span style="display: flex; flex-direction: column; gap: 3px; align-items: flex-start"><button type="button" onClick="{{ c.toggleIssue }}" style="border: 1px solid {{ c.ciBd }}; background: #ffffff; color: {{ c.ciFg }}; padding: 4px 8px; font-size: 10.5px; border-radius: 2px; cursor: pointer; white-space: nowrap">{{ c.ciLabel }}</button><span style="font-family: 'Roboto Mono', monospace; font-size: 10px; color: #9ca3af">{{ c.ownCode }}</span></span>
                   <span style="font-family: 'Roboto Mono', monospace; text-align: right">{{ c.orders }}</span>
                   <span style="font-family: 'Roboto Mono', monospace; text-align: right">¥{{ c.ltv }}</span>
                   <span><button type="button" onClick="{{ c.toggle }}" style="border: 1px solid {{ c.bd }}; background: {{ c.bg }}; color: {{ c.fg }}; padding: 5px 9px; font-size: 10.5px; border-radius: 2px; cursor: pointer; white-space: nowrap">{{ c.state }}</button></span>
@@ -292,36 +305,6 @@
               </sc-for>
             </div>
           </div>
-          <sc-if value="{{ false }}" hint-placeholder-val="{{ false }}">
-          <div style="background: #ffffff; border: 1px solid #e0e2e6; border-radius: 4px; padding: 18px; margin-top: 16px">
-            <div style="font-size: 13px; font-weight: 700; margin-bottom: 4px">紹介コードの発行</div>
-            <p style="font-size: 12px; line-height: 1.85; color: #6b7280; margin: 0 0 16px">会員登録には紹介コードが必須です。新規会員へ渡すコードをここで発行します。停止したコードは登録に使用できません。</p>
-            <div style="display: flex; flex-wrap: wrap; gap: 10px; align-items: flex-end; margin-bottom: 18px">
-              <label style="display: block">
-                <span style="display: block; font-size: 11px; font-weight: 500; color: #4b5563; margin-bottom: 6px">発行先（既存会員 / 空欄なら管理者発行）</span>
-                <input type="text" value="{{ issueTo }}" onChange="{{ setIssueTo }}" placeholder="会員ID または氏名" style="width: 260px; box-sizing: border-box; border: 1px solid #d3d6db; border-radius: 3px; padding: 9px 11px; font-size: 12.5px" />
-              </label>
-              <button type="button" onClick="{{ issueCode }}" style="border: none; background: #16181c; color: #ffffff; padding: 10px 18px; font-size: 12px; font-weight: 700; border-radius: 3px; cursor: pointer" style-hover="background:#1a6b3c">コードを発行</button>
-            </div>
-            <div style="border: 1px solid #e0e2e6; border-radius: 3px; overflow-x: auto">
-              <div style="min-width: 720px">
-                <div style="display: grid; grid-template-columns: 148px minmax(0, 1fr) 106px 86px 92px 92px; gap: 12px; padding: 10px 14px; border-bottom: 1px solid #e0e2e6; background: #f7f8f9; font-size: 11px; font-weight: 700; color: #4b5563">
-                  <span>コード</span><span>発行者</span><span>発行日</span><span>利用回数</span><span>状態</span><span>操作</span>
-                </div>
-                <sc-for list="{{ codeRows }}" as="r" hint-placeholder-count="4">
-                  <div style="display: grid; grid-template-columns: 148px minmax(0, 1fr) 106px 86px 92px 92px; gap: 12px; padding: 11px 14px; border-bottom: 1px solid #eceef1; font-size: 12px; align-items: center">
-                    <span style="font-family: 'Roboto Mono', monospace; font-size: 11.5px; letter-spacing: 0.04em">{{ r.code }}</span>
-                    <span style="display: flex; gap: 8px; align-items: center; min-width: 0"><span style="background: {{ r.tBg }}; color: {{ r.tFg }}; padding: 2px 7px; font-size: 10px; border-radius: 2px; white-space: nowrap">{{ r.type }}</span><span title="{{ r.ownerTitle }}" style="overflow: hidden; text-overflow: ellipsis; white-space: nowrap">{{ r.owner }}</span></span>
-                    <span style="font-family: 'Roboto Mono', monospace; font-size: 11px; color: #6b7280">{{ r.issued }}</span>
-                    <span style="font-family: 'Roboto Mono', monospace; text-align: right">{{ r.uses }}</span>
-                    <span style="color: {{ r.stFg }}; font-size: 11px">{{ r.state }}</span>
-                    <span><button type="button" onClick="{{ r.toggle }}" style="border: 1px solid #d3d6db; background: #ffffff; color: #16181c; padding: 5px 9px; font-size: 11px; border-radius: 3px; cursor: pointer" style-hover="border-color:#1a6b3c;color:#1a6b3c">{{ r.action }}</button></span>
-                  </div>
-                </sc-for>
-              </div>
-            </div>
-          </div>
-          </sc-if>
         </div>
       </sc-if>
 
@@ -511,17 +494,16 @@
           </div>
           <div style="background: #ffffff; border: 1px solid #e0e2e6; border-radius: 4px; overflow-x: auto">
             <div style="min-width: 820px">
-              <div style="display: grid; grid-template-columns: 96px repeat(5, minmax(0, 1fr)); gap: 12px; padding: 11px 16px; border-bottom: 1px solid #e0e2e6; background: #f7f8f9; font-size: 11px; font-weight: 700; color: #4b5563">
-                <span>月</span><span>売上</span><span>注文数</span><span>客単価</span><span>新規会員</span><span>紹介経由</span>
+              <div style="display: grid; grid-template-columns: 96px repeat(4, minmax(0, 1fr)); gap: 12px; padding: 11px 16px; border-bottom: 1px solid #e0e2e6; background: #f7f8f9; font-size: 11px; font-weight: 700; color: #4b5563">
+                <span>月</span><span>売上</span><span>注文数</span><span>客単価</span><span>新規会員</span>
               </div>
               <sc-for list="{{ reportRows }}" as="r" hint-placeholder-count="6">
-                <div style="display: grid; grid-template-columns: 96px repeat(5, minmax(0, 1fr)); gap: 12px; padding: 12px 16px; border-bottom: 1px solid #eceef1; font-size: 12px; align-items: center">
+                <div style="display: grid; grid-template-columns: 96px repeat(4, minmax(0, 1fr)); gap: 12px; padding: 12px 16px; border-bottom: 1px solid #eceef1; font-size: 12px; align-items: center">
                   <span style="font-family: 'Roboto Mono', monospace; font-size: 11.5px">{{ r.month }}</span>
                   <span style="font-family: 'Roboto Mono', monospace; text-align: right">¥{{ r.sales }}</span>
                   <span style="font-family: 'Roboto Mono', monospace; text-align: right">{{ r.orders }}</span>
                   <span style="font-family: 'Roboto Mono', monospace; text-align: right">¥{{ r.aov }}</span>
                   <span style="font-family: 'Roboto Mono', monospace; text-align: right">{{ r.newMembers }}</span>
-                  <span style="font-family: 'Roboto Mono', monospace; text-align: right; color: #1a6b3c">{{ r.referred }}</span>
                 </div>
               </sc-for>
             </div>
@@ -570,23 +552,24 @@ const NAV = [
   { key: 'coa', label: 'COA／分析書管理', title: 'COA／分析書管理', sub: 'ロットごとの成分分析書' },
   { key: 'coupon', label: 'クーポン発行', title: 'クーポン発行', sub: '割引コードの作成と停止' },
   { key: 'mail', label: 'メルマガ配信', title: 'メルマガ配信', sub: '受信同意済み会員への配信' },
-  { key: 'report', label: '売上レポート', title: '売上レポート', sub: '月次推移と紹介経由の内訳' },
+  { key: 'report', label: '売上レポート', title: '売上レポート', sub: '月次推移' },
   { key: 'ship', label: '出荷・帳票設定', title: '出荷・帳票設定', sub: 'B2クラウド連携と納品書の発行者情報' }
 ];
 
-const ADMIN = { email: 'admin@v-q.jp', pw: 'vqadmin', name: '管理者', role: 'オーナー' };
+const ADMIN = { name: '管理者', role: 'オーナー' };
 
+// 商品カテゴリ（基本の4つ ＋ 管理画面で追加したもの。追加分は Firestore の settings/store.categories に保存）
+const BASE_CATS = [{ key: 'cbg', label: 'CBG' }, { key: 'cbd', label: 'CBD' }, { key: 'cbx', label: 'CBX' }];
+
+// デモ表示用（Firebase 未接続時のみ）— ストアと同じ商品
 const PRODUCTS = [
-  { id: 'cbx10-og', name: 'CBX10% OG KUSH リキッド', sku: 'VQ-LQD-CBX10', price: 8800, stock: 42, pub: true,
-    img: 'https://mageneko.com/wp-content/uploads/2026/09/S__13385732-600x600.jpg' },
-  { id: 'oni-kyusoku', name: '鬼の一撃 / 鬼の休息 リキッド', sku: 'VQ-LQD-ONI01', price: 11000, stock: 8, pub: true,
-    img: 'https://mageneko.com/wp-content/uploads/2026/09/1B99E95A-F9F0-4AC6-91B7-3CAE3128712E-600x600.png' },
-  { id: 'h4cbh-cbg', name: 'H4CBH × CBG モーニングスイッチ', sku: 'VQ-LQD-H4CBG', price: 7700, stock: 26, pub: true,
-    img: 'https://mageneko.com/wp-content/uploads/2025/09/12-600x600.jpg' },
-  { id: 'cbg-power', name: 'CBG POWER リキッド', sku: 'VQ-LQD-CBGP', price: 7700, stock: 4, pub: true,
-    img: 'https://mageneko.com/wp-content/uploads/2026/07/CCF2C7EA-8F79-4E82-8194-71DBDE780497-600x600.png' },
-  { id: 'generation', name: 'LIL GANJA GENERATION', sku: 'LIL-LI-A34', price: 9900, stock: 19, pub: false,
-    img: 'https://lilganjastore.com/wp-content/uploads/2026/07/GENERATION-600x600.png' }
+  { id: 'vq-day', name: 'v_Q DAY — CITRUS 1.0 mL', sku: 'VQ-DAY-CT10', price: 4980, stock: 50, pub: true, img: '', category: 'cbg' },
+  { id: 'vq-chill', name: 'v_Q CHILL — OG KUSH 1.0 mL', sku: 'VQ-CHL-OG10', price: 4980, stock: 50, pub: true, img: '', category: 'cbd' },
+  { id: 'vq-focus', name: 'v_Q FOCUS — LEMON HAZE 1.0 mL', sku: 'VQ-FCS-LH10', price: 4980, stock: 50, pub: true, img: '', category: 'cbd' },
+  { id: 'vq-night', name: 'v_Q NIGHT — CBX 1.0 mL', sku: 'VQ-NGT-GL10', price: 4980, stock: 50, pub: true, img: '', category: 'cbx' },
+  { id: 'vq-tron', name: 'v_Q CBX — TRON Pro 1.0 mL', sku: 'VQ-CBX-TRN10', price: 6980, stock: 50, pub: true, img: '', category: 'cbx' },
+  { id: 'vq-glo', name: 'v_Q CBX — GLO Pro 1.0 mL', sku: 'VQ-CBX-GLO10', price: 7480, stock: 50, pub: true, img: '', category: 'cbx' },
+  { id: 'vq-set', name: 'v_Q VIBE SET — 4本セット', sku: 'VQ-SET-4', price: 17800, stock: 50, pub: true, img: '', category: 'cbx' }
 ];
 
 const VQO = () => window.VQOrders;
@@ -695,7 +678,7 @@ const loadEncoding = () => window.Encoding ? Promise.resolve(window.Encoding) : 
 
 const isProd = () => !!window.VQ_PROD || /github\.io$/.test(location.hostname);
 
-const DEFAULT_COPY = {"vq-day":{"body":"朝の光をイメージした、オレンジとレモンの明るいシトラスの香り。ホワイトのボディに、アイボリーのボックス。","specs":"配合：CBD 60% / CBG 20% / テルペン 10%\n香り：CITRUS（オレンジ、レモン）\n内容量：1.0 mL\nカラー：ホワイト\n規格：510規格対応\n製造：国内製造\nTHC：不検出（検出限界以下）","notes":"20歳未満の方はご使用・ご購入いただけません。\n510規格対応バッテリーでご使用ください。推奨電圧は2.2V〜2.8Vです。\n体調に異変を感じた場合はただちに使用を中止してください。\n直射日光・高温多湿を避け、子どもの手の届かない場所で保管してください。"},"vq-night":{"body":"紹介コードをお持ちの方だけの限定モデル。CBXを軸にした配合に、深みのあるジェラートの香り。石のような質感のブラックボックスに、1本ずつ収めてお届けします。","specs":"配合：CBX 30% / CBD 50% / テルペン 10%\n香り：GELATO（ベリー、クリーム）\n内容量：1.0 mL\nカラー：マットブラック\n規格：510規格対応\n製造：国内製造\nTHC：不検出（検出限界以下）","notes":"20歳未満の方はご使用・ご購入いただけません。\n510規格対応バッテリーでご使用ください。推奨電圧は2.2V〜2.8Vです。\n体調に異変を感じた場合はただちに使用を中止してください。\n直射日光・高温多湿を避け、子どもの手の届かない場所で保管してください。"},"vq-chill":{"body":"週末のゆったりした時間をイメージした、アーシーで奥行きのあるOGクッシュの香り。オリーブのボックス。","specs":"配合：CBD 55% / CBN 20% / テルペン 10%\n香り：OG KUSH（パイン、アース）\n内容量：1.0 mL\nカラー：ブラック\n規格：510規格対応\n製造：国内製造\nTHC：不検出（検出限界以下）","notes":"20歳未満の方はご使用・ご購入いただけません。\n510規格対応バッテリーでご使用ください。推奨電圧は2.2V〜2.8Vです。\n体調に異変を感じた場合はただちに使用を中止してください。\n直射日光・高温多湿を避け、子どもの手の届かない場所で保管してください。"},"vq-focus":{"body":"澄んだ空気をイメージした、キレのあるレモンヘイズの香り。ライトグレーのボックス。","specs":"配合：H4CBH 25% / CBD 50% / テルペン 10%\n香り：LEMON HAZE（レモン、ハーブ）\n内容量：1.0 mL\nカラー：ホワイト\n規格：510規格対応\n製造：国内製造\nTHC：不検出（検出限界以下）","notes":"20歳未満の方はご使用・ご購入いただけません。\n510規格対応バッテリーでご使用ください。推奨電圧は2.2V〜2.8Vです。\n体調に異変を感じた場合はただちに使用を中止してください。\n直射日光・高温多湿を避け、子どもの手の届かない場所で保管してください。"},"vq-tron":{"body":"CBXを配合したリキッドを、流線型の使い捨てデバイスに充填。電圧と残量が見えるデジタルディスプレイを搭載しています。紹介コードをお持ちの方だけの限定モデルです。","specs":"配合：CBX配合\n内容量：1.0 mL\nタイプ：使い捨てPOD（流線型）\nディスプレイ：デジタルディスプレイ（電圧・残量表示）\nカラー：ホワイト × ブラック\nTHC：不検出（検出限界以下）","notes":"20歳未満の方はご使用・ご購入いただけません。\n使い捨てデバイスのため、分解・充填はしないでください。\n体調に異変を感じた場合はただちに使用を中止してください。\n廃棄の際はお住まいの自治体のルールに従ってください。"},"vq-glo":{"body":"CBXを配合したリキッドを、充電できる使い捨てデバイスに充填。ライムグリーンのボディに、残量が見えるデジタルディスプレイを搭載しています。紹介コードをお持ちの方だけの限定モデルです。","specs":"配合：CBX配合\n内容量：1.0 mL\nタイプ：使い捨てPOD（充電可）\nディスプレイ：デジタルディスプレイ（残量表示）\nカラー：ライムグリーン × ブラック\nTHC：不検出（検出限界以下）","notes":"20歳未満の方はご使用・ご購入いただけません。\n使い捨てデバイスのため、分解・充填はしないでください。充電は付属の方法で行ってください。\n体調に異変を感じた場合はただちに使用を中止してください。\n廃棄の際はお住まいの自治体のルールに従ってください。"},"vq-set":{"body":"4つのバイブを1本ずつ揃えたセット。専用スリーブに収めてお届けします。","specs":"セット内容：DAY / NIGHT / CHILL / FOCUS 各1.0 mL\n規格：510規格対応\n製造：国内製造\nTHC：不検出（検出限界以下）","notes":"20歳未満の方はご使用・ご購入いただけません。\n510規格対応バッテリーでご使用ください。推奨電圧は2.2V〜2.8Vです。\n体調に異変を感じた場合はただちに使用を中止してください。\n直射日光・高温多湿を避け、子どもの手の届かない場所で保管してください。"}};
+const DEFAULT_COPY = {"vq-day":{"body":"朝の光をイメージした、オレンジとレモンの明るいシトラスの香り。ホワイトのボディに、アイボリーのボックス。","specs":"配合：CBD 60% / CBG 20% / テルペン 10%\n香り：CITRUS（オレンジ、レモン）\n内容量：1.0 mL\nカラー：ホワイト\n規格：510規格対応\n製造：国内製造\nTHC：不検出（検出限界以下）","notes":"20歳未満の方はご使用・ご購入いただけません。\n510規格対応バッテリーでご使用ください。推奨電圧は2.2V〜2.8Vです。\n体調に異変を感じた場合はただちに使用を中止してください。\n直射日光・高温多湿を避け、子どもの手の届かない場所で保管してください。"},"vq-night":{"body":"CBXを軸にした配合に、深みのあるジェラートの香り。石のような質感のブラックボックスに、1本ずつ収めてお届けします。","specs":"配合：CBX 30% / CBD 50% / テルペン 10%\n香り：GELATO（ベリー、クリーム）\n内容量：1.0 mL\nカラー：マットブラック\n規格：510規格対応\n製造：国内製造\nTHC：不検出（検出限界以下）","notes":"20歳未満の方はご使用・ご購入いただけません。\n510規格対応バッテリーでご使用ください。推奨電圧は2.2V〜2.8Vです。\n体調に異変を感じた場合はただちに使用を中止してください。\n直射日光・高温多湿を避け、子どもの手の届かない場所で保管してください。"},"vq-chill":{"body":"週末のゆったりした時間をイメージした、アーシーで奥行きのあるOGクッシュの香り。オリーブのボックス。","specs":"配合：CBD 55% / CBN 20% / テルペン 10%\n香り：OG KUSH（パイン、アース）\n内容量：1.0 mL\nカラー：ブラック\n規格：510規格対応\n製造：国内製造\nTHC：不検出（検出限界以下）","notes":"20歳未満の方はご使用・ご購入いただけません。\n510規格対応バッテリーでご使用ください。推奨電圧は2.2V〜2.8Vです。\n体調に異変を感じた場合はただちに使用を中止してください。\n直射日光・高温多湿を避け、子どもの手の届かない場所で保管してください。"},"vq-focus":{"body":"澄んだ空気をイメージした、キレのあるレモンヘイズの香り。ライトグレーのボックス。","specs":"配合：H4CBH 25% / CBD 50% / テルペン 10%\n香り：LEMON HAZE（レモン、ハーブ）\n内容量：1.0 mL\nカラー：ホワイト\n規格：510規格対応\n製造：国内製造\nTHC：不検出（検出限界以下）","notes":"20歳未満の方はご使用・ご購入いただけません。\n510規格対応バッテリーでご使用ください。推奨電圧は2.2V〜2.8Vです。\n体調に異変を感じた場合はただちに使用を中止してください。\n直射日光・高温多湿を避け、子どもの手の届かない場所で保管してください。"},"vq-tron":{"body":"CBXを配合したリキッドを、流線型の使い捨てデバイスに充填。電圧と残量が見えるデジタルディスプレイを搭載しています。","specs":"配合：CBX配合\n内容量：1.0 mL\nタイプ：使い捨てPOD（流線型）\nディスプレイ：デジタルディスプレイ（電圧・残量表示）\nカラー：ホワイト × ブラック\nTHC：不検出（検出限界以下）","notes":"20歳未満の方はご使用・ご購入いただけません。\n使い捨てデバイスのため、分解・充填はしないでください。\n体調に異変を感じた場合はただちに使用を中止してください。\n廃棄の際はお住まいの自治体のルールに従ってください。"},"vq-glo":{"body":"CBXを配合したリキッドを、充電できる使い捨てデバイスに充填。ライムグリーンのボディに、残量が見えるデジタルディスプレイを搭載しています。","specs":"配合：CBX配合\n内容量：1.0 mL\nタイプ：使い捨てPOD（充電可）\nディスプレイ：デジタルディスプレイ（残量表示）\nカラー：ライムグリーン × ブラック\nTHC：不検出（検出限界以下）","notes":"20歳未満の方はご使用・ご購入いただけません。\n使い捨てデバイスのため、分解・充填はしないでください。充電は付属の方法で行ってください。\n体調に異変を感じた場合はただちに使用を中止してください。\n廃棄の際はお住まいの自治体のルールに従ってください。"},"vq-set":{"body":"4つのバイブを1本ずつ揃えたセット。専用スリーブに収めてお届けします。","specs":"セット内容：DAY / NIGHT / CHILL / FOCUS 各1.0 mL\n規格：510規格対応\n製造：国内製造\nTHC：不検出（検出限界以下）","notes":"20歳未満の方はご使用・ご購入いただけません。\n510規格対応バッテリーでご使用ください。推奨電圧は2.2V〜2.8Vです。\n体調に異変を感じた場合はただちに使用を中止してください。\n直射日光・高温多湿を避け、子どもの手の届かない場所で保管してください。"}};
 const __blobCache = {};
 const safeImg = u => { if (!u || !/^data:/.test(u)) return u; if (__blobCache[u]) return __blobCache[u];
   try { const m = u.match(/^data:([^;,]+)?(;base64)?,(.*)$/); const bin = m[2] ? atob(m[3]) : decodeURIComponent(m[3]); const a = new Uint8Array(bin.length); for (let i = 0; i < bin.length; i++) a[i] = bin.charCodeAt(i);
@@ -705,6 +688,7 @@ class Component extends DCLogic {
     orders: [], shipFor: null, shipCarrier: 'ヤマト運輸', shipTrack: '',
     shipCfg: Object.assign({}, SHIP_DEFAULT), shipSaved: false, b2Msg: '', b2Ok: true,
     refundFor: null, rf: { amount: '', reason: '', restock: true },
+    nc: { open: false, label: '', note: '', msg: '', ok: false, busy: false }, localCats: [],
     np: { name: '', sku: '', price: '', stock: '', cat: 'cbd', img: '', body: '', specs: '', notes: '', msg: '', ok: false, editId: null }, delFor: null,
     coaList: (isProd() ? [] : COA).map((c, i) => ({ id: 'demo-' + i, productId: c.id, lot: c.lot, lab: c.lab, thc: c.thc, date: c.date, fileName: c.file === '未添付' ? '' : 'sample.pdf', url: null })),
     cf: { productId: '', lot: '', lab: '', thc: '0.00%（不検出）', date: '', fileName: '', msg: '', ok: false, busy: false }, coaDelFor: null, products: isProd() ? [] : PRODUCTS, customers: isProd() ? [] : CUSTOMERS, codes: isProd() ? [] : CODES, coupons: COUPONS, staff: STAFF,
@@ -715,9 +699,18 @@ class Component extends DCLogic {
 
   login() {
     const { email, pw } = this.state;
-    if (email.trim().toLowerCase() !== ADMIN.email || pw !== ADMIN.pw)
-      return this.setState({ err: 'メールアドレスまたはパスワードが正しくありません。' });
-    this.setState({ auth: true, err: '', pw: '' });
+    const F = window.VQFire;
+    if (this.state.loggingIn) return;
+    if (!email.trim() || !pw) return this.setState({ err: 'メールアドレスとパスワードを入力してください。' });
+    if (!F) return this.setState({ err: 'Firebase に接続できません。通信環境を確認して、ページを再読み込みしてください。' });
+    this.setState({ loggingIn: true, err: '' });
+    F.signIn(email.trim(), pw).then(u => {
+      if (!u || u.role !== 'admin') {
+        F.signOut().catch(() => {});
+        return this.setState({ loggingIn: false, err: 'このアカウントは管理者として登録されていません。Firestore の admins コレクションに、このアカウントの UID が登録されているか確認してください。' });
+      }
+      this.setState({ auth: true, loggingIn: false, err: '', pw: '' });
+    }).catch(e => this.setState({ loggingIn: false, err: F.msg(e) }));
   }
   componentDidMount() {
     const start = () => { if (!VQO()) return setTimeout(start, 100);
@@ -735,6 +728,8 @@ class Component extends DCLogic {
     if (this.unP) { this.unP(); this.unP = null; } if (this.unC) { this.unC(); this.unC = null; }
     const on = !!(F && F.user && F.user.role === 'admin');
     this.setState({ fireOn: on, fireUser: F && F.user ? F.user.email + '（' + (F.user.role === 'admin' ? '管理者' : '会員') + '）' : '' });
+    if (on) this.setState({ auth: true });
+    else if (!this.props.embedded) this.setState({ auth: false });
     if (!on) return;
     this.setState({ products: [], customers: [], codes: [], coaList: [], fireErr: null, fireLoaded: false });
     const ymd = d => d.getFullYear() + '/' + String(d.getMonth() + 1).padStart(2, '0') + '/' + String(d.getDate()).padStart(2, '0');
@@ -895,6 +890,29 @@ class Component extends DCLogic {
     if (s.rf.restock) this.restock(o.lines);
     this.setState({ refundFor: null });
   }
+  customCats() { const st = this.state.storeSettings; return this.state.fireOn ? ((st && Array.isArray(st.categories)) ? st.categories : []) : this.state.localCats; }
+  ncSet(k, v) { this.setState(s => ({ nc: Object.assign({}, s.nc, { [k]: v, msg: '' }) })); }
+  saveCats(next, after) {
+    const F = window.VQFire;
+    if (!this.state.fireOn) { this.setState({ localCats: next }); return after && after(); }
+    this.setState(s => ({ storeSettings: Object.assign({}, s.storeSettings || {}, { categories: next }), nc: Object.assign({}, s.nc, { busy: true }) }));
+    F.saveSettings({ categories: next }).then(() => { this.setState(s => ({ nc: Object.assign({}, s.nc, { busy: false }) })); if (after) after(); })
+      .catch(e => this.setState(s => ({ nc: Object.assign({}, s.nc, { busy: false, ok: false, msg: F.msg(e) }) })));
+  }
+  addCategory() {
+    const n = this.state.nc, label = n.label.trim(), cats = this.customCats();
+    if (n.busy) return;
+    if (!label) return this.ncSet('msg', 'カテゴリ名を入力してください。');
+    if (BASE_CATS.concat(cats).some(c => String(c.label).toLowerCase() === label.toLowerCase())) return this.ncSet('msg', '同じ名前のカテゴリがすでにあります。');
+    const key = 'c-' + Date.now().toString(36);
+    const next = cats.concat([{ key: key, label: label, en: /^[\x20-\x7e]+$/.test(label) ? label.toUpperCase() + ' LINE' : label, note: n.note.trim() }]);
+    this.saveCats(next, () => this.setState(s => ({ np: Object.assign({}, s.np, { cat: key }), nc: { open: true, label: '', note: '', msg: '「' + label + '」を追加しました。この商品のカテゴリに設定しています。', ok: true, busy: false } })));
+  }
+  removeCategory(c) {
+    const used = this.state.products.filter(p => p.category === c.key).length;
+    if (used) return this.setState(s => ({ nc: Object.assign({}, s.nc, { ok: false, msg: '「' + c.label + '」には商品が ' + used + ' 件あるため削除できません。先に商品のカテゴリを変更してください。' }) }));
+    this.saveCats(this.customCats().filter(x => x.key !== c.key), () => this.setState(s => ({ np: s.np.cat === c.key ? Object.assign({}, s.np, { cat: 'cbd' }) : s.np, nc: Object.assign({}, s.nc, { ok: true, msg: '「' + c.label + '」を削除しました。' }) })));
+  }
   npSet(k, v) { this.setState(s => ({ np: Object.assign({}, s.np, { [k]: v, msg: '' }) })); }
   startEdit(p) {
     this.setState({ np: { name: p.name || '', sku: p.sku || '', price: String(p.price || ''), stock: String(p.stock || ''), cat: p.category || 'cbd', img: p.img || '', body: p.body || (DEFAULT_COPY[p.id] || {}).body || '', specs: p.specs || (DEFAULT_COPY[p.id] || {}).specs || '', notes: p.notes || (DEFAULT_COPY[p.id] || {}).notes || '', msg: '', ok: false, editId: p.id } });
@@ -1045,6 +1063,7 @@ class Component extends DCLogic {
     const mixTotal = s.products.reduce((a, p) => a + Number(p.price) * (60 - Number(p.stock) % 40), 0);
     const t = new Date();
 
+    const missingIds = ((window.VQFire && window.VQFire.SEED_IDS) || []).filter(id => !s.products.some(p => p.id === id));
     return {
       locked: !s.auth && !this.props.embedded, unlocked: s.auth || !!this.props.embedded, noop: () => {},
       embedded: !!this.props.embedded, viewStore: () => { if (this.props.onViewStore) this.props.onViewStore(); },
@@ -1052,8 +1071,8 @@ class Component extends DCLogic {
       setEmail: e => this.setState({ email: e.target.value, err: '' }),
       setPw: e => this.setState({ pw: e.target.value, err: '' }),
       doLogin: () => this.login(),
-      doLogout: () => { if (this.props.embedded && this.props.onLogout) return this.props.onLogout(); this.setState({ auth: false, page: 'dash', email: '', pw: '' }); },
-      staffName: ADMIN.name, staffRole: ADMIN.role,
+      doLogout: () => { if (this.props.embedded && this.props.onLogout) return this.props.onLogout(); if (window.VQFire && window.VQFire.user) window.VQFire.signOut().catch(() => {}); this.setState({ auth: false, page: 'dash', email: '', pw: '' }); },
+      staffName: (window.VQFire && window.VQFire.user && window.VQFire.user.email) || ADMIN.name, staffRole: ADMIN.role,
       today: t.getFullYear() + '/' + String(t.getMonth() + 1).padStart(2, '0') + '/' + String(t.getDate()).padStart(2, '0'),
       pageTitle: nav.title, pageSub: nav.sub,
       connLabel: s.fireErr ? 'Firebase エラー' : s.fireOn ? 'Firebase 接続中' : 'デモデータ表示中',
@@ -1128,7 +1147,16 @@ class Component extends DCLogic {
       npMsg: s.np.msg, npHasMsg: !!s.np.msg, npMsgFg: s.np.ok ? '#1a6b3c' : '#a32222',
       setNpName: e => this.npSet('name', e.target.value), setNpSku: e => this.npSet('sku', e.target.value.toUpperCase()),
       setNpPrice: e => this.npSet('price', e.target.value.replace(/[^0-9]/g, '')), setNpStock: e => this.npSet('stock', e.target.value.replace(/[^0-9]/g, '')),
-      setNpCat: e => this.npSet('cat', e.target.value), setNpImg: e => this.npSet('img', e.target.value),
+      setNpCat: e => this.npSet('cat', e.target.value),
+      catOpts: (() => { const all = BASE_CATS.concat(this.customCats()); return all.some(c => c.key === s.np.cat) ? all : all.concat([{ key: s.np.cat, label: s.np.cat === 'referral' ? '紹介コード限定（廃止）' : s.np.cat }]); })(),
+      newCatOpen: !!s.nc.open, newCatBtn: s.nc.open ? '閉じる' : '＋ カテゴリ追加',
+      toggleNewCat: () => this.setState(st => ({ nc: { open: !st.nc.open, label: '', note: '', msg: '', ok: false, busy: false } })),
+      newCatLabel: s.nc.label, newCatNote: s.nc.note,
+      setNewCatLabel: e => this.ncSet('label', e.target.value), setNewCatNote: e => this.ncSet('note', e.target.value),
+      addCategory: () => this.addCategory(), addCatLabel: s.nc.busy ? '保存中…' : 'カテゴリを追加',
+      hasCustomCats: this.customCats().length > 0,
+      customCats: this.customCats().map(c => ({ label: c.label, count: s.products.filter(p => p.category === c.key).length + '件', removeAria: 'カテゴリ「' + c.label + '」を削除', remove: () => this.removeCategory(c) })),
+      hasCatMsg: !!s.nc.msg, catMsg: s.nc.msg, catMsgFg: s.nc.ok ? '#1a6b3c' : '#a32222', setNpImg: e => this.npSet('img', e.target.value),
       npBodyVal: s.np.body || '', npSpecsVal: s.np.specs || '', npNotesVal: s.np.notes || '',
       setNpBody: e => this.npSet('body', e.target.value), setNpSpecs: e => this.npSet('specs', e.target.value), setNpNotes: e => this.npSet('notes', e.target.value),
       npImgPreview: s.np.img ? "'" + safeImg(s.np.img) + "'" : 'none',
@@ -1155,9 +1183,9 @@ class Component extends DCLogic {
       syncText: s.fireErr ? 'Firebase エラー：' + s.fireErr + '（セキュリティルールと admins 登録を確認してください）'
         : s.fireOn ? 'Firebase（vqcbd-8ecd5）に接続中 — 入金確認・発送の操作は会員の注文履歴に即時反映されます'
         : 'デモモード（この端末のみ）— Firebase の管理者アカウントでログインすると本番データに切り替わります',
-      canSeed: !!s.fireOn && !!s.fireEmpty, seedLabel: s.seeding ? '投入中…' : '初期データを投入',
+      canSeed: !!s.fireOn && !!s.fireLoaded && missingIds.length > 0, missingCount: missingIds.length, seedLabel: s.seeding ? '登録中…' : 'ストアの商品を登録',
       seedFire: () => { if (s.seeding) return; this.setState({ seeding: true });
-        window.VQFire.seed().then(() => this.setState({ seeding: false })).catch(e => this.setState({ seeding: false, fireErr: e.code || String(e) })); },
+        window.VQFire.seedMissing().then(() => this.setState({ seeding: false })).catch(e => this.setState({ seeding: false, fireErr: e.code || String(e) })); },
 
       productRows: s.products.map(p => ({ name: p.name, sku: p.sku, imgUrl: "'" + safeImg(p.img) + "'",
         price: String(p.price), stock: String(p.stock),

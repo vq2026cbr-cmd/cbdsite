@@ -139,24 +139,6 @@
     </div>
   </sc-if>
 
-  <sc-if value="{{ lockOpen }}" hint-placeholder-val="{{ false }}">
-    <div style="position: fixed; inset: 0; z-index: 80; background: rgba(11,11,11,0.6); backdrop-filter: blur(6px); display: flex; align-items: center; justify-content: center; padding: 24px">
-      <div style="width: 100%; max-width: 760px; background: #121212; display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); max-height: 92vh; overflow-y: auto">
-        <div style="min-height: 320px; background-color: #151515; background-image: url('{{ lockImg }}'); background-size: cover; background-position: center 40%"></div>
-        <div style="padding: 40px 36px; display: flex; flex-direction: column; gap: 18px">
-          <span style="font-family: Jost, 'Noto Sans JP', sans-serif; font-size: 12px; letter-spacing: 0.3em; color: #9a9a97">REFERRAL ONLY</span>
-          <div style="font-size: 22px; font-weight: 500; line-height: 1.5">紹介コードをお持ちの方<br />限定の製品です</div>
-          <div style="font-family: Jost, 'Noto Sans JP', sans-serif; font-size: 15px; letter-spacing: 0.1em; color: #cfcfcc">{{ lockName }}</div>
-          <p style="font-size: 14px; line-height: 1.9; color: #cfcfcc; margin: 0">詳細の閲覧とご購入には、会員の方から受け取った紹介コードが必要です。</p>
-          <input type="text" value="{{ lockCode }}" onChange="{{ setLockCode }}" placeholder="VQ-XXXX-XXXX" style="width: 100%; box-sizing: border-box; border: 1px solid #2a2a2a; background: #151515; color: #f2f2f0; padding: 16px 20px; border-radius: 999px; font-size: 16px; font-family: inherit; letter-spacing: 0.08em" style-focus="border-color:#111111;outline:none" />
-          <sc-if value="{{ hasLockErr }}" hint-placeholder-val="{{ false }}"><div style="background: #f6e6e2; color: #9a3a26; padding: 12px 16px; font-size: 13px; line-height: 1.8">{{ lockErr }}</div></sc-if>
-          <button type="button" onClick="{{ doUnlock }}" style="border: none; background: #ececea; color: #0b0b0b; height: 56px; border-radius: 999px; font-family: inherit; font-size: 15px; font-weight: 500; letter-spacing: 0.06em; cursor: pointer" style-hover="background:#ffffff">コードを確認して見る</button>
-          <button type="button" onClick="{{ closeLock }}" style="border: none; background: transparent; color: #9a9a97; font-family: inherit; font-size: 14px; cursor: pointer; text-decoration: underline; text-underline-offset: 4px">閉じる</button>
-          <sc-if value="{{ showDemo }}" hint-placeholder-val="{{ false }}"><div style="font-size: 12px; color: #9a9a97; background: #0b0b0b; padding: 10px 14px">DEMO CODE：{{ lockDemo }}</div></sc-if>
-        </div>
-      </div>
-    </div>
-  </sc-if>
 
   <div style="position: sticky; top: 0; z-index: 40; background: rgba(11,11,11,0.92); backdrop-filter: blur(16px); border-bottom: 1px solid #262626" class="vq-head">
     <div class="vq-ticker" aria-hidden="true"><div class="vq-ticker-track"><span>v_Q</span><span>VANQUISH</span><span>RISE</span><span>DRIFT</span><span>AURORA</span><span>20歳以上の方のみご購入いただけます</span><span>¥8,000以上で送料無料</span><span>v_Q</span><span>VANQUISH</span><span>RISE</span><span>DRIFT</span><span>AURORA</span><span>20歳以上の方のみご購入いただけます</span><span>¥8,000以上で送料無料</span></div></div>
@@ -324,7 +306,6 @@
               <div style="position: relative; width: 100%; aspect-ratio: 3 / 4; background-color: #2e2e2e; background-image: url('{{ p.img }}'); background-size: cover; background-position: center 45%">
                 
                 <sc-if value="{{ p.soldOut }}" hint-placeholder-val="{{ false }}"><span style="position: absolute; inset: 0; background: rgba(255,255,255,0.62); display: flex; align-items: center; justify-content: center; text-align: center; pointer-events: none; z-index: 1"><span style="font-family: Jost, 'Noto Sans JP', sans-serif; font-size: clamp(18px, 2.2vw, 26px); font-weight: 400; letter-spacing: 0.3em; padding-left: 0.3em; text-align: center; white-space: nowrap; color: #cfcfcc">COMING SOON</span></span></sc-if>
-                <sc-if value="{{ p.locked }}" hint-placeholder-val="{{ false }}"><span style="position: absolute; inset: 0; background: rgba(17,17,17,0.45); display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 10px; color: #ffffff"><svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4"><rect x="5" y="11" width="14" height="10" rx="1"></rect><path d="M8 11V8a4 4 0 0 1 8 0v3"></path></svg><span style="font-family: Jost, 'Noto Sans JP', sans-serif; font-size: 12px; letter-spacing: 0.2em">紹介コード限定</span></span></sc-if>
                 <sc-if value="{{ p.hasOff }}" hint-placeholder-val="{{ false }}"><span style="position: absolute; top: 16px; right: 16px; background: #111111; color: #ffffff; font-family: Jost, 'Noto Sans JP', sans-serif; font-weight: 500; font-size: 12px; letter-spacing: 0.1em; padding: 6px 12px">{{ p.off }}</span></sc-if>
               </div>
               <div style="display: flex; flex-direction: column; gap: 8px; padding: 22px 22px 24px; flex: 1">
@@ -364,9 +345,6 @@
             <div style="width: 56px; height: 1px; background: {{ th.accent }}"></div>
             <div style="font-family: Jost, 'Noto Sans JP', sans-serif; font-size: 14px; font-weight: 400; letter-spacing: 0.4em; color: {{ th.sub }}">{{ th.tag }}</div>
           </div>
-          <sc-if value="{{ detailLocked }}" hint-placeholder-val="{{ false }}">
-            <div style="display: inline-flex; align-self: flex-start; align-items: center; gap: 8px; border: 1px solid {{ th.accent }}; color: {{ th.accent }}; font-family: Jost, 'Noto Sans JP', sans-serif; font-size: 12px; letter-spacing: 0.2em; padding: 7px 14px"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><rect x="5" y="11" width="14" height="10" rx="1"></rect><path d="M8 11V8a4 4 0 0 1 8 0v3"></path></svg>REFERRAL ONLY — 紹介コード限定</div>
-          </sc-if>
           <div>
             <h1 style="font-family: Jost, 'Noto Sans JP', sans-serif; font-size: clamp(26px, 2.8vw, 36px); font-weight: 300; line-height: 1.2; letter-spacing: 0.12em; margin: 0 0 10px">{{ detailName }}</h1>
             <div style="font-size: 15px; color: {{ th.sub }}">{{ detailNameJa }}</div>
@@ -438,7 +416,6 @@
               <div style="position: relative; width: 100%; aspect-ratio: 3 / 4; background-color: #2e2e2e; background-image: url('{{ p.img }}'); background-size: cover; background-position: center 45%">
                 
                 <sc-if value="{{ p.soldOut }}" hint-placeholder-val="{{ false }}"><span style="position: absolute; inset: 0; background: rgba(255,255,255,0.62); display: flex; align-items: center; justify-content: center; text-align: center; pointer-events: none; z-index: 1"><span style="font-family: Jost, 'Noto Sans JP', sans-serif; font-size: clamp(18px, 2.2vw, 26px); font-weight: 400; letter-spacing: 0.3em; padding-left: 0.3em; text-align: center; white-space: nowrap; color: #cfcfcc">COMING SOON</span></span></sc-if>
-                <sc-if value="{{ p.locked }}" hint-placeholder-val="{{ false }}"><span style="position: absolute; inset: 0; background: rgba(17,17,17,0.45); display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 10px; color: #ffffff"><svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4"><rect x="5" y="11" width="14" height="10" rx="1"></rect><path d="M8 11V8a4 4 0 0 1 8 0v3"></path></svg><span style="font-family: Jost, 'Noto Sans JP', sans-serif; font-size: 12px; letter-spacing: 0.2em">紹介コード限定</span></span></sc-if>
                 <sc-if value="{{ p.hasOff }}" hint-placeholder-val="{{ false }}"><span style="position: absolute; top: 16px; right: 16px; background: #111111; color: #ffffff; font-family: Jost, 'Noto Sans JP', sans-serif; font-weight: 500; font-size: 12px; letter-spacing: 0.1em; padding: 6px 12px">{{ p.off }}</span></sc-if>
               </div>
               <div style="display: flex; flex-direction: column; gap: 8px; padding: 22px 22px 24px; flex: 1">
@@ -946,10 +923,6 @@
                     <div style="font-family: Jost, 'Noto Sans JP', sans-serif; font-weight: 500; font-size: 11px; letter-spacing: 0.04em; color: #9a9a97; margin-bottom: 7px">生年月日（変更不可）</div>
                     <div style="font-size: 14px">{{ userDob }}</div>
                   </div>
-                  <div>
-                    <div style="font-family: Jost, 'Noto Sans JP', sans-serif; font-weight: 500; font-size: 11px; letter-spacing: 0.04em; color: #9a9a97; margin-bottom: 7px">紹介元コード</div>
-                    <div style="font-family: Jost, 'Noto Sans JP', sans-serif; font-weight: 500; font-size: 14px">{{ userInvitedBy }}</div>
-                  </div>
                 </div>
                 <label style="display: flex; gap: 12px; align-items: center; cursor: pointer">
                   <input type="checkbox" checked="{{ pfMail }}" onChange="{{ setPfMail }}" style="border-radius: 12px; accent-color: #111111" />
@@ -984,44 +957,6 @@
             </div>
           </sc-if>
 
-          <sc-if value="{{ myIsCode }}" hint-placeholder-val="{{ false }}">
-            <div>
-              <div style="font-family: Jost, 'Noto Sans JP', sans-serif; font-weight: 700; font-size: 24px; letter-spacing: 0.03em; margin-bottom: 8px">紹介コード</div>
-              <p style="font-size: 13px; line-height: 1.9; color: #9a9a97; margin: 0 0 22px">ご登録時に入力された紹介コードと、あなたが発行できる紹介コードです。</p>
-              <div style="border: 1px solid #0b0b0b; background: #121212; padding: 30px 24px; text-align: center; margin-bottom: 22px">
-                <div style="font-family: Jost, 'Noto Sans JP', sans-serif; font-weight: 500; font-size: 11px; letter-spacing: 0.04em; color: #f2f2f0; margin-bottom: 14px">REGISTERED CODE</div>
-                <div style="font-family: Jost, 'Noto Sans JP', sans-serif; font-weight: 500; font-size: 28px; letter-spacing: 0.04em; color: #f2f2f0">{{ userInvitedBy }}</div>
-                <sc-if value="{{ hasInviter }}" hint-placeholder-val="{{ false }}"><div style="font-size: 13px; color: #f2f2f0; margin-top: 12px">{{ inviterLabel }}</div></sc-if>
-                <div style="font-size: 12px; color: #9a9a97; margin-top: 8px">{{ codeStatus }}</div>
-              </div>
-              <sc-if value="{{ myCanIssue }}" hint-placeholder-val="{{ false }}">
-                <div style="border: 1px solid #e6e6e3; background: #151515; padding: 30px 24px; margin-bottom: 22px">
-                  <div style="font-family: Jost, 'Noto Sans JP', sans-serif; font-weight: 500; font-size: 11px; letter-spacing: 0.04em; color: #f2f2f0; margin-bottom: 8px">YOUR REFERRAL CODE</div>
-                  <div style="font-size: 13px; line-height: 1.9; color: #cfcfcc; margin-bottom: 18px">ご家族やご友人を招待できるあなた専用のコードです。このコードで登録した方には、あなたが紹介者として記録されます。</div>
-                  <sc-if value="{{ myNoCode }}" hint-placeholder-val="{{ false }}">
-                    <div style="display: flex; flex-direction: column; gap: 12px; align-items: flex-start">
-                      <button type="button" onClick="{{ issueMyCode }}" style="border: none; background: #ececea; color: #0b0b0b; padding: 15px 32px; border-radius: 999px; font-family: inherit; font-size: 14px; font-weight: 500; letter-spacing: 0.04em; cursor: pointer" style-hover="background:#ffffff">{{ myIssueLabel }}</button>
-                      <sc-if value="{{ myHasIssueErr }}" hint-placeholder-val="{{ false }}"><div style="font-size: 13px; color: #c62f2a">{{ myIssueErr }}</div></sc-if>
-                    </div>
-                  </sc-if>
-                  <sc-if value="{{ myHasCode }}" hint-placeholder-val="{{ false }}">
-                    <div style="display: flex; flex-wrap: wrap; gap: 18px; align-items: center; justify-content: space-between">
-                      <div style="font-family: Jost, 'Noto Sans JP', sans-serif; font-weight: 500; font-size: 28px; letter-spacing: 0.04em; color: #f2f2f0">{{ myOwnCode }}</div>
-                      <button type="button" onClick="{{ copyMyCode }}" style="border: 1px solid #e6e6e3; background: transparent; color: #f2f2f0; padding: 11px 22px; border-radius: 999px; font-family: inherit; font-size: 13px; cursor: pointer" style-hover="background:#ececea;color:#0b0b0b">{{ myCopyLabel }}</button>
-                    </div>
-                    <div style="display: flex; flex-wrap: wrap; gap: 24px; margin-top: 18px; padding-top: 16px; border-top: 1px solid #0b0b0b; font-size: 13px; color: #cfcfcc">
-                      <span>このコードでの登録　<b style="font-family: Jost, 'Noto Sans JP', sans-serif; font-size: 16px; color: #f2f2f0">{{ myCodeUses }}</b> 名</span>
-                      <span>状態　{{ myCodeState }}</span>
-                    </div>
-                  </sc-if>
-                </div>
-              </sc-if>
-              <sc-if value="{{ myCannotIssue }}" hint-placeholder-val="{{ false }}">
-                <div style="font-size: 13px; line-height: 1.9; color: #cfcfcc; background: #121212; padding: 16px 18px; margin-bottom: 6px">紹介コードの発行は、管理者が発行したコードでご登録いただいた会員の方のみご利用いただけます。</div>
-              </sc-if>
-              <div style="font-size: 12px; line-height: 1.9; color: #9a9a97; margin-top: 16px">紹介コードの第三者への公開（SNS・掲示板など）や不正利用が確認された場合、コードを無効化することがあります。</div>
-            </div>
-          </sc-if>
 
           <sc-if value="{{ myIsQuit }}" hint-placeholder-val="{{ false }}">
             <div>
@@ -1111,8 +1046,8 @@ const PRODUCTS = [
   { id: 'vq-day', line: 'CBG', vibe: 'DAY', flavor: 'CITRUS', img: IMG('box-day'), thumbs: [IMG('box-day'), IMG('scene-day'), IMG('pens'), IMG('hero-lineup')], sku: 'VQ-DAY-CT10', cat: 'DAY', name: 'v_Q DAY — CITRUS 1.0 mL', nameJa: 'デイ／シトラスの香り', price: 4980, was: 0, stock: 60, spec: 'CBD 60% / CBG 20% / テルペン 10%', slot: 'pod', rank: 2, isNew: false, lot: 'DAY-2609',
     body: '朝の光をイメージした、オレンジとレモンの明るいシトラスの香り。ホワイトのボディに、アイボリーのボックス。',
     specs: [['配合', 'CBD 60% / CBG 20% / テルペン 10%'], ['香り', 'CITRUS（オレンジ、レモン）'], ['内容量', '1.0 mL'], ['カラー', 'ホワイト'], ['規格', '510規格対応'], ['製造', '国内製造'], ['THC', '不検出（検出限界以下）']], notes: COMMON_NOTES },
-  { id: 'vq-night', locked: true, vibe: 'NIGHT', flavor: 'CBX', img: IMG('night-card'), main: IMG('night-main'), thumbs: [IMG('night-main'), IMG('night-open'), IMG('night-macro'), IMG('night-row')], sku: 'VQ-NGT-GL10', cat: 'NIGHT', name: 'v_Q NIGHT — CBX 1.0 mL', nameJa: 'ナイト／紹介コード限定モデル', price: 4980, was: 0, stock: 42, spec: 'CBX 30% / CBD 50% / テルペン 10%', slot: 'pod', rank: 1, isNew: false, lot: 'NGT-2609',
-    body: '紹介コードをお持ちの方だけの限定モデル。CBXを軸にした配合に、深みのあるジェラートの香り。石のような質感のブラックボックスに、1本ずつ収めてお届けします。',
+  { id: 'vq-night', vibe: 'NIGHT', flavor: 'CBX', img: IMG('night-card'), main: IMG('night-main'), thumbs: [IMG('night-main'), IMG('night-open'), IMG('night-macro'), IMG('night-row')], sku: 'VQ-NGT-GL10', cat: 'NIGHT', name: 'v_Q NIGHT — CBX 1.0 mL', nameJa: 'ナイト／ジェラートの香り', price: 4980, was: 0, stock: 42, spec: 'CBX 30% / CBD 50% / テルペン 10%', slot: 'pod', rank: 1, isNew: false, lot: 'NGT-2609',
+    body: 'CBXを軸にした配合に、深みのあるジェラートの香り。石のような質感のブラックボックスに、1本ずつ収めてお届けします。',
     specs: [['配合', 'CBX 30% / CBD 50% / テルペン 10%'], ['香り', 'GELATO（ベリー、クリーム）'], ['内容量', '1.0 mL'], ['カラー', 'マットブラック'], ['規格', '510規格対応'], ['製造', '国内製造'], ['THC', '不検出（検出限界以下）']], notes: COMMON_NOTES },
   { id: 'vq-chill', line: 'CBD', vibe: 'CHILL', flavor: 'OG KUSH', img: IMG('box-chill'), thumbs: [IMG('box-chill'), IMG('scene-set'), IMG('pens'), IMG('hero-lineup')], sku: 'VQ-CHL-OG10', cat: 'CHILL', name: 'v_Q CHILL — OG KUSH 1.0 mL', nameJa: 'チル／OGクッシュの香り', price: 4980, was: 5480, stock: 35, spec: 'CBD 55% / CBN 20% / テルペン 10%', slot: 'pod', rank: 3, isNew: false, lot: 'CHL-2609',
     body: '週末のゆったりした時間をイメージした、アーシーで奥行きのあるOGクッシュの香り。オリーブのボックス。',
@@ -1120,15 +1055,15 @@ const PRODUCTS = [
   { id: 'vq-focus', line: 'CBD', vibe: 'FOCUS', flavor: 'LEMON HAZE', img: IMG('box-focus'), thumbs: [IMG('box-focus'), IMG('scene-set'), IMG('pens'), IMG('hero-lineup')], sku: 'VQ-FCS-LH10', cat: 'FOCUS', name: 'v_Q FOCUS — LEMON HAZE 1.0 mL', nameJa: 'フォーカス／レモンヘイズの香り', price: 4980, was: 0, stock: 28, spec: 'H4CBH 25% / CBD 50% / テルペン 10%', slot: 'pod', rank: 4, isNew: true, lot: 'FCS-2609',
     body: '澄んだ空気をイメージした、キレのあるレモンヘイズの香り。ライトグレーのボックス。',
     specs: [['配合', 'H4CBH 25% / CBD 50% / テルペン 10%'], ['香り', 'LEMON HAZE（レモン、ハーブ）'], ['内容量', '1.0 mL'], ['カラー', 'ホワイト'], ['規格', '510規格対応'], ['製造', '国内製造'], ['THC', '不検出（検出限界以下）']], notes: COMMON_NOTES },
-  { id: 'vq-tron', locked: true, theme: 'TRON', vibe: 'CBX', flavor: 'TRON Pro', img: IMG('tron-card'), main: IMG('tron-main'), wide: IMG('tron-wide'), thumbs: [IMG('tron-main'), IMG('tron-d1'), IMG('tron-d2'), IMG('tron-d3')], sku: 'VQ-CBX-TRN10', cat: 'CBX', name: 'v_Q CBX — TRON Pro 1.0 mL', nameJa: 'デジタルディスプレイ搭載 使い捨てデバイス／紹介コード限定', price: 6980, was: 0, stock: 30, spec: 'CBX配合 / 使い捨てPOD / 流線型', slot: 'device', rank: 6, isNew: true, lot: 'TRN-2609',
-    body: 'CBXを配合したリキッドを、流線型の使い捨てデバイスに充填。電圧と残量が見えるデジタルディスプレイを搭載しています。紹介コードをお持ちの方だけの限定モデルです。',
+  { id: 'vq-tron', theme: 'TRON', vibe: 'CBX', flavor: 'TRON Pro', img: IMG('tron-card'), main: IMG('tron-main'), wide: IMG('tron-wide'), thumbs: [IMG('tron-main'), IMG('tron-d1'), IMG('tron-d2'), IMG('tron-d3')], sku: 'VQ-CBX-TRN10', cat: 'CBX', name: 'v_Q CBX — TRON Pro 1.0 mL', nameJa: 'デジタルディスプレイ搭載 使い捨てデバイス', price: 6980, was: 0, stock: 30, spec: 'CBX配合 / 使い捨てPOD / 流線型', slot: 'device', rank: 6, isNew: true, lot: 'TRN-2609',
+    body: 'CBXを配合したリキッドを、流線型の使い捨てデバイスに充填。電圧と残量が見えるデジタルディスプレイを搭載しています。',
     specs: [['配合', 'CBX配合'], ['内容量', '1.0 mL'], ['タイプ', '使い捨てPOD（流線型）'], ['ディスプレイ', 'デジタルディスプレイ（電圧・残量表示）'], ['カラー', 'ホワイト × ブラック'], ['THC', '不検出（検出限界以下）']],
     notes: ['20歳未満の方はご使用・ご購入いただけません。', '使い捨てデバイスのため、分解・充填はしないでください。', '体調に異変を感じた場合はただちに使用を中止してください。', '廃棄の際はお住まいの自治体のルールに従ってください。'] },
-  { id: 'vq-glo', locked: true, theme: 'GLO', vibe: 'CBX', flavor: 'GLO Pro', img: IMG('glo-card'), main: IMG('glo-main'), wide: IMG('glo-wide'), thumbs: [IMG('glo-main'), IMG('glo-d1'), IMG('glo-d2'), IMG('glo-d3')], sku: 'VQ-CBX-GLO10', cat: 'CBX', name: 'v_Q CBX — GLO Pro 1.0 mL', nameJa: 'デジタルディスプレイ搭載 充電式使い捨てデバイス／紹介コード限定', price: 7480, was: 0, stock: 24, spec: 'CBX配合 / 使い捨てPOD / 充電可', slot: 'device', rank: 7, isNew: true, lot: 'GLO-2609',
-    body: 'CBXを配合したリキッドを、充電できる使い捨てデバイスに充填。ライムグリーンのボディに、残量が見えるデジタルディスプレイを搭載しています。紹介コードをお持ちの方だけの限定モデルです。',
+  { id: 'vq-glo', theme: 'GLO', vibe: 'CBX', flavor: 'GLO Pro', img: IMG('glo-card'), main: IMG('glo-main'), wide: IMG('glo-wide'), thumbs: [IMG('glo-main'), IMG('glo-d1'), IMG('glo-d2'), IMG('glo-d3')], sku: 'VQ-CBX-GLO10', cat: 'CBX', name: 'v_Q CBX — GLO Pro 1.0 mL', nameJa: 'デジタルディスプレイ搭載 充電式使い捨てデバイス', price: 7480, was: 0, stock: 24, spec: 'CBX配合 / 使い捨てPOD / 充電可', slot: 'device', rank: 7, isNew: true, lot: 'GLO-2609',
+    body: 'CBXを配合したリキッドを、充電できる使い捨てデバイスに充填。ライムグリーンのボディに、残量が見えるデジタルディスプレイを搭載しています。',
     specs: [['配合', 'CBX配合'], ['内容量', '1.0 mL'], ['タイプ', '使い捨てPOD（充電可）'], ['ディスプレイ', 'デジタルディスプレイ（残量表示）'], ['カラー', 'ライムグリーン × ブラック'], ['THC', '不検出（検出限界以下）']],
     notes: ['20歳未満の方はご使用・ご購入いただけません。', '使い捨てデバイスのため、分解・充填はしないでください。充電は付属の方法で行ってください。', '体調に異変を感じた場合はただちに使用を中止してください。', '廃棄の際はお住まいの自治体のルールに従ってください。'] },
-  { id: 'vq-set', locked: true, vibe: 'SET', flavor: '4 VIBES', img: IMG('scene-set'), thumbs: [IMG('scene-set'), IMG('hero-lineup'), IMG('box-day'), IMG('night-card')], sku: 'VQ-SET-4', cat: 'SET', name: 'v_Q VIBE SET — 4本セット', nameJa: 'DAY・NIGHT・CHILL・FOCUS 各1本', price: 17800, was: 19920, stock: 20, spec: '1.0 mL × 4本', slot: 'set', rank: 5, isNew: true, lot: '各製品ページ参照',
+  { id: 'vq-set', vibe: 'SET', flavor: '4 VIBES', img: IMG('scene-set'), thumbs: [IMG('scene-set'), IMG('hero-lineup'), IMG('box-day'), IMG('night-card')], sku: 'VQ-SET-4', cat: 'SET', name: 'v_Q VIBE SET — 4本セット', nameJa: 'DAY・NIGHT・CHILL・FOCUS 各1本', price: 17800, was: 19920, stock: 20, spec: '1.0 mL × 4本', slot: 'set', rank: 5, isNew: true, lot: '各製品ページ参照',
     body: '4つのバイブを1本ずつ揃えたセット。専用スリーブに収めてお届けします。',
     specs: [['セット内容', 'DAY / NIGHT / CHILL / FOCUS 各1.0 mL'], ['規格', '510規格対応'], ['製造', '国内製造'], ['THC', '不検出（検出限界以下）']], notes: COMMON_NOTES }
 ];
@@ -1149,7 +1084,18 @@ const GROUPS = [
   { key: 'CBD', label: 'CBD', en: 'CBD LINE', note: 'CBDをベースにした配合。', img: 'assets/vq-s/drift-bg.svg' },
   { key: 'CBX', label: 'CBX', en: 'CBX LINE', note: 'CBXを配合した製品。', img: 'vanquish' }
 ];
-const inGroup = (p, k) => k === 'ALL' ? true : k === 'REF' ? !!p.locked : k === 'CBX' ? /CBX/.test(p.spec) : k === 'CBG' ? p.line === 'CBG' : k === 'CBD' ? (p.line === 'CBD' || (!p.line && !/CBX/.test(p.spec))) : false;
+// 管理画面で追加したカテゴリ（Firestore settings/store.categories）をストアの分類に加える
+const BASE_GROUPS = GROUPS.slice();
+const CAT_GROUP = { cbg: 'CBG', cbd: 'CBD', cbx: 'CBX', referral: 'CBX' };
+const CUSTOM_LABEL = {};
+const setCustomGroups = st => {
+  const cs = st && Array.isArray(st.categories) ? st.categories : [];
+  Object.keys(CUSTOM_LABEL).forEach(k => delete CUSTOM_LABEL[k]);
+  GROUPS.length = 0; BASE_GROUPS.forEach(g => GROUPS.push(g));
+  cs.forEach(c => { if (!c || !c.key || !c.label) return; CUSTOM_LABEL[c.key] = c.label;
+    GROUPS.push({ key: c.key, label: c.label, en: c.en || c.label, note: c.note || '', img: 'hero-lineup', custom: true }); });
+};
+const inGroup = (p, k) => k === 'ALL' ? true : k === 'REF' ? !!p.locked : p.catKey ? (CAT_GROUP[p.catKey] || p.catKey) === k : k === 'CBX' ? /CBX/.test(p.spec) : k === 'CBG' ? p.line === 'CBG' : k === 'CBD' ? (p.line === 'CBD' || (!p.line && !/CBX/.test(p.spec))) : false;
 const groupOf = p => p.locked ? 'REF' : (p.line || 'CBD');
 
 const SLIDES = [
@@ -1244,7 +1190,6 @@ const prodMode = () => !!window.VQ_PROD || /github\.io$/.test(location.hostname)
 if (prodMode()) { MASTER.forEach(p => { p.hidden = true; p.stock = 0; }); PRODUCTS.length = 0; }
 const syncProducts = list => {
   PSTATE.loaded = true; PSTATE.error = '';
-  if (!list.length && !prodMode()) return;
   const ids = {};
   list.forEach(d => { ids[d.id] = 1; let p = byId(d.id); if (!p) { p = makeProduct(d); MASTER.push(p); }
     if (typeof d.price === 'number') p.price = d.price; if (typeof d.stock === 'number') p.stock = d.stock;
@@ -1252,6 +1197,7 @@ const syncProducts = list => {
     if (d.name && p.isNew && p.rank === 99) p.name = d.name; if (typeof d.body === 'string' && d.body.trim()) p.body = d.body;
     if (typeof d.specs === 'string' && d.specs.trim()) p.specs = d.specs.split('\n').map(l => l.trim()).filter(Boolean).map(l => { const i = l.search(/[：:]/); return i > 0 ? [l.slice(0, i).trim(), l.slice(i + 1).trim()] : ['', l]; });
     if (typeof d.notes === 'string' && d.notes.trim()) p.notes = d.notes.split('\n').map(l => l.trim()).filter(Boolean);
+    if (d.category) p.catKey = d.category;
     p.hidden = d.published === false; p.locked = false; });
   MASTER.forEach(p => { if (!ids[p.id]) p.hidden = true; });
   PRODUCTS.length = 0; MASTER.filter(p => !p.hidden).forEach(p => PRODUCTS.push(p));
@@ -1370,7 +1316,7 @@ class Component extends DCLogic {
         e => { PSTATE.error = e.code || e.message || String(e); console.warn('[VQFire products]', PSTATE.error); this.forceUpdate(); });
       if (this.unCoa) this.unCoa();
       if (F.subscribeCoa) this.unCoa = F.subscribeCoa(list => this.setState({ coa: list }), e => console.warn('[VQFire coa]', e.code || e));
-      this.unS = F.subscribeSettings(st => this.setState({ settings: st }), e => console.warn('[VQFire settings]', e.code || e));
+      this.unS = F.subscribeSettings(st => { setCustomGroups(st); this.setState({ settings: st }); }, e => console.warn('[VQFire settings]', e.code || e));
       if (F.user) this.fireAuth(F.user); };
     if (window.VQFire) fireStart(); else window.addEventListener('vqfire-ready', fireStart, { once: true });
   }
@@ -1463,9 +1409,7 @@ class Component extends DCLogic {
   }
   signup() {
     const f = this.state.su;
-    const code = '';
     const err = m => this.setState({ authError: m });
-    if (code && !window.VQFire && VALID_CODES.indexOf(code) < 0) return err('紹介コードが確認できません。空欄のままでもご登録いただけます。');
     if (!f.name.trim()) return err('お名前を入力してください。');
     const y = parseInt(f.y, 10), m = parseInt(f.m, 10), d = parseInt(f.d, 10);
     if (!y || !m || !d || m < 1 || m > 12 || d < 1 || d > 31) return err('生年月日を正しく入力してください。');
@@ -1480,9 +1424,8 @@ class Component extends DCLogic {
       this.setState({ authBusy: true, authError: '' });
       (async () => {
         try {
-          if (code && !(await F.checkCode(code))) throw { code: 'vq/code' };
           this.loggingIn = true;
-          const u = await F.signUp({ email: f.email.trim(), pw: f.pw, name: f.name.trim(), code: code,
+          const u = await F.signUp({ email: f.email.trim(), pw: f.pw, name: f.name.trim(),
             birthDate: y + '-' + String(m).padStart(2, '0') + '-' + String(d).padStart(2, '0') });
           this.loggingIn = false; lsSet(SESSION_KEY, { ts: Date.now(), kind: 'fire' }); lsSet(AGE_KEY, { ts: Date.now() });
           this.applyFireUser(u, false);
@@ -1490,7 +1433,7 @@ class Component extends DCLogic {
           window.scrollTo(0, 0);
         } catch (e) {
           this.loggingIn = false;
-          this.setState({ authBusy: false, authError: e && e.code === 'vq/code' ? '紹介コードが確認できません。空欄のままでもご登録いただけます。' : F.msg(e) });
+          this.setState({ authBusy: false, authError: F.msg(e) });
         }
       })();
       return;
@@ -1631,7 +1574,7 @@ class Component extends DCLogic {
   pwf(k, v) { this.setState(s => ({ pwf: Object.assign({}, s.pwf, { [k]: v }), pwMsg: '' })); }
 
   card(p) {
-    return { name: p.name, img: p.img, cat: p.cat, price: YEN(p.price), was: p.was ? '¥' + YEN(p.was) : '', spec: p.spec, slot: p.slot, rank: p.rank, hasOff: !!p.was, off: p.was ? Math.round((1 - p.price / p.was) * 100) + '%OFF' : '', priceColor: p.was ? '#111111' : '#111111', showRank: false, locked: !!p.locked && !this.state.unlocked, soldOut: this.stockOf(p.id) <= 0 && !(p.locked && !this.state.unlocked), open: () => this.openProduct(p.id) };
+    return { name: p.name, img: p.img, cat: p.cat, price: YEN(p.price), was: p.was ? '¥' + YEN(p.was) : '', spec: (p.catKey && CUSTOM_LABEL[p.catKey]) || p.spec, slot: p.slot, rank: p.rank, hasOff: !!p.was, off: p.was ? Math.round((1 - p.price / p.was) * 100) + '%OFF' : '', priceColor: p.was ? '#111111' : '#111111', showRank: false, locked: !!p.locked && !this.state.unlocked, soldOut: this.stockOf(p.id) <= 0 && !(p.locked && !this.state.unlocked), open: () => this.openProduct(p.id) };
   }
 
   renderVals() {
@@ -1643,6 +1586,7 @@ class Component extends DCLogic {
     const authed = !!(s.user || s.admin);
     const gate = (this.props.ageGate ?? true) && !s.verified && !s.declined && !authed;
     const p = MASTER.find(x => x.id === s.pid) || null;
+    const shown = g => !g.custom || PRODUCTS.some(x => inGroup(x, g.key));
     const hk = GROUPS.some(g => g.key === s.homeTab) ? s.homeTab : 'ALL';
     const fk = GROUPS.some(g => g.key === s.filter) ? s.filter : 'ALL';
     const listed = fk === 'ALL' ? PRODUCTS : PRODUCTS.filter(x => inGroup(x, fk));
@@ -1819,8 +1763,8 @@ class Component extends DCLogic {
       cats: CATS.map((c, ci) => ({ bg: ['#1c1a33','#15291c','#132631','#2a1822','#1f2917','#141416'][ci % 6], fg: '#ffffff', mark: c.mark, en: c.en, ja: c.ja, open: () => { this.setState({ filter: c.key }); this.go('list'); } })),
       ranked: PRODUCTS.slice().sort((a, b) => a.rank - b.rank).slice(0, 6).map(x => this.card(x)),
       newItems: PRODUCTS.filter(x => x.isNew).concat(PRODUCTS.filter(x => !x.isNew)).slice(0, 6).map(x => this.card(x)),
-      homeTabs: GROUPS.map(c => ({ label: c.label, bg: hk === c.key ? '#ffffff' : 'transparent', color: hk === c.key ? '#000000' : '#ffffff', bd: hk === c.key ? '#ffffff' : 'rgba(255,255,255,0.35)', select: () => this.setState({ homeTab: c.key }) })),
-      genreTiles: GROUPS.filter(g => g.key !== 'ALL').map(g => ({ label: g.label, img: g.img.indexOf('/') >= 0 ? g.img : IMG(g.img), isRef: g.key === 'REF', count: PRODUCTS.filter(x => inGroup(x, g.key)).length + ' ITEMS', open: () => { this.setState({ filter: g.key }); this.go('list'); } })),
+      homeTabs: GROUPS.filter(shown).map(c => ({ label: c.label, bg: hk === c.key ? '#ffffff' : 'transparent', color: hk === c.key ? '#000000' : '#ffffff', bd: hk === c.key ? '#ffffff' : 'rgba(255,255,255,0.35)', select: () => this.setState({ homeTab: c.key }) })),
+      genreTiles: GROUPS.filter(g => g.key !== 'ALL' && shown(g)).map(g => ({ label: g.label, img: g.custom ? ((PRODUCTS.find(x => inGroup(x, g.key)) || {}).img || IMG('hero-lineup')) : g.img.indexOf('/') >= 0 ? g.img : IMG(g.img), isRef: g.key === 'REF', count: PRODUCTS.filter(x => inGroup(x, g.key)).length + ' ITEMS', open: () => { this.setState({ filter: g.key }); this.go('list'); } })),
       faqs: [
         ['購入するにはどうすればいいですか？', '会員登録（生年月日による年齢確認）のうえ、ログインしてご購入いただけます。'],
         ['THCは含まれていますか？', '全ロットで第三者機関の分析を実施しており、THCは検出限界以下です。成分分析書（COA）は商品ページで確認できます。'],
@@ -1828,7 +1772,7 @@ class Component extends DCLogic {
       ].map(([q, a], i) => ({ q, a, open: s.faq === i, icon: s.faq === i ? '−' : '+', iconBg: s.faq === i ? '#111111' : '#f3f3f1', iconFg: s.faq === i ? '#ffffff' : '#111111', toggle: () => this.setState({ faq: s.faq === i ? -1 : i }) })),
       activeCat: (GROUPS.find(g => g.key === fk) || GROUPS[0]).label,
       resultCount: listed.length,
-      filters: GROUPS.map(c => ({ label: c.label, color: fk === c.key ? '#ffffff' : '#111111', bg: fk === c.key ? (c.key === 'REF' ? '#111111' : '#111111') : 'rgba(255,255,255,0.85)', select: () => this.setState({ filter: c.key }) })),
+      filters: GROUPS.filter(shown).map(c => ({ label: c.label, color: fk === c.key ? '#ffffff' : '#111111', bg: fk === c.key ? (c.key === 'REF' ? '#111111' : '#111111') : 'rgba(255,255,255,0.85)', select: () => this.setState({ filter: c.key }) })),
       listSections: GROUPS.filter(g => g.key !== 'ALL' && (fk === 'ALL' || fk === g.key)).map(g => { const items = PRODUCTS.filter(x => inGroup(x, g.key)); return { label: g.label, en: g.en, note: g.note, count: items.length + '件', accent: g.key === 'REF' ? '#111111' : '#6c6c69', lineColor: g.key === 'REF' ? '#111111' : '#111111', items: items.map(x => this.card(x)) }; }).filter(g => g.items.length),
       listed: listed.map(x => this.card(x)),
       qty: s.qty,
