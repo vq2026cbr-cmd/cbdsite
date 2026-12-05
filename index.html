@@ -10,7 +10,6 @@
 <body>
 <x-dc>
 <helmet>
-<script>window.VQ_PROD = true;</script>
 <script src="vq-wire.js"></script>
 
 <script src="./vq-orders.js"></script>
@@ -99,7 +98,7 @@
 </helmet>
 
 <sc-if value="{{ showAdmin }}" hint-placeholder-val="{{ false }}">
-  <dc-import name="v_Q Admin" embedded="{{ true }}" on-logout="{{ adminLogout }}" on-view-store="{{ adminViewStore }}" hint-size="100%,100vh"></dc-import>
+  <dc-import name="vQ-Admin" embedded="{{ true }}" on-logout="{{ adminLogout }}" on-view-store="{{ adminViewStore }}" hint-size="100%,100vh"></dc-import>
 </sc-if>
 
 <sc-if value="{{ showStore }}" hint-placeholder-val="{{ true }}">
@@ -241,7 +240,7 @@
           <div style="display: flex; flex-direction: column; border-top: 1px solid rgba(255,255,255,0.16)">
             <div style="padding: 28px 0; border-bottom: 1px solid rgba(255,255,255,0.16); display: flex; gap: 28px; align-items: baseline"><span style="font-family: Jost, 'Noto Sans JP', sans-serif; font-size: 14px; font-weight: 300; letter-spacing: 0.2em; color: rgba(255,255,255,0.55)">01</span><div><div style="font-size: 18px; font-weight: 500">第三者機関で全ロット検査</div><div style="font-size: 14px; color: rgba(255,255,255,0.6); margin-top: 6px">COAを製品ページで公開</div></div></div>
             <div style="padding: 28px 0; border-bottom: 1px solid rgba(255,255,255,0.16); display: flex; gap: 28px; align-items: baseline"><span style="font-family: Jost, 'Noto Sans JP', sans-serif; font-size: 14px; font-weight: 300; letter-spacing: 0.2em; color: rgba(255,255,255,0.55)">02</span><div><div style="font-size: 18px; font-weight: 500">510規格・国内製造</div><div style="font-size: 14px; color: rgba(255,255,255,0.6); margin-top: 6px">すべて1.0 mL</div></div></div>
-            <div style="padding: 28px 0; border-bottom: 1px solid rgba(255,255,255,0.16); display: flex; gap: 28px; align-items: baseline"><span style="font-family: Jost, 'Noto Sans JP', sans-serif; font-size: 14px; font-weight: 300; letter-spacing: 0.2em; color: rgba(255,255,255,0.55)">03</span><div><div style="font-size: 18px; font-weight: 500">14時までのご注文で当日発送</div><div style="font-size: 14px; color: rgba(255,255,255,0.6); margin-top: 6px">¥{{ freeShipLabel }}以上で送料無料</div></div></div>
+            <div style="padding: 28px 0; border-bottom: 1px solid rgba(255,255,255,0.16); display: flex; gap: 28px; align-items: baseline"><span style="font-family: Jost, 'Noto Sans JP', sans-serif; font-size: 14px; font-weight: 300; letter-spacing: 0.2em; color: rgba(255,255,255,0.55)">03</span><div><div style="font-size: 18px; font-weight: 500">ご注文から3営業日以内に発送</div><div style="font-size: 14px; color: rgba(255,255,255,0.6); margin-top: 6px">¥{{ freeShipLabel }}以上で送料無料</div></div></div>
           </div>
         </div>
       </div>
@@ -526,6 +525,7 @@
                   <span style="display: block; font-size: 13px; line-height: 1.9; color: #cfcfcc">ご注文確定後に振込先をご案内します。ご入金確認後の発送となります。振込手数料はお客様のご負担となります。</span>
                 </span>
               </button>
+              <sc-if value="{{ showPaypay }}" hint-placeholder-val="{{ false }}">
               <button type="button" onClick="{{ payPaypay }}" style="border: 1px solid {{ ppBd }}; background: #151515; padding: 20px; text-align: left; font-family: inherit; color: #f2f2f0; cursor: pointer; display: grid; grid-template-columns: 20px minmax(0, 1fr); gap: 14px; align-items: start">
                 <span style="width: 18px; height: 18px; border-radius: 50%; border: 1px solid #e6e6e3; display: flex; align-items: center; justify-content: center; margin-top: 2px"><span style="width: 10px; height: 10px; border-radius: 50%; background: {{ ppDot }}"></span></span>
                 <span>
@@ -533,6 +533,7 @@
                   <span style="display: block; font-size: 13px; line-height: 1.9; color: #cfcfcc">{{ ppDesc }}</span>
                 </span>
               </button>
+              </sc-if>
             </div>
             <sc-if value="{{ isBank }}" hint-placeholder-val="{{ true }}">
               <div style="margin-top: 16px; border: 1px solid #2a2a2a; background: #151515; padding: 20px 22px">
@@ -611,7 +612,7 @@
     <div style="max-width: 900px; margin: 0 auto; padding: 46px 24px 0">
       <div style="font-family: Jost, 'Noto Sans JP', sans-serif; font-weight: 500; font-size: 11px; letter-spacing: 0.04em; color: #9a9a97; margin-bottom: 22px">HOME / LEGAL</div>
       <div style="display: flex; align-items: baseline; gap: 16px; margin-bottom: 26px">
-        <h1 style="font-family: Jost, 'Noto Sans JP', sans-serif; font-weight: 700; font-size: 40px; letter-spacing: 0.03em; margin: 0">LEGAL</h1>
+        <h1 style="font-family: Jost, 'Noto Sans JP', sans-serif; font-weight: 700; font-size: 40px; letter-spacing: 0.03em; margin: 0; color: #f2f2f0">LEGAL</h1>
         <span style="font-family: Jost, 'Noto Sans JP', sans-serif; font-weight: 500; font-size: 12px; letter-spacing: 0.04em; color: #9a9a97">各種表記・規約</span>
       </div>
 
@@ -623,13 +624,13 @@
 
       <sc-if value="{{ legalIsTokusho }}" hint-placeholder-val="{{ true }}">
         <div>
-          <div style="font-family: Jost, 'Noto Sans JP', sans-serif; font-weight: 700; font-size: 26px; letter-spacing: 0.03em; margin-bottom: 8px">特定商取引法に基づく表記</div>
+          <div style="font-family: Jost, 'Noto Sans JP', sans-serif; font-weight: 700; font-size: 26px; letter-spacing: 0.03em; margin-bottom: 8px; color: #f2f2f0">特定商取引法に基づく表記</div>
           <p style="font-size: 13px; line-height: 1.95; color: #9a9a97; margin: 0 0 30px">特定商取引法第11条に基づき、通信販売についての表示を掲載しています。</p>
           <div style="border-top: 1px solid #2a2a2a">
             <sc-for list="{{ tokushoRows }}" as="r" hint-placeholder-count="12">
               <div style="display: grid; grid-template-columns: minmax(0, 220px) minmax(0, 1fr); gap: 20px; border-bottom: 1px solid #2a2a2a; padding: 18px 0">
                 <div style="font-family: Jost, 'Noto Sans JP', sans-serif; font-weight: 500; font-size: 12px; letter-spacing: 0.04em; color: #f2f2f0; line-height: 1.9">{{ r.k }}</div>
-                <div style="font-size: 14px; line-height: 2; color: #23272e; white-space: pre-line">{{ r.v }}</div>
+                <div style="font-size: 14px; line-height: 2; color: #cfcfcc; white-space: pre-line">{{ r.v }}</div>
               </div>
             </sc-for>
           </div>
@@ -638,7 +639,7 @@
 
       <sc-if value="{{ legalIsPrivacy }}" hint-placeholder-val="{{ false }}">
         <div>
-          <div style="font-family: Jost, 'Noto Sans JP', sans-serif; font-weight: 700; font-size: 26px; letter-spacing: 0.03em; margin-bottom: 8px">個人情報の取り扱い</div>
+          <div style="font-family: Jost, 'Noto Sans JP', sans-serif; font-weight: 700; font-size: 26px; letter-spacing: 0.03em; margin-bottom: 8px; color: #f2f2f0">個人情報の取り扱い</div>
           <p style="font-size: 13px; line-height: 1.95; color: #9a9a97; margin: 0 0 30px">当店は、お客様の個人情報を以下の方針に基づき適切に管理いたします。</p>
           <sc-for list="{{ privacySections }}" as="s" hint-placeholder-count="7">
             <div style="border-top: 1px solid #2a2a2a; padding: 22px 0">
@@ -651,7 +652,7 @@
 
       <sc-if value="{{ legalIsTerms }}" hint-placeholder-val="{{ false }}">
         <div>
-          <div style="font-family: Jost, 'Noto Sans JP', sans-serif; font-weight: 700; font-size: 26px; letter-spacing: 0.03em; margin-bottom: 8px">利用規約</div>
+          <div style="font-family: Jost, 'Noto Sans JP', sans-serif; font-weight: 700; font-size: 26px; letter-spacing: 0.03em; margin-bottom: 8px; color: #f2f2f0">利用規約</div>
           <p style="font-size: 13px; line-height: 1.95; color: #9a9a97; margin: 0 0 30px">本規約は、当店が運営するオンラインストアのご利用条件を定めるものです。ご利用の前に必ずお読みください。</p>
           <sc-for list="{{ termsSections }}" as="s" hint-placeholder-count="10">
             <div style="border-top: 1px solid #2a2a2a; padding: 22px 0">
@@ -664,24 +665,115 @@
 
       <sc-if value="{{ legalIsCompany }}" hint-placeholder-val="{{ false }}">
         <div>
-          <div style="font-family: Jost, 'Noto Sans JP', sans-serif; font-weight: 700; font-size: 26px; letter-spacing: 0.03em; margin-bottom: 8px">会社概要</div>
+          <div style="font-family: Jost, 'Noto Sans JP', sans-serif; font-weight: 700; font-size: 26px; letter-spacing: 0.03em; margin-bottom: 8px; color: #f2f2f0">会社概要</div>
           <p style="font-size: 13px; line-height: 1.95; color: #9a9a97; margin: 0 0 30px">運営会社の基本情報です。</p>
           <div style="border-top: 1px solid #2a2a2a">
             <sc-for list="{{ companyRows }}" as="r" hint-placeholder-count="7">
               <div style="display: grid; grid-template-columns: minmax(0, 220px) minmax(0, 1fr); gap: 20px; border-bottom: 1px solid #2a2a2a; padding: 18px 0">
                 <div style="font-family: Jost, 'Noto Sans JP', sans-serif; font-weight: 500; font-size: 12px; letter-spacing: 0.04em; color: #f2f2f0; line-height: 1.9">{{ r.k }}</div>
-                <div style="font-size: 14px; line-height: 2; color: #23272e; white-space: pre-line">{{ r.v }}</div>
+                <div style="font-size: 14px; line-height: 2; color: #cfcfcc; white-space: pre-line">{{ r.v }}</div>
               </div>
             </sc-for>
           </div>
         </div>
       </sc-if>
 
-      <div style="margin-top: 40px; border: 1px solid #0b0b0b; background: #121212; padding: 22px 24px">
+      <div style="margin-top: 40px; border: 1px solid #2a2a2a; background: #121212; padding: 22px 24px">
         <div style="font-family: Jost, 'Noto Sans JP', sans-serif; font-weight: 500; font-size: 11px; letter-spacing: 0.04em; color: #f2f2f0; margin-bottom: 10px">NOTICE</div>
         <p style="font-size: 13px; line-height: 2; color: #a8a8a5; margin: 0">当店で取り扱う商品はすべて、大麻取締法・麻薬及び向精神薬取締法に抵触しない範囲で製造・輸入されたものです。THCは検出限界以下（0.00%）であることを第三者機関の分析により確認しています。商品は嗜好品であり、医薬品ではありません。疾病の治療・予防を目的とした効能効果は一切表示しておりません。</p>
       </div>
       <div style="font-family: Jost, 'Noto Sans JP', sans-serif; font-weight: 500; font-size: 11px; letter-spacing: 0.04em; color: #9a9a97; margin-top: 18px">最終改定日：{{ legalRevised }}</div>
+    </div>
+  </sc-if>
+
+  <sc-if value="{{ isSupport }}" hint-placeholder-val="{{ false }}">
+    <div style="max-width: 900px; margin: 0 auto; padding: 46px 24px 0">
+      <div style="font-family: Jost, 'Noto Sans JP', sans-serif; font-weight: 500; font-size: 11px; letter-spacing: 0.04em; color: #9a9a97; margin-bottom: 22px">HOME / SUPPORT</div>
+      <div style="display: flex; align-items: baseline; gap: 16px; margin-bottom: 26px">
+        <h1 style="font-family: Jost, 'Noto Sans JP', sans-serif; font-weight: 700; font-size: 40px; letter-spacing: 0.03em; margin: 0; color: #f2f2f0">SUPPORT</h1>
+        <span style="font-family: Jost, 'Noto Sans JP', sans-serif; font-weight: 500; font-size: 12px; letter-spacing: 0.04em; color: #9a9a97">サポート</span>
+      </div>
+
+      <div style="display: flex; flex-wrap: wrap; gap: 8px; border-bottom: 1px solid #2a2a2a; padding-bottom: 18px; margin-bottom: 34px">
+        <sc-for list="{{ supTabs }}" as="t" hint-placeholder-count="4">
+          <button type="button" onClick="{{ t.select }}" style="border-radius: 999px; border: 1px solid {{ t.bd }}; background: {{ t.bg }}; color: {{ t.fg }}; padding: 10px 16px; font-family: Jost, 'Noto Sans JP', sans-serif; font-weight: 500; font-size: 12px; letter-spacing: 0.04em; cursor: pointer">{{ t.label }}</button>
+        </sc-for>
+      </div>
+
+      <sc-if value="{{ supIsShip }}" hint-placeholder-val="{{ true }}">
+        <div>
+          <div style="font-family: Jost, 'Noto Sans JP', sans-serif; font-weight: 700; font-size: 26px; letter-spacing: 0.03em; margin-bottom: 8px; color: #f2f2f0">送料・配送について</div>
+          <p style="font-size: 13px; line-height: 1.95; color: #9a9a97; margin: 0 0 30px">送料、発送の時期、お支払い方法についてのご案内です。</p>
+          <div style="border-top: 1px solid #2a2a2a">
+            <sc-for list="{{ supShipRows }}" as="r" hint-placeholder-count="5">
+              <div style="display: grid; grid-template-columns: minmax(0, 220px) minmax(0, 1fr); gap: 20px; border-bottom: 1px solid #2a2a2a; padding: 18px 0">
+                <div style="font-family: Jost, 'Noto Sans JP', sans-serif; font-weight: 500; font-size: 12px; letter-spacing: 0.04em; color: #f2f2f0; line-height: 1.9">{{ r.k }}</div>
+                <div style="font-size: 14px; line-height: 2; color: #cfcfcc; white-space: pre-line">{{ r.v }}</div>
+              </div>
+            </sc-for>
+          </div>
+        </div>
+      </sc-if>
+
+      <sc-if value="{{ supIsFaq }}" hint-placeholder-val="{{ false }}">
+        <div>
+          <div style="font-family: Jost, 'Noto Sans JP', sans-serif; font-weight: 700; font-size: 26px; letter-spacing: 0.03em; margin-bottom: 8px; color: #f2f2f0">よくある質問</div>
+          <p style="font-size: 13px; line-height: 1.95; color: #9a9a97; margin: 0 0 30px">質問をクリックすると回答が開きます。</p>
+          <div style="border-top: 1px solid #2a2a2a">
+            <sc-for list="{{ faqs }}" as="q" hint-placeholder-count="3">
+              <div style="border-bottom: 1px solid #2a2a2a">
+                <button type="button" onClick="{{ q.toggle }}" style="width: 100%; border: none; background: transparent; padding: 22px 4px; display: flex; gap: 16px; align-items: center; cursor: pointer; font-family: inherit; font-size: 16px; font-weight: 500; color: #f2f2f0; text-align: left"><span style="flex: 1">{{ q.q }}</span><span style="font-family: Jost, 'Noto Sans JP', sans-serif; font-size: 22px; font-weight: 300; width: 28px; text-align: center">{{ q.icon }}</span></button>
+                <sc-if value="{{ q.open }}" hint-placeholder-val="{{ false }}"><p style="margin: 0; padding: 0 60px 24px 4px; font-size: 14px; line-height: 2; color: #cfcfcc">{{ q.a }}</p></sc-if>
+              </div>
+            </sc-for>
+          </div>
+        </div>
+      </sc-if>
+
+      <sc-if value="{{ supIsCoa }}" hint-placeholder-val="{{ false }}">
+        <div>
+          <div style="font-family: Jost, 'Noto Sans JP', sans-serif; font-weight: 700; font-size: 26px; letter-spacing: 0.03em; margin-bottom: 8px; color: #f2f2f0">成分分析（COA）</div>
+          <p style="font-size: 13px; line-height: 1.95; color: #9a9a97; margin: 0 0 30px">第三者機関による成分分析の結果についてのご案内です。</p>
+          <div style="border-top: 1px solid #2a2a2a">
+            <sc-for list="{{ supCoaRows }}" as="r" hint-placeholder-count="3">
+              <div style="display: grid; grid-template-columns: minmax(0, 220px) minmax(0, 1fr); gap: 20px; border-bottom: 1px solid #2a2a2a; padding: 18px 0">
+                <div style="font-family: Jost, 'Noto Sans JP', sans-serif; font-weight: 500; font-size: 12px; letter-spacing: 0.04em; color: #f2f2f0; line-height: 1.9">{{ r.k }}</div>
+                <div style="font-size: 14px; line-height: 2; color: #cfcfcc; white-space: pre-line">{{ r.v }}</div>
+              </div>
+            </sc-for>
+          </div>
+          <div style="margin-top: 28px"><button type="button" onClick="{{ goList }}" style="border: 1px solid #e6e6e3; background: transparent; color: #f2f2f0; padding: 14px 30px; border-radius: 999px; font-family: inherit; font-size: 14px; cursor: pointer" style-hover="background:#f2f2f0;color:#0b0b0b">製品一覧からCOAを見る</button></div>
+        </div>
+      </sc-if>
+
+      <sc-if value="{{ supIsContact }}" hint-placeholder-val="{{ false }}">
+        <div>
+          <div style="font-family: Jost, 'Noto Sans JP', sans-serif; font-weight: 700; font-size: 26px; letter-spacing: 0.03em; margin-bottom: 8px; color: #f2f2f0">お問い合わせ</div>
+          <p style="font-size: 13px; line-height: 1.95; color: #9a9a97; margin: 0 0 30px">下のフォームからお送りください。ご入力いただいたメールアドレスへ返信いたします。お送りいただく前に、よくある質問もご確認ください。</p>
+
+          <sc-if value="{{ cfShowForm }}" hint-placeholder-val="{{ true }}">
+            <div style="display: flex; flex-direction: column; gap: 22px; border-top: 1px solid #2a2a2a; padding-top: 28px">
+              <label style="display: block"><span style="display: block; font-family: Jost, 'Noto Sans JP', sans-serif; font-weight: 500; font-size: 12px; letter-spacing: 0.04em; color: #f2f2f0; margin-bottom: 9px">お名前<span style="color: #e0a493; margin-left: 6px">必須</span></span><input type="text" value="{{ cfName }}" onChange="{{ setCfName }}" autocomplete="name" style="width: 100%; box-sizing: border-box; border: 1px solid #3a3a3a; background: #151515; color: #f2f2f0; border-radius: 12px; padding: 14px 16px; font-size: 16px; font-family: inherit" style-focus="border-color:#f2f2f0;outline:none" /></label>
+              <label style="display: block"><span style="display: block; font-family: Jost, 'Noto Sans JP', sans-serif; font-weight: 500; font-size: 12px; letter-spacing: 0.04em; color: #f2f2f0; margin-bottom: 9px">メールアドレス<span style="color: #e0a493; margin-left: 6px">必須</span></span><input type="email" value="{{ cfEmail }}" onChange="{{ setCfEmail }}" autocomplete="email" placeholder="mail@example.com" style="width: 100%; box-sizing: border-box; border: 1px solid #3a3a3a; background: #151515; color: #f2f2f0; border-radius: 12px; padding: 14px 16px; font-size: 16px; font-family: inherit" style-focus="border-color:#f2f2f0;outline:none" /></label>
+              <label style="display: block"><span style="display: block; font-family: Jost, 'Noto Sans JP', sans-serif; font-weight: 500; font-size: 12px; letter-spacing: 0.04em; color: #f2f2f0; margin-bottom: 9px">ご注文番号<span style="color: #9a9a97; margin-left: 6px">ご注文に関するお問い合わせの場合</span></span><input type="text" value="{{ cfOrder }}" onChange="{{ setCfOrder }}" style="width: 100%; box-sizing: border-box; border: 1px solid #3a3a3a; background: #151515; color: #f2f2f0; border-radius: 12px; padding: 14px 16px; font-size: 16px; font-family: inherit" style-focus="border-color:#f2f2f0;outline:none" /></label>
+              <label style="display: block"><span style="display: block; font-family: Jost, 'Noto Sans JP', sans-serif; font-weight: 500; font-size: 12px; letter-spacing: 0.04em; color: #f2f2f0; margin-bottom: 9px">お問い合わせ内容<span style="color: #e0a493; margin-left: 6px">必須</span></span><textarea value="{{ cfBody }}" onChange="{{ setCfBody }}" rows="7" style="width: 100%; box-sizing: border-box; border: 1px solid #3a3a3a; background: #151515; color: #f2f2f0; border-radius: 12px; padding: 14px 16px; font-size: 16px; font-family: inherit; line-height: 1.8; resize: vertical" style-focus="border-color:#f2f2f0;outline:none"></textarea></label>
+              <sc-if value="{{ cfHasErr }}" hint-placeholder-val="{{ false }}"><div role="alert" style="font-size: 14px; line-height: 1.9; color: #f0a48f">{{ cfErr }}</div></sc-if>
+              <div style="display: flex; gap: 12px; flex-wrap: wrap; align-items: center">
+                <button type="button" onClick="{{ sendContact }}" style="border: none; background: #ececea; color: #0b0b0b; padding: 16px 40px; border-radius: 999px; font-family: inherit; font-size: 15px; font-weight: 500; cursor: pointer" style-hover="background:#ffffff">{{ cfBtn }}</button>
+                <button type="button" onClick="{{ goFaq }}" style="border: none; background: transparent; color: #cfcfcc; padding: 14px 10px; font-family: inherit; font-size: 14px; cursor: pointer; text-decoration: underline">よくある質問を見る</button>
+              </div>
+            </div>
+          </sc-if>
+
+          <sc-if value="{{ cfDone }}" hint-placeholder-val="{{ false }}">
+            <div style="border: 1px solid #2a2a2a; background: #121212; padding: 28px 28px">
+              <div style="font-size: 18px; font-weight: 500; color: #f2f2f0; margin-bottom: 10px">お問い合わせを送信しました</div>
+              <p style="font-size: 14px; line-height: 2; color: #cfcfcc; margin: 0 0 20px">内容を確認のうえ、ご入力いただいたメールアドレスへご連絡いたします。</p>
+              <button type="button" onClick="{{ cfAgain }}" style="border: 1px solid #e6e6e3; background: transparent; color: #f2f2f0; padding: 12px 26px; border-radius: 999px; font-family: inherit; font-size: 14px; cursor: pointer">別のお問い合わせをする</button>
+            </div>
+          </sc-if>
+        </div>
+      </sc-if>
     </div>
   </sc-if>
 
@@ -996,7 +1088,7 @@
     <div style="max-width: 1400px; margin: 0 auto; display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 48px">
       <div style="display: flex; flex-direction: column; gap: 22px"><img src="assets/vq-s/logo-light2.png" alt="v_Q" style="height: 64px; width: auto; display: block" /><div style="font-family: Jost, 'Noto Sans JP', sans-serif; font-size: 13px; font-weight: 300; letter-spacing: 0.3em; color: rgba(255,255,255,0.7)">CHOOSE YOUR VIBE.</div></div>
       <div style="display: flex; flex-direction: column; gap: 14px; font-size: 14px"><div style="font-family: Jost, 'Noto Sans JP', sans-serif; font-size: 12px; font-weight: 400; letter-spacing: 0.24em; color: #ffffff; margin-bottom: 6px">PRODUCTS</div><a href="#" onClick="{{ goList }}" style="color: rgba(255,255,255,0.7)" style-hover="color:#ffffff">製品一覧</a><sc-for list="{{ footItems }}" as="fi" hint-placeholder-count="4"><a href="#" onClick="{{ fi.open }}" style="color: rgba(255,255,255,0.7)" style-hover="color:#ffffff">{{ fi.label }}</a></sc-for></div>
-      <div style="display: flex; flex-direction: column; gap: 14px; font-size: 14px"><div style="font-family: Jost, 'Noto Sans JP', sans-serif; font-size: 12px; font-weight: 400; letter-spacing: 0.24em; color: #ffffff; margin-bottom: 6px">SUPPORT</div><a href="#" onClick="{{ noop }}" style="color: rgba(255,255,255,0.7)" style-hover="color:#ffffff">送料・配送について</a><a href="#" onClick="{{ noop }}" style="color: rgba(255,255,255,0.7)" style-hover="color:#ffffff">よくある質問</a><a href="#" onClick="{{ noop }}" style="color: rgba(255,255,255,0.7)" style-hover="color:#ffffff">成分分析（COA）</a><a href="#" onClick="{{ noop }}" style="color: rgba(255,255,255,0.7)" style-hover="color:#ffffff">お問い合わせ</a></div>
+      <div style="display: flex; flex-direction: column; gap: 14px; font-size: 14px"><div style="font-family: Jost, 'Noto Sans JP', sans-serif; font-size: 12px; font-weight: 400; letter-spacing: 0.24em; color: #ffffff; margin-bottom: 6px">SUPPORT</div><a href="#" onClick="{{ goShip }}" style="color: rgba(255,255,255,0.7)" style-hover="color:#ffffff">送料・配送について</a><a href="#" onClick="{{ goFaq }}" style="color: rgba(255,255,255,0.7)" style-hover="color:#ffffff">よくある質問</a><a href="#" onClick="{{ goCoa }}" style="color: rgba(255,255,255,0.7)" style-hover="color:#ffffff">成分分析（COA）</a><a href="#" onClick="{{ goContact }}" style="color: rgba(255,255,255,0.7)" style-hover="color:#ffffff">お問い合わせ</a></div>
       <div style="display: flex; flex-direction: column; gap: 14px; font-size: 14px"><div style="font-family: Jost, 'Noto Sans JP', sans-serif; font-size: 12px; font-weight: 400; letter-spacing: 0.24em; color: #ffffff; margin-bottom: 6px">COMPANY</div><a href="#" onClick="{{ goTokusho }}" style="color: rgba(255,255,255,0.7)" style-hover="color:#ffffff">特定商取引法に基づく表記</a><a href="#" onClick="{{ goPrivacy }}" style="color: rgba(255,255,255,0.7)" style-hover="color:#ffffff">個人情報の取り扱い</a><a href="#" onClick="{{ goTerms }}" style="color: rgba(255,255,255,0.7)" style-hover="color:#ffffff">利用規約</a><a href="#" onClick="{{ goCompany }}" style="color: rgba(255,255,255,0.7)" style-hover="color:#ffffff">会社概要</a></div>
     </div>
     <div style="max-width: 1400px; margin: 64px auto 0; border-top: 1px solid rgba(255,255,255,0.12); padding-top: 28px; display: flex; gap: 18px; flex-wrap: wrap; justify-content: space-between; font-size: 13px; color: rgba(255,255,255,0.5)"><span>© 2026 v_Q</span><span>20歳未満の方はご購入いただけません</span></div>
@@ -1113,6 +1205,23 @@ const SLIDES = [
 
 const LEGAL_REVISED = '2026年9月1日';
 
+// お問い合わせフォームの送信先（EmailJS の「お問い合わせ用 Template ID」は管理画面「出荷・帳票設定」で設定）
+const SUPPORT_EMAIL = 'vq2026cbr@gmail.com';
+const CONTACT_TEMPLATE_ID = 'template_50xdkqg'; // お問い合わせ用（管理画面で別のIDを保存した場合はそちらを使う）
+const ORDER_TEMPLATE_ID = 'template_s1op5rw'; // 注文確認メール用（同上）
+const EMAILJS_SERVICE_ID = 'service_x3zi1c8';
+const EMAILJS_PUBLIC_KEY = 'Nx-xtwcYU3kD_5Asi';
+
+// PayPay払い（今は銀行振込のみ。PayPayを始めるときは true に）
+const PAYPAY_ENABLED = false;
+
+const SUPPORT_TABS = [
+  { key: 'ship', label: '送料・配送について' },
+  { key: 'faq', label: 'よくある質問' },
+  { key: 'coa', label: '成分分析（COA）' },
+  { key: 'contact', label: 'お問い合わせ' }
+];
+
 const LEGAL_TABS = [
   { key: 'tokusho', label: '特定商取引法' },
   { key: 'privacy', label: '個人情報の取り扱い' },
@@ -1125,12 +1234,12 @@ const TOKUSHO = [
   { k: '運営責任者', v: '高木 三暉' },
   { k: '所在地', v: 'ご請求があれば遅滞なく開示いたします。' },
   { k: '電話番号', v: 'ご請求があれば遅滞なく開示いたします。' },
-  { k: 'メールアドレス', v: '［メールアドレスを記入］' },
-  { k: 'ホームページ', v: '［ストアURLを記入］' },
+  { k: 'メールアドレス', v: 'vq2026cbr@gmail.com' },
+  { k: 'ホームページ', v: 'https://vq2026cbr-cmd.github.io/cbdsite/' },
   { k: '販売価格', v: '各商品ページに表示された価格（消費税込）を販売価格とします。' },
   { k: '商品代金以外の必要料金', v: '__SHIPPING__' },
-  { k: 'お支払い方法', v: '銀行振込（振込手数料はお客様負担）\nPayPay' },
-  { k: 'お支払い期限', v: 'PayPay：決済リンクの発行から24時間以内にお支払いください。\n銀行振込：ご注文日から7日以内にお振込みください。期限内にご入金が確認できない場合、ご注文はキャンセルとなります。' },
+  { k: 'お支払い方法', v: '銀行振込（振込手数料はお客様負担）' },
+  { k: 'お支払い期限', v: 'ご注文日から7日以内にお振込みください。期限内にご入金が確認できない場合、ご注文はキャンセルとなります。' },
   { k: '引渡し時期', v: 'ご注文（銀行振込の場合はご入金確認）から3営業日以内に発送いたします。\n通常、発送から2〜4日でお届けします。\n在庫切れ・天候等により遅延する場合は、メールにてご連絡いたします。' },
   { k: '返品・交換について', v: '商品の性質上、返品・交換はお受けしておりません。\nご注文前に商品内容・数量を十分にご確認ください。' },
   { k: '販売数量の制限', v: '同一商品につき、1回のご注文で10個までとさせていただく場合があります。' },
@@ -1138,14 +1247,14 @@ const TOKUSHO = [
 ];
 
 const PRIVACY = [
-  { h: '1. 取得する個人情報', b: '当店は、商品のご注文・お問い合わせ・メールマガジンのご登録に際して、氏名、住所、電話番号、メールアドレス、生年月日、決済に関する情報を取得します。PayPayでのお支払いに関する情報はPayPay株式会社が取得・管理し、当店が決済アカウントの情報を保持することはありません。' },
+  { h: '1. 取得する個人情報', b: '当店は、商品のご注文・お問い合わせ・メールマガジンのご登録に際して、氏名、住所、電話番号、メールアドレス、生年月日、決済に関する情報を取得します。' },
   { h: '2. 利用目的', b: '取得した個人情報は、次の目的のために利用します。\n・商品の発送、代金決済、およびこれらに関するご連絡\n・お問い合わせへの回答\n・年齢確認\n・新商品、再入荷、キャンペーン等のご案内（ご同意いただいた方に限ります）\n・サービス改善のための統計分析（個人を識別できない形式に加工します）' },
-  { h: '3. 第三者への提供', b: '法令に基づく場合を除き、お客様の同意なく個人情報を第三者に提供することはありません。ただし、商品の配送および決済処理のために必要な範囲で、配送業者および決済代行会社に情報を提供します。' },
+  { h: '3. 第三者への提供', b: '法令に基づく場合を除き、お客様の同意なく個人情報を第三者に提供することはありません。ただし、商品の配送のために必要な範囲で、配送業者に情報を提供します。' },
   { h: '4. 委託先の管理', b: '業務の一部を外部に委託する場合、委託先に対して個人情報保護に関する契約を締結し、適切な管理を求めます。' },
   { h: '5. 安全管理措置', b: '個人情報への不正アクセス、紛失、改ざん、漏えいを防止するため、通信の暗号化（SSL/TLS）、アクセス権限の制限、従業者への教育等の措置を講じます。' },
   { h: '6. Cookieおよびアクセス解析', b: '当サイトは、利便性の向上およびアクセス状況の把握のためにCookieを使用します。Cookieはブラウザの設定により無効化できますが、一部の機能がご利用いただけなくなる場合があります。' },
   { h: '7. 開示・訂正・削除の請求', b: 'お客様ご本人からの求めに応じ、保有する個人情報の開示、訂正、利用停止、削除に対応いたします。下記の窓口までご連絡ください。本人確認のうえ、法令の定めに従い対応します。' },
-  { h: '8. お問い合わせ窓口', b: '個人情報の取り扱いに関するお問い合わせは、［メールアドレスを記入］までご連絡ください。' }
+  { h: '8. お問い合わせ窓口', b: '個人情報の取り扱いに関するお問い合わせは、vq2026cbr@gmail.comまでご連絡ください。' }
 ];
 
 const TERMS = [
@@ -1451,6 +1560,27 @@ class Component extends DCLogic {
   updateOrder(no, patch) { if (!VQO()) return; this.setState({ orders: VQO().update(no, patch).list }); }
 
   go(screen) { this.setState({ screen: screen }); window.scrollTo(0, 0); }
+  cfSet(k, v) { this.setState(st => ({ cf: Object.assign({}, this.cfVal(st), { [k]: v }), cfErr: '' })); }
+  cfVal(st) { const u = st.user; return st.cf || { name: u ? u.name || '' : '', email: u ? u.email || '' : '', order: '', body: '' }; }
+  sendContact() {
+    const s = this.state; if (s.cfBusy) return;
+    const f = this.cfVal(s), err = m => this.setState({ cfErr: m });
+    if (!f.name.trim()) return err('お名前を入力してください。');
+    if (!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(f.email.trim())) return err('メールアドレスを正しく入力してください。');
+    if (!f.body.trim()) return err('お問い合わせ内容を入力してください。');
+    const m = (s.settings && s.settings.mail) || {};
+    const cfg = { enabled: true, serviceId: m.serviceId || EMAILJS_SERVICE_ID, templateId: m.contactTemplateId || CONTACT_TEMPLATE_ID, publicKey: m.publicKey || EMAILJS_PUBLIC_KEY };
+    const fail = '送信できませんでした。お手数ですが、' + SUPPORT_EMAIL + ' へ直接メールでお問い合わせください。';
+    if (!cfg.serviceId || !cfg.templateId || !cfg.publicKey) return err(fail);
+    const now = new Date();
+    this.setState({ cfBusy: true, cfErr: '' });
+    sendMailJS(cfg, { to_email: SUPPORT_EMAIL, from_name: f.name.trim(), reply_to: f.email.trim(), order_no: f.order.trim() || 'なし',
+      message: f.body.trim(), sent_at: now.getFullYear() + '年' + (now.getMonth() + 1) + '月' + now.getDate() + '日 ' + String(now.getHours()).padStart(2, '0') + ':' + String(now.getMinutes()).padStart(2, '0'),
+      member_id: s.user ? s.user.id : '' })
+      .then(ok => this.setState(ok ? { cfBusy: false, cfDone: true, cf: null } : { cfBusy: false, cfErr: fail }))
+      .catch(e => { console.warn('[contact mail]', e && e.message || e); this.setState({ cfBusy: false, cfErr: fail }); });
+  }
+  openSupport(key) { this.setState({ screen: 'support', support: key, faq: 0 }); window.scrollTo(0, 0); }
   openLegal(key) { this.setState({ screen: 'legal', legal: key }); window.scrollTo(0, 0); }
 
   openAuth(notice) { this.setState({ screen: 'auth', authTab: 'login', authNotice: !!notice, authError: '' }); window.scrollTo(0, 0); }
@@ -1539,7 +1669,7 @@ class Component extends DCLogic {
   checkout() {
     const pb = this.cartProblem(); if (pb) { this.setState({ stockMsg: pb, screen: 'cart' }); return window.scrollTo(0, 0); }
     if (!this.state.user) return this.openAuth(true);
-    this.setState(s => ({ shipAddr: s.shipAddr || s.defaultAddr, pay: s.pay || 'bank' })); this.go('checkout');
+    this.setState(s => ({ shipAddr: s.shipAddr || s.defaultAddr, pay: PAYPAY_ENABLED ? (s.pay || 'bank') : 'bank' })); this.go('checkout');
   }
   placeOrder() {
     const pb = this.cartProblem(); if (pb) { this.setState({ stockMsg: pb }); return this.go('cart'); }
@@ -1558,7 +1688,7 @@ class Component extends DCLogic {
     const list = VQO() ? VQO().add(rec) : [rec];
     // 注文確認メール（文章のみ）。送れなくても注文は完了させる
     const mcfg = s.settings && s.settings.mail;
-    if (rec.email && mcfg && mcfg.enabled) sendMailJS(mcfg, orderMailParams(rec, s.settings, { url: location.origin + location.pathname, name: (s.settings.shipping && s.settings.shipping.issuerName) || 'v_Q' }))
+    if (rec.email && mcfg && mcfg.enabled) sendMailJS(Object.assign({}, mcfg, { serviceId: mcfg.serviceId || EMAILJS_SERVICE_ID, templateId: mcfg.templateId || ORDER_TEMPLATE_ID, publicKey: mcfg.publicKey || EMAILJS_PUBLIC_KEY }), orderMailParams(rec, s.settings, { url: location.origin + location.pathname, name: (s.settings.shipping && s.settings.shipping.issuerName) || 'v_Q' }))
       .catch(e => console.warn('[order mail]', e && e.message || e));
     this.setState({ orders: list, done: { no: no, pay: s.pay, total: total, url: '#paypay-' + no }, cart: [] });
     this.go('thanks');
@@ -1662,6 +1792,7 @@ class Component extends DCLogic {
     const u = s.user;
     const pf = s.pf || { name: '', email: '', tel: '', mail: true };
     const threshold = this.shipRule().th;
+    const cf = this.cfVal(s);
     const authed = !!(s.user || s.admin);
     const gate = (this.props.ageGate ?? true) && !s.verified && !s.declined && !authed;
     const p = MASTER.find(x => x.id === s.pid && !x.hidden) || null;
@@ -1697,13 +1828,41 @@ class Component extends DCLogic {
       goCart: e => { if (e) e.preventDefault(); this.go('cart'); },
       isHome: s.screen === 'home', isList: s.screen === 'list', isDetail: s.screen === 'detail', isCart: s.screen === 'cart',
       isLegal: s.screen === 'legal',
+      isSupport: s.screen === 'support',
+      goShip: e => { if (e) e.preventDefault(); this.openSupport('ship'); },
+      goFaq: e => { if (e) e.preventDefault(); this.openSupport('faq'); },
+      goCoa: e => { if (e) e.preventDefault(); this.openSupport('coa'); },
+      goContact: e => { if (e) e.preventDefault(); this.openSupport('contact'); },
+      supIsShip: (s.support || 'ship') === 'ship', supIsFaq: s.support === 'faq',
+      supIsCoa: s.support === 'coa', supIsContact: s.support === 'contact',
+      supTabs: SUPPORT_TABS.map(t => { const on = (s.support || 'ship') === t.key; return { label: t.label,
+        bd: on ? '#f2f2f0' : '#4a4a48', bg: on ? '#f2f2f0' : 'transparent', fg: on ? '#0b0b0b' : '#cfcfcc',
+        select: () => this.setState({ support: t.key, faq: 0 }) }; }),
+      supShipRows: [
+        { k: '配送料', v: '全国一律 ' + YEN(this.shipRule().fee) + '円（税込）' },
+        { k: '送料無料', v: '税込' + YEN(threshold) + '円以上のご注文で配送料無料' },
+        { k: '発送の時期', v: (TOKUSHO.find(r => r.k === '引渡し時期') || {}).v || '' },
+        { k: 'お支払い方法', v: (TOKUSHO.find(r => r.k === 'お支払い方法') || {}).v || '' },
+        { k: '年齢確認', v: (TOKUSHO.find(r => r.k === '年齢制限') || {}).v || '' }
+      ],
+      supCoaRows: [
+        { k: '分析の実施', v: '全ロットで第三者機関の分析を実施しています。' },
+        { k: 'THC', v: '検出限界以下（0.00%）であることを確認しています。' },
+        { k: 'COAの確認方法', v: '成分分析書（COA）は、ロット番号から各製品ページで確認できます。' }
+      ],
+      cfName: cf.name, cfEmail: cf.email, cfOrder: cf.order, cfBody: cf.body,
+      setCfName: e => this.cfSet('name', e.target.value), setCfEmail: e => this.cfSet('email', e.target.value),
+      setCfOrder: e => this.cfSet('order', e.target.value), setCfBody: e => this.cfSet('body', e.target.value),
+      cfShowForm: !s.cfDone, cfDone: !!s.cfDone, cfHasErr: !!s.cfErr, cfErr: s.cfErr || '',
+      cfBtn: s.cfBusy ? '送信中…' : '送信する', sendContact: () => this.sendContact(),
+      cfAgain: () => this.setState({ cfDone: false, cf: null, cfErr: '' }),
       isCheckout: s.screen === 'checkout' && !!s.user, isThanks: s.screen === 'thanks' && !!s.done,
       coAddrs: s.addresses.map(a => { const on = a.id === (s.shipAddr || s.defaultAddr); return { name: a.name, zip: a.zip, addr: a.addr, tel: a.tel,
         bd: on ? '#111111' : '#e2e2df', dot: on ? '#111111' : 'transparent', pick: () => this.setState({ shipAddr: a.id }) }; }),
       isBank: (s.pay || 'bank') === 'bank',
       bankBd: (s.pay || 'bank') === 'bank' ? '#111111' : '#e2e2df', bankDot: (s.pay || 'bank') === 'bank' ? '#111111' : 'transparent',
       ppBd: s.pay === 'paypay' ? '#111111' : '#e2e2df', ppDot: s.pay === 'paypay' ? '#111111' : 'transparent',
-      payBank: () => this.setState({ pay: 'bank' }), payPaypay: () => { if (!ppOff) this.setState({ pay: 'paypay' }); },
+      payBank: () => this.setState({ pay: 'bank' }), payPaypay: () => { if (PAYPAY_ENABLED && !ppOff) this.setState({ pay: 'paypay' }); }, showPaypay: PAYPAY_ENABLED,
       ppDesc: ppOff ? '現在準備中です。銀行振込をご利用ください。' : 'ご注文確定後に表示される決済リンクから、PayPayアプリでお支払いください。',
       bankName: bank.bank || 'PayPay銀行', bankBranch: bank.branch || 'うぐいす支店（ウグイス）', bankType: bank.type || '普通',
       bankBranchNo: bank.branchNo || '008', bankNo: bank.number || '5245559', bankHolder: bank.holder || 'タカキナオキ',
@@ -1821,9 +1980,9 @@ class Component extends DCLogic {
       legalIsTokusho: s.legal === 'tokusho', legalIsPrivacy: s.legal === 'privacy',
       legalIsTerms: s.legal === 'terms', legalIsCompany: s.legal === 'company',
       legalTabs: LEGAL_TABS.map(t => ({ label: t.label,
-        bd: s.legal === t.key ? '#111111' : '#d2d2cf',
-        bg: s.legal === t.key ? '#111111' : 'transparent',
-        fg: s.legal === t.key ? '#ffffff' : '#3d3d3b',
+        bd: s.legal === t.key ? '#f2f2f0' : '#4a4a48',
+        bg: s.legal === t.key ? '#f2f2f0' : 'transparent',
+        fg: s.legal === t.key ? '#0b0b0b' : '#cfcfcc',
         select: () => this.setState({ legal: t.key }) })),
       tokushoRows: TOKUSHO.map(r => r.v === '__SHIPPING__'
         ? { k: r.k, v: '配送料 ' + YEN(this.shipRule().fee) + '円（全国一律）。税込' + YEN(threshold) + '円以上のご注文で配送料無料。\nインターネット接続に係る通信費はお客様のご負担となります。' }
@@ -1854,7 +2013,7 @@ class Component extends DCLogic {
       faqs: [
         ['購入するにはどうすればいいですか？', '会員登録（生年月日による年齢確認）のうえ、ログインしてご購入いただけます。'],
         ['THCは含まれていますか？', '全ロットで第三者機関の分析を実施しており、THCは検出限界以下です。成分分析書（COA）は商品ページで確認できます。'],
-        ['送料と発送について教えてください。', '全国一律 ¥550、¥' + YEN(threshold) + ' 以上で送料無料です。14時までのご注文は当日発送します。']
+        ['送料と発送について教えてください。', '全国一律 ¥550、¥' + YEN(threshold) + ' 以上で送料無料です。ご注文（銀行振込の場合はご入金確認）から3営業日以内に発送いたします。']
       ].map(([q, a], i) => ({ q, a, open: s.faq === i, icon: s.faq === i ? '−' : '+', iconBg: s.faq === i ? '#111111' : '#f3f3f1', iconFg: s.faq === i ? '#ffffff' : '#111111', toggle: () => this.setState({ faq: s.faq === i ? -1 : i }) })),
       activeCat: (GROUPS.find(g => g.key === fk) || GROUPS[0]).label,
       resultCount: listed.length,
@@ -1890,7 +2049,7 @@ class Component extends DCLogic {
         detailWide: p.wide || p.img,
         th: (() => { const th = THEME[p.theme || p.cat] || THEME.DAY; return Object.assign({}, th, { logo: th.light ? 'assets/vq-s/logo-light2.png' : 'assets/vq-s/logo-dark2.png', fade: th.light ? 'rgba(0,0,0,0.75)' : 'rgba(243,243,241,0.85)', wideFg: th.light ? '#ffffff' : '#111111' }); })(), detailThumbs: p.thumbs.map(u => ({ url: u, show: () => this.setState({ heroImg: { id: p.id, url: u } }), ring: this.curImg(p) === u ? '1px solid currentColor' : 'none', op: this.curImg(p) === u ? '1' : '0.7' })),
         detailSpecs: p.specs.map(r => ({ k: r[0], v: r[1] })),
-        shipNote: '送料 ¥550 / ¥' + YEN(threshold) + ' 以上で無料 — 14時までのご注文で当日発送',
+        shipNote: '送料 ¥550 / ¥' + YEN(threshold) + ' 以上で無料 — ご注文から3営業日以内に発送',
         addToCart: () => this.add(p.id, s.qty)
       });
     }

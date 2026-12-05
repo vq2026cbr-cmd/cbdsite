@@ -497,6 +497,8 @@
                 <label style="display: block"><span style="display: block; font-size: 11px; font-weight: 500; color: #4b5563; margin-bottom: 6px">Service ID</span><input type="text" value="{{ mailService }}" onChange="{{ setMailService }}" placeholder="service_xxxxxxx" style="width: 100%; box-sizing: border-box; border: 1px solid #d3d6db; border-radius: 3px; padding: 8px 10px; font-size: 12px; font-family: 'Roboto Mono', monospace" /></label>
                 <label style="display: block"><span style="display: block; font-size: 11px; font-weight: 500; color: #4b5563; margin-bottom: 6px">Template ID</span><input type="text" value="{{ mailTemplate }}" onChange="{{ setMailTemplate }}" placeholder="template_xxxxxxx" style="width: 100%; box-sizing: border-box; border: 1px solid #d3d6db; border-radius: 3px; padding: 8px 10px; font-size: 12px; font-family: 'Roboto Mono', monospace" /></label>
                 <label style="display: block"><span style="display: block; font-size: 11px; font-weight: 500; color: #4b5563; margin-bottom: 6px">Public Key</span><input type="text" value="{{ mailKey }}" onChange="{{ setMailKey }}" placeholder="xxxxxxxxxxxxxxxx" style="width: 100%; box-sizing: border-box; border: 1px solid #d3d6db; border-radius: 3px; padding: 8px 10px; font-size: 12px; font-family: 'Roboto Mono', monospace" /></label>
+                <label style="display: block"><span style="display: block; font-size: 11px; font-weight: 500; color: #4b5563; margin-bottom: 6px">お問い合わせ用 Template ID</span><input type="text" value="{{ mailContactTpl }}" onChange="{{ setMailContactTpl }}" placeholder="template_xxxxxxx" style="width: 100%; box-sizing: border-box; border: 1px solid #d3d6db; border-radius: 3px; padding: 8px 10px; font-size: 12px; font-family: 'Roboto Mono', monospace" /></label>
+                <div style="font-size: 11.5px; color: #6b7280; line-height: 1.8; margin-top: -4px">ストアの「お問い合わせ」フォームの送信に使います（上の Service ID・Public Key と共通）。送信先は vq2026cbr@gmail.com です。注文確認メールのオン・オフとは関係なく送られます。</div>
                 <div style="display: flex; gap: 8px; flex-wrap: wrap">
                   <button type="button" onClick="{{ saveMail }}" style="border: none; background: #16181c; color: #ffffff; padding: 9px 16px; font-size: 12px; font-weight: 700; border-radius: 3px; cursor: pointer" style-hover="background:#1a6b3c">メール設定を保存</button>
                   <button type="button" onClick="{{ testMail }}" style="border: 1px solid #1a6b3c; background: #ffffff; color: #1a6b3c; padding: 8px 14px; font-size: 12px; font-weight: 700; border-radius: 3px; cursor: pointer">{{ testMailLabel }}</button>
@@ -742,7 +744,7 @@ const safeImg = u => { if (!u || !/^data:/.test(u)) return u; if (__blobCache[u]
 class Component extends DCLogic {
   state = { auth: false, email: '', pw: '', err: '', page: 'dash', orderFilter: 'ALL',
     orders: [], shipFor: null, shipCarrier: 'ヤマト運輸', shipTrack: '',
-    mail: { enabled: false, serviceId: '', templateId: '', publicKey: '' }, mailMsg: '', mailOk: true, mailBusy: false,
+    mail: { enabled: false, serviceId: 'service_x3zi1c8', templateId: 'template_s1op5rw', publicKey: 'Nx-xtwcYU3kD_5Asi', contactTemplateId: 'template_50xdkqg' }, mailMsg: '', mailOk: true, mailBusy: false,
     shipCfg: Object.assign({}, SHIP_DEFAULT), shipSaved: false, b2Msg: '', b2Ok: true,
     refundFor: null, rf: { amount: '', reason: '', restock: true },
     nc: { open: false, label: '', note: '', msg: '', ok: false, busy: false }, localCats: [],
@@ -795,7 +797,7 @@ class Component extends DCLogic {
       this.setState({ products: list.sort((x, y) => (x.sort || 0) - (y.sort || 0)).map(p => ({ id: p.id, name: p.name, sku: p.sku, price: p.price, stock: p.stock, pub: p.published !== false, img: p.img || '', category: p.category || 'cbd', body: p.body || '', specs: p.specs || '', notes: p.notes || '' })) });
     }, e => this.setState({ fireErr: e.code || String(e) }));
     if (this.unSet) this.unSet();
-    this.unSet = F.subscribeSettings(st => { if (st) this.setState({ storeSettings: st }); if (st && st.mail && !this.mailDirty) this.setState({ mail: Object.assign({ enabled: false, serviceId: '', templateId: '', publicKey: '' }, st.mail) }); if (st && st.shipping) this.setState({ shipCfg: Object.assign({}, SHIP_DEFAULT, st.shipping) }); }, e => this.setState({ fireErr: e.code || String(e) }));
+    this.unSet = F.subscribeSettings(st => { if (st) this.setState({ storeSettings: st }); if (st && st.mail && !this.mailDirty) this.setState({ mail: Object.assign({ enabled: false, serviceId: '', templateId: '', publicKey: '' }, st.mail, { serviceId: (st.mail && st.mail.serviceId) || 'service_x3zi1c8', publicKey: (st.mail && st.mail.publicKey) || 'Nx-xtwcYU3kD_5Asi', templateId: (st.mail && st.mail.templateId) || 'template_s1op5rw', contactTemplateId: (st.mail && st.mail.contactTemplateId) || 'template_50xdkqg' }) }); if (st && st.shipping) this.setState({ shipCfg: Object.assign({}, SHIP_DEFAULT, st.shipping) }); }, e => this.setState({ fireErr: e.code || String(e) }));
     if (this.unCoa) this.unCoa();
     this.unCoa = F.subscribeCoa(list => this.setState({ coaList: list.map(c => ({ id: c.id, productId: c.productId, lot: c.lot, lab: c.lab, thc: c.thc, date: c.date,
       fileName: c.fileName || '', chunks: c.chunks || 0, url: null })) }), e => this.setState({ fireErr: e.code || String(e) }));
@@ -846,7 +848,7 @@ class Component extends DCLogic {
   mailSet(k, v) { this.mailDirty = true; this.setState(s => ({ mail: Object.assign({}, s.mail, { [k]: v }), mailMsg: '' })); }
   saveMail() {
     const m = this.state.mail, F = window.VQFire;
-    const data = { enabled: !!m.enabled, serviceId: String(m.serviceId || '').trim(), templateId: String(m.templateId || '').trim(), publicKey: String(m.publicKey || '').trim() };
+    const data = { enabled: !!m.enabled, serviceId: String(m.serviceId || '').trim(), templateId: String(m.templateId || '').trim(), publicKey: String(m.publicKey || '').trim(), contactTemplateId: String(m.contactTemplateId || '').trim() };
     if (data.enabled && (!data.serviceId || !data.templateId || !data.publicKey)) return this.setState({ mailMsg: 'Service ID・Template ID・Public Key をすべて入力してください。', mailOk: false });
     if (!this.state.fireOn) return this.setState({ mailMsg: 'Firebase に接続していないため保存できません。', mailOk: false });
     F.saveSettings({ mail: data }).then(() => { this.mailDirty = false; this.setState({ mailMsg: '保存しました。' + (data.enabled ? '次のご注文から確認メールが送られます。' : '（送信はオフです）'), mailOk: true }); })
@@ -1227,6 +1229,7 @@ class Component extends DCLogic {
       mailOn: !!s.mail.enabled, setMailOn: e => this.mailSet('enabled', e.target.checked),
       mailService: s.mail.serviceId, mailTemplate: s.mail.templateId, mailKey: s.mail.publicKey,
       setMailService: e => this.mailSet('serviceId', e.target.value), setMailTemplate: e => this.mailSet('templateId', e.target.value), setMailKey: e => this.mailSet('publicKey', e.target.value),
+      mailContactTpl: s.mail.contactTemplateId || '', setMailContactTpl: e => this.mailSet('contactTemplateId', e.target.value),
       saveMail: () => this.saveMail(), testMail: () => this.testMail(), testMailLabel: s.mailBusy ? '送信中…' : '自分にテスト送信',
       hasMailMsg: !!s.mailMsg, mailMsg: s.mailMsg, mailMsgFg: s.mailOk ? '#1a6b3c' : '#a32222',
       issuerFields: [['issuerName', '発行者名', 'V_Q Store'], ['issuerPerson', '担当者名', '高木 三暉'], ['issuerEmail', '連絡先メール（任意）', ''], ['invoiceNo', '適格請求書 登録番号（任意）', 'T1234567890123']]
