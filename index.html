@@ -10,6 +10,7 @@
 <body>
 <x-dc>
 <helmet>
+<script>window.VQ_PROD = true;</script>
 <script src="vq-wire.js"></script>
 
 <script src="./vq-orders.js"></script>
@@ -98,7 +99,7 @@
 </helmet>
 
 <sc-if value="{{ showAdmin }}" hint-placeholder-val="{{ false }}">
-  <dc-import name="vQ-Admin" embedded="{{ true }}" on-logout="{{ adminLogout }}" on-view-store="{{ adminViewStore }}" hint-size="100%,100vh"></dc-import>
+  <dc-import name="v_Q Admin" embedded="{{ true }}" on-logout="{{ adminLogout }}" on-view-store="{{ adminViewStore }}" hint-size="100%,100vh"></dc-import>
 </sc-if>
 
 <sc-if value="{{ showStore }}" hint-placeholder-val="{{ true }}">
