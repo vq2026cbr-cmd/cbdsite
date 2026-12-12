@@ -41,6 +41,8 @@
     else if (patch.shipStatus === 'preparing' && (patch.payStatus || o.payStatus) !== 'paid') err = 'unpaid';
     if (err) return { list: list, error: err };
     next = list.map(function (x) { return x.no === no ? Object.assign({}, x, patch, { updatedAt: Date.now() }) : x; });
+    // ポイント付与・返却、クーポンの戻し（vq-loyalty.js）
+    if (window.VQLoyalty) { try { window.VQLoyalty.onOrderChange(o, patch); } catch (e) { console.warn('[VQLoyalty]', e); } }
     if (live()) { fsList = next; F().updateOrder(no, patch).catch(function (e) { lastError = e; console.error('[VQOrders]', (e && (e.code || e.message)) || e); }); }
     else save(next);
     return { list: next, error: null };

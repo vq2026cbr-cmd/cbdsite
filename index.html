@@ -13,6 +13,7 @@
 <script>window.VQ_PROD = true;</script>
 <script src="vq-wire.js"></script>
 
+<script src="./vq-loyalty.js"></script>
 <script src="./vq-orders.js"></script>
 <script type="module" src="./vq-firebase.js"></script>
 <meta name="viewport" content="width=device-width, initial-scale=1" />
@@ -569,6 +570,55 @@
               </div>
             </sc-if>
           </div>
+          <sc-if value="{{ ptOn }}" hint-placeholder-val="{{ true }}">
+          <div style="background: #121212; padding: 32px">
+            <div style="display: flex; align-items: baseline; gap: 14px; margin-bottom: 20px">
+              <span style="font-family: Jost, 'Noto Sans JP', sans-serif; font-size: 12px; letter-spacing: 0.2em; color: #9a9a97">03</span>
+              <span style="font-size: 18px; font-weight: 500">クーポン・ポイント</span>
+            </div>
+            <label for="co-coupon" style="display: block; font-size: 13px; color: #cfcfcc; margin-bottom: 10px">クーポンコード</label>
+            <sc-if value="{{ cpNone }}" hint-placeholder-val="{{ true }}">
+              <div style="display: flex; gap: 10px; flex-wrap: wrap">
+                <input id="co-coupon" type="text" value="{{ cpInput }}" onChange="{{ setCpInput }}" placeholder="例：WELCOME1000" autocomplete="off" style="flex: 1 1 220px; min-width: 0; height: 50px; box-sizing: border-box; background: #151515; border: 1px solid #3a3a3a; color: #f2f2f0; padding: 0 18px; font-family: Jost, 'Noto Sans JP', sans-serif; font-size: 15px; letter-spacing: 0.08em; text-transform: uppercase" style-focus="border-color:#e6e6e3;outline:none" />
+                <button type="button" onClick="{{ applyCoupon }}" style="border: 1px solid #e6e6e3; background: transparent; color: #f2f2f0; height: 50px; padding: 0 26px; border-radius: 999px; font-family: inherit; font-size: 14px; cursor: pointer" style-hover="background:#ececea;color:#0b0b0b">適用する</button>
+              </div>
+            </sc-if>
+            <sc-if value="{{ cpApplied }}" hint-placeholder-val="{{ false }}">
+              <div style="border: 1px solid #e6e6e3; background: #151515; padding: 16px 20px; display: flex; flex-wrap: wrap; gap: 8px 16px; align-items: center">
+                <span style="font-family: Jost, 'Noto Sans JP', sans-serif; font-size: 15px; letter-spacing: 0.08em">{{ cpCode }}</span>
+                <span style="font-size: 14px; color: #cfcfcc">{{ cpLabel }}</span>
+                <span style="font-size: 12px; color: #9a9a97">{{ cpUntil }}</span>
+                <span style="margin-left: auto; font-family: Jost, 'Noto Sans JP', sans-serif; font-size: 16px">−¥{{ cpDisc }}</span>
+                <button type="button" onClick="{{ removeCoupon }}" style="border: none; background: transparent; color: #9a9a97; padding: 6px 4px; font-family: inherit; font-size: 13px; cursor: pointer; text-decoration: underline" style-hover="color:#ffffff">解除</button>
+              </div>
+            </sc-if>
+            <sc-if value="{{ hasCpErr }}" hint-placeholder-val="{{ false }}"><div style="margin-top: 12px; border: 1px solid #e8b4ae; background: #2a1414; color: #f0a49a; padding: 12px 14px; font-size: 13px; line-height: 1.8">{{ cpErr }}</div></sc-if>
+
+            <div style="margin-top: 28px; padding-top: 24px; border-top: 1px solid #2a2a2a">
+              <div style="display: flex; flex-wrap: wrap; align-items: baseline; gap: 6px 14px; margin-bottom: 6px">
+                <span style="font-size: 13px; color: #cfcfcc">ポイント</span>
+                <span style="font-size: 14px">保有 <span style="font-family: Jost, 'Noto Sans JP', sans-serif; font-size: 20px">{{ ptHave }}</span> pt</span>
+              </div>
+              <sc-if value="{{ hasPtExpiry }}" hint-placeholder-val="{{ false }}"><div style="font-size: 12px; color: #9a9a97; margin-bottom: 4px">{{ ptExpiryNote }}</div></sc-if>
+              <div style="display: flex; flex-direction: column; gap: 10px; margin-top: 14px">
+                <sc-for list="{{ ptOpts }}" as="po" hint-placeholder-count="3">
+                  <button type="button" onClick="{{ po.pick }}" style="border: 1px solid {{ po.bd }}; background: #151515; padding: 16px 20px; text-align: left; font-family: inherit; color: #f2f2f0; cursor: {{ po.cursor }}; opacity: {{ po.op }}; display: grid; grid-template-columns: 20px minmax(0, 1fr); gap: 14px; align-items: center">
+                    <span style="width: 18px; height: 18px; border-radius: 50%; border: 1px solid #e6e6e3; display: flex; align-items: center; justify-content: center"><span style="width: 10px; height: 10px; border-radius: 50%; background: {{ po.dot }}"></span></span>
+                    <span style="font-size: 14px">{{ po.label }}</span>
+                  </button>
+                </sc-for>
+              </div>
+              <sc-if value="{{ ptIsPart }}" hint-placeholder-val="{{ false }}">
+                <div style="display: flex; align-items: center; gap: 12px; margin-top: 12px; flex-wrap: wrap">
+                  <label for="co-points" style="font-size: 13px; color: #cfcfcc">使うポイント</label>
+                  <input id="co-points" type="number" inputmode="numeric" min="0" max="{{ ptMax }}" value="{{ ptInput }}" onChange="{{ setPtInput }}" style="width: 140px; height: 46px; box-sizing: border-box; background: #151515; border: 1px solid #3a3a3a; color: #f2f2f0; padding: 0 14px; font-family: Jost, 'Noto Sans JP', sans-serif; font-size: 16px; text-align: right" style-focus="border-color:#e6e6e3;outline:none" />
+                  <span style="font-size: 13px; color: #9a9a97">pt（最大 {{ ptMax }}pt）</span>
+                </div>
+              </sc-if>
+              <p style="font-size: 12px; line-height: 1.9; color: #9a9a97; margin: 14px 0 0">1ポイント＝1円として、商品代金（送料を除く）のお支払いに使えます。有効期限の近いポイントから使われます。</p>
+            </div>
+          </div>
+          </sc-if>
         </div>
 
         <div style="background: #121212; padding: 32px; position: sticky; top: 100px; flex: 1 1 320px">
@@ -577,8 +627,11 @@
             <div style="display: flex; justify-content: space-between; gap: 12px; font-size: 14px; color: #cfcfcc; padding-bottom: 10px"><span>{{ l.name }} × {{ l.qty }}</span><span style="font-family: Jost, 'Noto Sans JP', sans-serif">¥{{ l.total }}</span></div>
           </sc-for>
           <div style="display: flex; justify-content: space-between; font-size: 15px; color: #cfcfcc; padding: 12px 0; border-top: 1px solid #2a2a2a"><span>小計</span><span>¥{{ subtotal }}</span></div>
+          <sc-if value="{{ hasCpDisc }}" hint-placeholder-val="{{ false }}"><div style="display: flex; justify-content: space-between; gap: 12px; font-size: 15px; color: #cfcfcc; padding-bottom: 12px"><span>クーポン割引</span><span>−¥{{ cpDisc }}</span></div></sc-if>
+          <sc-if value="{{ hasPtUse }}" hint-placeholder-val="{{ false }}"><div style="display: flex; justify-content: space-between; gap: 12px; font-size: 15px; color: #cfcfcc; padding-bottom: 12px"><span>ポイント利用</span><span>−¥{{ ptUse }}</span></div></sc-if>
           <div style="display: flex; justify-content: space-between; font-size: 15px; color: #cfcfcc; padding-bottom: 16px; border-bottom: 1px solid #2a2a2a"><span>送料</span><span>{{ shipping }}</span></div>
-          <div style="display: flex; justify-content: space-between; align-items: baseline; padding: 18px 0 24px"><span style="font-size: 15px; font-weight: 500">合計（税込）</span><span style="font-family: Jost, 'Noto Sans JP', sans-serif; font-size: 30px">¥{{ grandTotal }}</span></div>
+          <div style="display: flex; justify-content: space-between; align-items: baseline; padding: 18px 0 24px"><span style="font-size: 15px; font-weight: 500">合計（税込）</span><span style="font-family: Jost, 'Noto Sans JP', sans-serif; font-size: 30px">¥{{ coTotal }}</span></div>
+          <sc-if value="{{ ptOn }}" hint-placeholder-val="{{ true }}"><div style="display: flex; justify-content: space-between; gap: 12px; font-size: 13px; color: #cfcfcc; margin: -8px 0 22px"><span>獲得予定ポイント</span><span>{{ ptEarn }}pt（発送後に付与）</span></div></sc-if>
           <button type="button" onClick="{{ placeOrder }}" style="border: none; background: #ececea; color: #0b0b0b; padding: 18px 40px; border-radius: 999px; font-family: inherit; font-size: 15px; font-weight: 500; letter-spacing: 0.06em; cursor: pointer; width: 100%; transition: background 200ms" style-hover="background:#ffffff">注文を確定する</button>
           <button type="button" onClick="{{ goCart }}" style="border: none; background: transparent; color: #9a9a97; font-family: inherit; font-size: 13px; cursor: pointer; text-decoration: underline; width: 100%; margin-top: 14px" style-hover="color:#ffffff">カートに戻る</button>
         </div>
@@ -595,6 +648,7 @@
       <p style="font-size: 14px; line-height: 2; color: #cfcfcc; margin: 0 0 32px; text-wrap: pretty">{{ doneLead }}</p>
       <div style="background: #121212; padding: 32px; display: flex; flex-direction: column; gap: 20px">
         <div style="display: flex; justify-content: space-between; align-items: baseline; padding-bottom: 18px; border-bottom: 1px solid #2a2a2a"><span style="font-size: 15px; font-weight: 500">お支払い金額（税込）</span><span style="font-family: Jost, 'Noto Sans JP', sans-serif; font-size: 30px">¥{{ doneTotal }}</span></div>
+        <sc-if value="{{ doneHasExtra }}" hint-placeholder-val="{{ false }}"><div style="display: flex; flex-direction: column; gap: 8px; font-size: 14px; color: #cfcfcc; margin-top: -6px; padding-bottom: 18px; border-bottom: 1px solid #2a2a2a"><sc-for list="{{ doneExtra }}" as="dx" hint-placeholder-count="2"><div style="display: flex; justify-content: space-between; gap: 12px"><span>{{ dx.k }}</span><span>{{ dx.v }}</span></div></sc-for></div></sc-if>
         <sc-if value="{{ doneBank }}" hint-placeholder-val="{{ true }}">
           <div>
             <div style="font-family: Jost, 'Noto Sans JP', sans-serif; font-size: 11px; letter-spacing: 0.2em; color: #9a9a97; margin-bottom: 14px">TRANSFER ACCOUNT</div>
@@ -854,6 +908,7 @@
       <div style="display: flex; flex-wrap: wrap; align-items: flex-end; gap: 18px; margin-bottom: 36px">
         <h1 style="font-family: Jost, 'Noto Sans JP', sans-serif; font-weight: 700; font-size: 40px; letter-spacing: 0.03em; margin: 0">MY PAGE</h1>
         <div style="font-size: 14px; color: #cfcfcc">{{ userName }} 様</div>
+        <sc-if value="{{ ptOn }}" hint-placeholder-val="{{ true }}"><button type="button" onClick="{{ goPoints }}" style="border: 1px solid #3a3a3a; background: transparent; color: #f2f2f0; padding: 8px 16px; border-radius: 999px; font-family: inherit; font-size: 13px; cursor: pointer" style-hover="border-color:#e6e6e3">保有ポイント <span style="font-family: Jost, 'Noto Sans JP', sans-serif; font-size: 15px">{{ ptHave }}</span> pt</button></sc-if>
         <div style="margin-left: auto; font-family: Jost, 'Noto Sans JP', sans-serif; font-weight: 500; font-size: 11px; letter-spacing: 0.04em; color: #9a9a97">MEMBER ID {{ userId }}</div>
       </div>
 
@@ -875,6 +930,7 @@
                     <span style="font-family: Jost, 'Noto Sans JP', sans-serif; font-weight: 500; font-size: 12px; letter-spacing: 0.04em; color: #f2f2f0">{{ o.no }}</span>
                     <span style="font-size: 13px; color: #9a9a97">{{ o.date }}</span>
                     <span style="font-size: 12px; color: #9a9a97">{{ o.payLabel }}</span>
+                    <sc-if value="{{ o.hasPt }}" hint-placeholder-val="{{ false }}"><span style="font-size: 12px; color: #9a9a97">{{ o.ptNote }}</span></sc-if>
                     <span style="margin-left: auto; font-family: Jost, 'Noto Sans JP', sans-serif; font-weight: 700; font-size: 18px">¥{{ o.total }}</span>
                   </div>
                   <div style="display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); border-bottom: 1px solid #2a2a2a">
@@ -923,6 +979,40 @@
                   </div>
                 </div>
               </sc-for>
+            </div>
+          </sc-if>
+
+          <sc-if value="{{ myIsPoints }}" hint-placeholder-val="{{ false }}">
+            <div>
+              <div style="font-family: Jost, 'Noto Sans JP', sans-serif; font-weight: 700; font-size: 24px; letter-spacing: 0.03em; margin-bottom: 20px">ポイント</div>
+              <div style="border: 1px solid #2a2a2a; background: #151515; padding: 24px; display: flex; flex-wrap: wrap; gap: 20px 40px; align-items: flex-end; margin-bottom: 14px">
+                <div>
+                  <div style="font-size: 12px; color: #9a9a97; letter-spacing: 0.04em; margin-bottom: 6px">利用できるポイント</div>
+                  <div style="font-family: Jost, 'Noto Sans JP', sans-serif; font-size: 44px; font-weight: 300; line-height: 1">{{ ptHave }}<span style="font-size: 16px; margin-left: 6px">pt</span></div>
+                </div>
+                <div style="font-size: 13px; line-height: 1.9; color: #cfcfcc">{{ ptExpiryLong }}</div>
+              </div>
+              <div style="border: 1px solid #2a2a2a; padding: 18px 22px; margin-bottom: 28px">
+                <div style="font-size: 13px; font-weight: 500; margin-bottom: 8px">ポイントのしくみ</div>
+                <ul style="margin: 0; padding-left: 20px; font-size: 13px; line-height: 2; color: #cfcfcc">
+                  <li>お買い物：商品代金（クーポン・ポイント利用後、送料を除く）100円につき1ポイント。商品の発送時に付与します。</li>
+                  <li>ログイン：ログインするたびに1ポイント（24時間に1回まで）。</li>
+                  <li>有効期限：付与された日から6ヶ月間。期限を過ぎたポイントは失効します。</li>
+                  <li>使い方：1ポイント＝1円として、注文画面で商品代金のお支払いに使えます。</li>
+                  <li>ご注文をキャンセルした場合は使ったポイントをお戻しし、返金した場合はそのご注文で付与したポイントを取り消します。</li>
+                </ul>
+              </div>
+              <div style="font-size: 15px; font-weight: 500; margin-bottom: 12px">ポイント履歴</div>
+              <sc-if value="{{ ptNoHist }}" hint-placeholder-val="{{ false }}"><div style="font-size: 13px; color: #9a9a97; padding: 18px 0">まだポイントの履歴はありません。</div></sc-if>
+              <div style="border-top: 1px solid #2a2a2a">
+                <sc-for list="{{ ptHist }}" as="h" hint-placeholder-count="5">
+                  <div style="display: grid; grid-template-columns: minmax(0, 120px) minmax(0, 1fr) minmax(0, 90px); gap: 4px 16px; padding: 14px 4px; border-bottom: 1px solid #2a2a2a; align-items: baseline">
+                    <span style="font-size: 12px; color: #9a9a97">{{ h.date }}</span>
+                    <span style="font-size: 14px; line-height: 1.6">{{ h.note }}<span style="display: block; font-size: 11px; color: #9a9a97">{{ h.sub }}</span></span>
+                    <span style="font-family: Jost, 'Noto Sans JP', sans-serif; font-size: 16px; text-align: right; color: {{ h.fg }}">{{ h.amount }}</span>
+                  </div>
+                </sc-for>
+              </div>
             </div>
           </sc-if>
 
@@ -1114,6 +1204,10 @@
     <div style="max-width: 1400px; margin: 64px auto 0; border-top: 1px solid rgba(255,255,255,0.12); padding-top: 28px; display: flex; gap: 18px; flex-wrap: wrap; justify-content: space-between; font-size: 13px; color: rgba(255,255,255,0.5)"><span>© 2026 v_Q</span><span>20歳未満の方はご購入いただけません</span></div>
   </footer>
 </div>
+</sc-if>
+
+<sc-if value="{{ hasToast }}" hint-placeholder-val="{{ false }}">
+  <div role="status" style="position: fixed; right: 24px; bottom: 24px; z-index: 60; background: #ececea; color: #0b0b0b; padding: 14px 22px; border-radius: 999px; font-family: 'Noto Sans JP', sans-serif; font-size: 14px; font-weight: 500; box-shadow: 0 12px 32px rgba(0,0,0,0.45)">{{ toast }}</div>
 </sc-if>
 
 </x-dc>
@@ -1360,6 +1454,7 @@ const VALID_CODES = ['VQ-8F2K-QN41', 'VQ-1A9C-TT02', 'VQ-6D3M-LZ88'];
 
 const MY_TABS = [
   { key: 'orders', label: '注文履歴' },
+  { key: 'points', label: 'ポイント' },
   { key: 'subs', label: '定期購入の管理' },
   { key: 'favs', label: 'お気に入り' },
   { key: 'addr', label: '配送先住所の管理' },
@@ -1380,7 +1475,9 @@ const sendMailJS = (cfg, params) => {
 };
 const orderMailParams = (o, st, shop) => {
   const bank = (st && st.bankAccount) || {}, days = (st && st.bankPayDays) || 7;
-  const items = (o.lines || []).map(l => '・' + l.name + ' × ' + l.qty + '　¥' + Number((l.price || 0) * l.qty).toLocaleString('ja-JP')).join('\n');
+  const items = (o.lines || []).map(l => '・' + l.name + ' × ' + l.qty + '　¥' + Number((l.price || 0) * l.qty).toLocaleString('ja-JP')).join('\n')
+    + (o.couponDiscount ? '\nクーポン割引（' + o.couponCode + '）　−¥' + Number(o.couponDiscount).toLocaleString('ja-JP') : '')
+    + (o.pointsUsed ? '\nポイント利用（' + Number(o.pointsUsed).toLocaleString('ja-JP') + 'pt）　−¥' + Number(o.pointsUsed).toLocaleString('ja-JP') : '');
   const payInfo = o.pay === 'paypay'
     ? 'お支払い方法：PayPay\n決済ページからお支払いを完了してください。お支払い確認後に発送準備を開始します。'
     : 'お支払い方法：銀行振込\n以下の口座へ、ご注文から' + days + '日以内にお振込みください。\n'
@@ -1398,7 +1495,8 @@ const rcYmd = d => d.getFullYear() + '/' + String(d.getMonth() + 1).padStart(2, 
 const openReceipt = (o, st) => {
   const c = Object.assign({ issuerName: 'V_Q Store', issuerPerson: '', issuerEmail: '', invoiceNo: '' }, (st && st.shipping) || {});
   const lines = (o.lines || []).map(l => ({ name: l.name, sku: l.sku || '', qty: l.qty, price: l.price || 0, amount: (l.price || 0) * l.qty }));
-  const sub = lines.reduce((n, l) => n + l.amount, 0), fee = o.shippingFee != null ? o.shippingFee : Math.max(0, (o.total || 0) - sub), total = o.total || sub + fee;
+  const disc = (o.couponDiscount || 0) + (o.pointsUsed || 0);
+  const sub = lines.reduce((n, l) => n + l.amount, 0), fee = o.shippingFee != null ? o.shippingFee : Math.max(0, (o.total || 0) - sub + disc), total = o.total != null ? o.total : sub + fee - disc;
   const refund = o.payStatus === 'refunded' ? (o.refundAmount || 0) : 0, sp = o.ship || { name: o.customer || '', zip: '', addr: o.shipTo || '', tel: '' };
   const Y = n => Number(n).toLocaleString('ja-JP');
   const rows = lines.map(l => '<tr><td>' + rcEsc(l.name) + '<div class="sku">' + rcEsc(l.sku) + '</div></td><td class="r">' + l.qty + '</td><td class="r">¥' + Y(l.price) + '</td><td class="r">¥' + Y(l.amount) + '</td></tr>').join('');
@@ -1416,7 +1514,10 @@ const openReceipt = (o, st) => {
     '<div class="amt"><span>領収金額（税込）</span><b>¥' + Y(total - refund) + '</b></div>' +
     '<p class="note">上記の金額を正に領収いたしました。<br>お支払い方法：' + (o.pay === 'paypay' ? 'PayPay' : '銀行振込') + (o.paidAt ? '（' + rcEsc(o.paidAt) + ' 入金確認）' : '') + '</p>' +
     '<table><thead><tr><th>商品</th><th class="r">数量</th><th class="r">単価（税込）</th><th class="r">金額（税込）</th></tr></thead><tbody>' + rows + '</tbody></table>' +
-    '<table class="sum"><tr><td>小計</td><td class="r">¥' + Y(sub) + '</td></tr><tr><td>送料</td><td class="r">' + (fee ? '¥' + Y(fee) : '無料') + '</td></tr>' +
+    '<table class="sum"><tr><td>小計</td><td class="r">¥' + Y(sub) + '</td></tr>' +
+    (o.couponDiscount ? '<tr><td>クーポン割引（' + rcEsc(o.couponCode) + '）</td><td class="r">−¥' + Y(o.couponDiscount) + '</td></tr>' : '') +
+    (o.pointsUsed ? '<tr><td>ポイント利用</td><td class="r">−¥' + Y(o.pointsUsed) + '</td></tr>' : '') +
+    '<tr><td>送料</td><td class="r">' + (fee ? '¥' + Y(fee) : '無料') + '</td></tr>' +
     (refund ? '<tr><td>返金</td><td class="r">−¥' + Y(refund) + '</td></tr>' : '') +
     '<tr class="tot"><td>合計（税込）</td><td class="r">¥' + Y(total - refund) + '</td></tr><tr><td>（内消費税 10%対象）</td><td class="r">¥' + Y(Math.floor((total - refund) * 10 / 110)) + '</td></tr></table>' +
     '<p class="foot">このたびはご注文いただき誠にありがとうございます。<br>20歳未満の方のご使用はお控えください。</p>';
@@ -1463,7 +1564,63 @@ class Component extends DCLogic {
     su: { code: '', name: '', y: '', m: '', d: '', email: '', pw: '', pw2: '', agree: false },
     my: 'orders', pf: null, pwf: { cur: '', a: '', b: '' }, pwMsg: '', pwOk: false, saved: false,
     addresses: isProd() ? [] : ADDRESSES, defaultAddr: isProd() ? null : 1, favs: isProd() ? [] : ['vq-day', 'vq-focus', 'vq-set'], quitAgree: false,
-    af: { open: false, name: '', zip: '', addr: '', tel: '', err: '' } };
+    af: { open: false, name: '', zip: '', addr: '', tel: '', err: '' },
+    cpInput: '', cpCode: '', cpErr: '', ptMode: 'none', ptInput: '', toast: '' };
+
+  // ───── クーポン・ポイント（vq-loyalty.js） ─────
+  loy() { const L = window.VQLoyalty; return L && L.enabled() ? L : null; }
+  bonus(memberId) {
+    const L = this.loy(); if (!L || !memberId) return;
+    L.points.loginBonus(memberId).then(n => { if (n && this._mounted) this.showToast('ログインボーナス 1ポイントを獲得しました'); });
+  }
+  showToast(t) { this.setState({ toast: t }); clearTimeout(this.toastT); this.toastT = setTimeout(() => this.setState({ toast: '' }), 4000); }
+  // 注文画面の金額：小計 − クーポン − ポイント ＋ 送料（送料無料の判定は割引前の小計）
+  coCalc(s) {
+    const L = this.loy(), u = s.user, mid = u ? u.id : '';
+    const sub = s.cart.reduce((a, l) => { const p = MASTER.find(x => x.id === l.id); return a + (p ? p.price * l.qty : 0); }, 0);
+    const ship = sub >= this.shipRule().th || sub === 0 ? 0 : this.shipRule().fee;
+    if (!L) return { sub: sub, couponDiscount: 0, maxPts: 0, pointsUsed: 0, ship: ship, total: sub + ship, earn: 0, coupon: null, have: 0 };
+    const coupon = s.cpCode ? L.coupons.check(s.cpCode, mid, sub) : null;
+    const have = L.points.balance(mid);
+    const want = s.ptMode === 'all' ? Infinity : s.ptMode === 'part' ? s.ptInput : 0;
+    return Object.assign(L.calc(sub, coupon, want, have, ship), { coupon: coupon, have: have });
+  }
+  loyaltyVals(s, u) {
+    const L = this.loy(), mid = u ? u.id : '';
+    const c = this.coCalc(s), ok = c.coupon && c.coupon.ok;
+    const nx = L && mid ? L.points.nextExpiry(mid) : null;
+    const opt = (key, label, off) => ({ label: label, bd: s.ptMode === key ? '#e6e6e3' : '#2a2a2a', dot: s.ptMode === key ? '#f2f2f0' : 'transparent',
+      cursor: off ? 'not-allowed' : 'pointer', op: off ? '0.45' : '1', pick: () => { if (!off) this.setState({ ptMode: key, ptInput: key === 'part' ? String(c.maxPts) : '' }); } });
+    const sign = n => (n > 0 ? '+' : '−') + YEN(Math.abs(n));
+    const hist = L && mid ? L.points.history(mid) : [];
+    return {
+      ptOn: !!L && !!u, ptHave: YEN(c.have), ptMax: c.maxPts, ptEarn: YEN(c.earn), ptUse: YEN(c.pointsUsed), hasPtUse: c.pointsUsed > 0,
+      ptIsPart: s.ptMode === 'part', ptInput: s.ptInput,
+      setPtInput: e => this.setState({ ptInput: String(Math.max(0, Math.min(c.maxPts, parseInt(e.target.value, 10) || 0))) }),
+      ptOpts: [opt('none', 'ポイントを使わない', false), opt('all', 'すべて使う（' + YEN(c.maxPts) + 'pt）', c.maxPts === 0), opt('part', '一部を使う', c.maxPts === 0)],
+      hasPtExpiry: !!nx, ptExpiryNote: nx ? 'うち ' + YEN(nx.amount) + 'pt は ' + nx.date + ' に失効します' : '',
+      ptExpiryLong: nx ? 'もっとも近い有効期限：' + nx.date + '（' + YEN(nx.amount) + 'pt）' + (nx.days <= 30 ? '　まもなく失効します。お早めにご利用ください。' : '') : '有効期限が近いポイントはありません。',
+      ptHist: hist.map(h => ({ date: h.date, note: h.note, amount: sign(h.amount) + 'pt', fg: h.amount > 0 ? '#f2f2f0' : '#9a9a97',
+        sub: [h.orderNo ? '注文 ' + h.orderNo : '', h.until ? '有効期限 ' + h.until : ''].filter(Boolean).join('　') })),
+      ptNoHist: !!L && hist.length === 0,
+      cpNone: !ok, cpApplied: !!ok, cpInput: s.cpInput, setCpInput: e => this.setState({ cpInput: e.target.value.toUpperCase(), cpErr: '' }),
+      applyCoupon: () => this.applyCoupon(), removeCoupon: () => this.setState({ cpCode: '', cpErr: '' }),
+      cpCode: ok ? c.coupon.code : '', cpLabel: ok ? c.coupon.label : '', cpUntil: ok ? c.coupon.until : '', cpDisc: YEN(c.couponDiscount), hasCpDisc: c.couponDiscount > 0,
+      cpErr: s.cpErr || (c.coupon && !c.coupon.ok ? c.coupon.error : ''), hasCpErr: !!(s.cpErr || (c.coupon && !c.coupon.ok)),
+      coTotal: YEN(c.total), hasToast: !!s.toast, toast: s.toast
+    };
+  }
+  applyCoupon() {
+    const L = this.loy(), s = this.state; if (!L || s.cpBusy) return;
+    const code = String(s.cpInput || '').trim().toUpperCase(), mid = s.user ? s.user.id : '';
+    if (!code) return this.setState({ cpErr: 'クーポンコードを入力してください。' });
+    this.setState({ cpBusy: true, cpErr: '' });
+    L.coupons.load(code, mid).then(() => {
+      const st = this.state, c = this.coCalc(Object.assign({}, st, { cpCode: '' }));
+      const r = L.coupons.check(code, mid, c.sub);
+      this.setState(r.ok ? { cpBusy: false, cpCode: r.code, cpErr: '', cpInput: '' } : { cpBusy: false, cpErr: r.error });
+    }).catch(e => { console.warn('[coupon]', e && (e.code || e.message) || e); this.setState({ cpBusy: false, cpErr: 'クーポンを確認できませんでした。時間をおいて再度お試しください。' }); });
+  }
 
   persist() {
     const st = this.state, p = this._saved || (this._saved = {});
@@ -1508,7 +1665,7 @@ class Component extends DCLogic {
     const age = lsGet(AGE_KEY); if (age && Date.now() - age.ts < DAY_MS) this.setState({ verified: true });
     const ss = sessionValid();
     if (!ss) lsSet(SESSION_KEY, null);
-    else if (ss.kind === 'demo' && !isProd()) this.setState({ user: DEMO_USER, pf: { name: DEMO_USER.name, email: DEMO_USER.email, tel: DEMO_USER.tel, mail: DEMO_USER.mail }, screen: 'home', verified: true });
+    else if (ss.kind === 'demo' && !isProd()) { this.setState({ user: DEMO_USER, pf: { name: DEMO_USER.name, email: DEMO_USER.email, tel: DEMO_USER.tel, mail: DEMO_USER.mail }, screen: 'home', verified: true }); this.bonus(DEMO_USER.id); }
     else if (ss.kind === 'demoAdmin' && !isProd()) this.setState({ admin: ADMIN_USER, adminView: 'admin', verified: true });
     else if (ss.kind === 'fire') this.setState({ verified: true, screen: 'home' });
     this.sessTimer = setInterval(() => { const v = lsGet(SESSION_KEY); if (v && Date.now() - v.ts >= DAY_MS) this.logout(); }, 60000);
@@ -1517,6 +1674,7 @@ class Component extends DCLogic {
       this.setState({ orders: loadOrders() });
       this.unsub = VQO().subscribe(list => this.setState({ orders: list })); };
     start();
+    if (window.VQLoyalty) this.unL = window.VQLoyalty.subscribe(() => { if (this._mounted) this.forceUpdate(); });
     this.onFire = e => this.fireAuth(e.detail);
     window.addEventListener('vqfire-auth', this.onFire);
     const fireStart = () => { const F = window.VQFire; if (!F) return;
@@ -1530,7 +1688,7 @@ class Component extends DCLogic {
       if (F.user) this.fireAuth(F.user); };
     if (window.VQFire) fireStart(); else window.addEventListener('vqfire-ready', fireStart, { once: true });
   }
-  componentWillUnmount() { clearInterval(this.timer); clearInterval(this.sessTimer); if (this.unsub) this.unsub(); if (this.unP) this.unP(); if (this.unS) this.unS(); window.removeEventListener('vqfire-auth', this.onFire); }
+  componentWillUnmount() { if (this.unL) this.unL(); clearTimeout(this.toastT); clearInterval(this.timer); clearInterval(this.sessTimer); if (this.unsub) this.unsub(); if (this.unP) this.unP(); if (this.unS) this.unS(); window.removeEventListener('vqfire-auth', this.onFire); }
   shipRule() { const st = this.state.settings || {}; return { th: st.freeShippingThreshold ?? this.props.freeShipThreshold ?? 8000, fee: st.shippingFee ?? 550 }; }
   fireAuth(u) {
     if (!u) return;
@@ -1560,6 +1718,7 @@ class Component extends DCLogic {
     if (nav) Object.assign(patch, { screen: 'home', my: 'orders' });
     Object.assign(patch, { favs: pr.favorites || [], defaultAddr: pr.defaultAddressId || null, addresses: [] });
     this.setState(patch); if (nav) window.scrollTo(0, 0);
+    this.bonus(user.id);
     const F = window.VQFire;
     if (this.unA) this.unA();
     if (F) this.unA = F.subscribeAddresses(list => this.setState(st => ({ addresses: list,
@@ -1634,6 +1793,7 @@ class Component extends DCLogic {
     if (email.trim().toLowerCase() !== DEMO_USER.email || pw !== DEMO_USER.pw)
       return this.setState({ authError: 'メールアドレスまたはパスワードが正しくありません。' });
     lsSet(SESSION_KEY, { ts: Date.now(), kind: 'demo' }); lsSet(AGE_KEY, { ts: Date.now() });
+    this.bonus(DEMO_USER.id);
     this.setState({ user: DEMO_USER, pf: { name: DEMO_USER.name, email: DEMO_USER.email, tel: DEMO_USER.tel, mail: DEMO_USER.mail },
       screen: 'home', my: 'orders', authError: '', authNotice: false, li: { email: '', pw: '' } });
     window.scrollTo(0, 0);
@@ -1699,24 +1859,30 @@ class Component extends DCLogic {
   }
   placeOrder() {
     const pb = this.cartProblem(); if (pb) { this.setState({ stockMsg: pb }); return this.go('cart'); }
-    const s = this.state;
-    const sub = s.cart.reduce((a, l) => a + MASTER.find(x => x.id === l.id).price * l.qty, 0);
-    const total = sub + (sub >= this.shipRule().th ? 0 : this.shipRule().fee);
+    const s = this.state, L = this.loy();
+    const c = this.coCalc(s), sub = c.sub, total = c.total;
+    if (c.coupon && !c.coupon.ok) return this.setState({ cpErr: c.coupon.error + '（クーポンを解除して注文してください）' });
     const d0 = new Date(); const no = 'VQ-' + String(d0.getFullYear()).slice(2) + String(d0.getMonth() + 1).padStart(2, '0') + String(d0.getDate()).padStart(2, '0') + '-' + String(Date.now()).slice(-4);
     // PayPay: replace with the payment URL returned by the PayPay API (Create a QR Code / Web Payment)
     const addr = s.addresses.find(a => a.id === (s.shipAddr || s.defaultAddr)) || s.addresses[0];
     if (!addr) { this.setState({ my: 'addr', af: Object.assign({}, s.af, { open: true }) }); return this.go('mypage'); }
-    const rec = { no: no, date: jpDate(), pay: s.pay, payStatus: 'unpaid', shipStatus: 'pending', total: total, subtotal: sub, shippingFee: total - sub,
+    const rec = { no: no, date: jpDate(), pay: s.pay, payStatus: 'unpaid', shipStatus: 'pending', total: total, subtotal: sub, shippingFee: c.ship,
+      couponCode: c.couponDiscount ? c.coupon.code : '', couponDiscount: c.couponDiscount, pointsUsed: c.pointsUsed, pointsEarn: c.earn,
       lines: s.cart.map(l => { const p = byId(l.id); return { id: l.id, qty: l.qty, name: p ? p.name : l.id, sku: p ? p.sku : '', price: p ? p.price : 0 }; }),
       memberId: s.user ? s.user.id : '', customer: s.user ? s.user.name : '', email: s.user ? s.user.email : '',
       shipTo: addr ? addr.name + ' ' + addr.zip + ' ' + addr.addr : '',
       ship: addr ? { name: addr.name, zip: addr.zip, addr: addr.addr, tel: addr.tel } : null };
+    // 支払い金額が0円（すべてクーポン・ポイント）のときは入金確認済みにする
+    if (total === 0) Object.assign(rec, { payStatus: 'paid', paidAt: jpDate(), paidAmount: 0, shipStatus: 'preparing' });
+    if (L && c.pointsUsed && !L.points.use(s.user.id, c.pointsUsed, no)) return this.setState({ cpErr: 'ポイントの残高が変わりました。もう一度ご確認ください。', ptMode: 'none', ptInput: '' });
+    if (L && rec.couponCode) L.coupons.redeem(rec.couponCode, s.user ? s.user.id : '', no);
     const list = VQO() ? VQO().add(rec) : [rec];
     // 注文確認メール（文章のみ）。送れなくても注文は完了させる
     const mcfg = s.settings && s.settings.mail;
     if (rec.email && mcfg && mcfg.enabled) sendMailJS(Object.assign({}, mcfg, { serviceId: mcfg.serviceId || EMAILJS_SERVICE_ID, templateId: mcfg.templateId || ORDER_TEMPLATE_ID, publicKey: mcfg.publicKey || EMAILJS_PUBLIC_KEY }), orderMailParams(rec, s.settings, { url: location.origin + location.pathname, name: (s.settings.shipping && s.settings.shipping.issuerName) || 'v_Q' }))
       .catch(e => console.warn('[order mail]', e && e.message || e));
-    this.setState({ orders: list, done: { no: no, pay: s.pay, total: total, url: '#paypay-' + no }, cart: [] });
+    this.setState({ orders: list, done: { no: no, pay: s.pay, total: total, url: '#paypay-' + no, couponCode: rec.couponCode, couponDiscount: rec.couponDiscount, pointsUsed: rec.pointsUsed, pointsEarn: rec.pointsEarn },
+      cart: [], cpCode: '', cpInput: '', cpErr: '', ptMode: 'none', ptInput: '' });
     this.go('thanks');
   }
   reorder(lines) {
@@ -1894,9 +2060,13 @@ class Component extends DCLogic {
       bankBranchNo: bank.branchNo || '008', bankNo: bank.number || '5245559', bankHolder: bank.holder || 'タカキナオキ',
       placeOrder: () => this.placeOrder(),
       doneNo: s.done ? s.done.no : '', doneTotal: s.done ? YEN(s.done.total) : '',
-      doneBank: !!s.done && s.done.pay === 'bank', donePaypay: !!s.done && s.done.pay === 'paypay',
+      doneBank: !!s.done && s.done.pay === 'bank' && s.done.total > 0, donePaypay: !!s.done && s.done.pay === 'paypay' && s.done.total > 0,
+      doneExtra: s.done ? [s.done.couponDiscount ? { k: 'クーポン割引（' + s.done.couponCode + '）', v: '−¥' + YEN(s.done.couponDiscount) } : null,
+        s.done.pointsUsed ? { k: 'ポイント利用', v: '−' + YEN(s.done.pointsUsed) + 'pt' } : null,
+        s.done.pointsEarn ? { k: '獲得予定ポイント', v: YEN(s.done.pointsEarn) + 'pt（発送後に付与）' } : null].filter(Boolean) : [],
+      doneHasExtra: !!s.done && !!(s.done.couponDiscount || s.done.pointsUsed || s.done.pointsEarn),
       paypayUrl: s.done ? s.done.url : '#',
-      doneLead: s.done && s.done.pay === 'paypay' ? '下のボタンからPayPayの決済ページへ進み、お支払いを完了してください。お支払い確認後に発送準備を開始します。' : '以下の口座へお振込みください。ご入金を確認した後、発送準備を開始します。ご注文内容は登録メールアドレスにもお送りしています。',
+      doneLead: s.done && s.done.total === 0 ? 'クーポン・ポイントでお支払いが完了しているため、お振込みは不要です。発送準備を開始します。ご注文内容は登録メールアドレスにもお送りしています。' : s.done && s.done.pay === 'paypay' ? '下のボタンからPayPayの決済ページへ進み、お支払いを完了してください。お支払い確認後に発送準備を開始します。' : '以下の口座へお振込みください。ご入金を確認した後、発送準備を開始します。ご注文内容は登録メールアドレスにもお送りしています。',
       isAuth: s.screen === 'auth', isMypage: s.screen === 'mypage' && !!s.user,
       accountEn: s.user ? 'MY PAGE' : 'LOGIN', accountJa: s.user ? 'マイページ' : '会員',
       goAccount: e => { if (e) e.preventDefault(); this.goAccount(); },
@@ -1926,10 +2096,11 @@ class Component extends DCLogic {
       setSuPw2: e => this.su('pw2', e.target.value), setSuAgree: e => this.su('agree', e.target.checked),
       userName: u ? u.name : '', userId: u ? u.id : '', userCode: u ? u.code : '',
       userDob: u ? u.dob : '', userInvitedBy: u ? u.invitedBy : '—',
-      myTabs: MY_TABS.map(t => ({ label: t.label,
+      myTabs: MY_TABS.filter(t => t.key !== 'points' || this.loy()).map(t => ({ label: t.label,
         bg: s.my === t.key ? '#ebe7df' : 'transparent',
         fg: s.my === t.key ? '#111111' : '#3d3d3b',
         select: () => this.setState({ my: t.key, pwMsg: '', saved: false }) })),
+      myIsPoints: s.my === 'points', goPoints: () => this.setState({ my: 'points', pwMsg: '', saved: false }),
       myIsOrders: s.my === 'orders', myIsSubs: s.my === 'subs', myIsFavs: s.my === 'favs',
       myIsAddr: s.my === 'addr', myIsProfile: s.my === 'profile', myIsPw: s.my === 'pw',
       myIsCode: s.my === 'code', myIsQuit: s.my === 'quit',
@@ -1953,6 +2124,9 @@ class Component extends DCLogic {
         simShip: () => this.updateOrder(no, { shipStatus: 'shipped', shippedAt: jpDate(), carrier: 'ヤマト運輸', trackNo: '4821-' + String(Date.now()).slice(-8, -4) + '-' + String(Date.now()).slice(-4) }),
         simDeliver: () => this.updateOrder(no, { shipStatus: 'delivered', deliveredAt: jpDate() }),
         items: o.lines.map(l => { const p = byId(l.id); return { name: p ? p.name : l.id, img: p ? p.img : '', qty: l.qty }; }),
+        hasPt: !!(o.pointsUsed || o.pointsEarn || o.couponDiscount),
+        ptNote: [o.couponDiscount ? 'クーポン −¥' + YEN(o.couponDiscount) : '', o.pointsUsed ? 'ポイント利用 ' + YEN(o.pointsUsed) + 'pt' : '',
+          o.pointsEarn && !cancelled && o.payStatus !== 'refunded' ? (window.VQLoyalty && window.VQLoyalty.points.granted(o.memberId, o.no) ? '獲得 ' : '獲得予定 ') + YEN(o.pointsEarn) + 'pt' : ''].filter(Boolean).join('　'),
         reorder: () => this.reorder(o.lines) }; }),
       subs: (isProd() ? [] : SUBS).map(sb => { const p = byId(sb.id); return { name: p ? p.name : sb.id, img: p ? p.img : '',
         cycle: sb.cycle, next: sb.next, priceNote: sb.priceNote }; }),
@@ -2057,6 +2231,7 @@ class Component extends DCLogic {
       subtotal: YEN(subtotal),
       shipping: ship === 0 ? '無料' : '¥' + YEN(ship),
       grandTotal: YEN(subtotal + ship),
+      ...this.loyaltyVals(s, u),
       freeShipNote: subtotal >= threshold ? 'FREE SHIPPING APPLIED' : '¥' + YEN(threshold) + ' 以上で送料無料',
       related: PRODUCTS.filter(x => x.id !== s.pid && lineupOf(x)).slice(0, 4).map(x => this.card(x)), hasRelated: PRODUCTS.some(x => x.id !== s.pid && lineupOf(x))
     };

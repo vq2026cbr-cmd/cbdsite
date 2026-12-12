@@ -8,6 +8,7 @@
 <body>
 <x-dc>
 <helmet>
+<script src="./vq-loyalty.js"></script>
 <script src="./vq-orders.js"></script>
 <script type="module" src="./vq-firebase.js"></script>
 <meta name="viewport" content="width=device-width, initial-scale=1" />
@@ -175,7 +176,7 @@
                   <span style="overflow: hidden; text-overflow: ellipsis; white-space: nowrap">{{ o.customer }}<span style="color: #9ca3af; margin-left: 8px; font-size: 11px">{{ o.memberId }}</span></span>
                   <span style="font-size: 11px; color: #4b5563">{{ o.payLabel }}</span>
                   <span style="font-family: 'Roboto Mono', monospace; text-align: right">{{ o.qty }}</span>
-                  <span style="font-family: 'Roboto Mono', monospace; text-align: right">¥{{ o.total }}</span>
+                  <span style="font-family: 'Roboto Mono', monospace; text-align: right">¥{{ o.total }}<sc-if value="{{ o.hasDisc }}" hint-placeholder-val="{{ false }}"><span style="display: block; font-size: 10px; color: #9ca3af">{{ o.discNote }}</span></sc-if></span>
                   <span style="display: flex; flex-direction: column; gap: 4px; align-items: flex-start"><span style="background: {{ o.stBg }}; color: {{ o.stFg }}; padding: 4px 9px; font-size: 10.5px; border-radius: 2px; white-space: nowrap">{{ o.status }}</span><span style="font-family: 'Roboto Mono', monospace; font-size: 10px; color: #9ca3af">{{ o.sub }}</span></span>
                   <span style="display: flex; gap: 6px; flex-wrap: wrap; align-items: center"><sc-if value="{{ o.canPrint }}" hint-placeholder-val="{{ false }}"><button type="button" onClick="{{ o.print }}" title="領収書兼納品書を印刷" style="border: 1px solid #d3d6db; background: #ffffff; color: #4b5563; padding: 6px 8px; font-size: 11px; border-radius: 3px; cursor: pointer; white-space: nowrap" style-hover="border-color:#1a6b3c;color:#1a6b3c">納品書</button></sc-if><sc-if value="{{ o.canAct }}" hint-placeholder-val="{{ true }}"><button type="button" onClick="{{ o.advance }}" style="border: 1px solid #d3d6db; background: #ffffff; color: #16181c; padding: 6px 10px; font-size: 11px; border-radius: 3px; cursor: pointer; white-space: nowrap" style-hover="border-color:#1a6b3c;color:#1a6b3c">{{ o.action }}</button></sc-if><sc-if value="{{ o.canCancel }}" hint-placeholder-val="{{ false }}"><button type="button" onClick="{{ o.cancel }}" style="border: none; background: transparent; color: #9ca3af; padding: 6px 4px; font-size: 11px; cursor: pointer; text-decoration: underline" style-hover="color:#a32222">取消</button></sc-if><sc-if value="{{ o.canRefund }}" hint-placeholder-val="{{ false }}"><button type="button" onClick="{{ o.openRefund }}" style="border: none; background: transparent; color: #9ca3af; padding: 6px 4px; font-size: 11px; cursor: pointer; text-decoration: underline; white-space: nowrap" style-hover="color:#a32222">返品・返金</button></sc-if></span>
                 </div>
@@ -320,17 +321,18 @@
       <sc-if value="{{ isCustomers }}" hint-placeholder-val="{{ false }}">
         <div>
           <div style="background: #ffffff; border: 1px solid #e0e2e6; border-radius: 4px; overflow-x: auto">
-            <div style="min-width: 760px">
-              <div style="display: grid; grid-template-columns: 104px minmax(0, 1fr) 220px 64px 100px 80px; gap: 12px; padding: 11px 16px; border-bottom: 1px solid #e0e2e6; background: #f7f8f9; font-size: 11px; font-weight: 700; color: #4b5563">
-                <span>会員ID</span><span>氏名</span><span>メール</span><span>注文数</span><span>累計購入額</span><span>状態</span>
+            <div style="min-width: 840px">
+              <div style="display: grid; grid-template-columns: 104px minmax(0, 1fr) 220px 64px 100px 76px 80px; gap: 12px; padding: 11px 16px; border-bottom: 1px solid #e0e2e6; background: #f7f8f9; font-size: 11px; font-weight: 700; color: #4b5563">
+                <span>会員ID</span><span>氏名</span><span>メール</span><span>注文数</span><span>累計購入額</span><span>ポイント</span><span>状態</span>
               </div>
               <sc-for list="{{ customerRows }}" as="c" hint-placeholder-count="6">
-                <div style="display: grid; grid-template-columns: 104px minmax(0, 1fr) 220px 64px 100px 80px; gap: 12px; padding: 12px 16px; border-bottom: 1px solid #eceef1; font-size: 12px; align-items: center">
+                <div style="display: grid; grid-template-columns: 104px minmax(0, 1fr) 220px 64px 100px 76px 80px; gap: 12px; padding: 12px 16px; border-bottom: 1px solid #eceef1; font-size: 12px; align-items: center">
                   <span title="{{ c.fullId }}" style="font-family: 'Roboto Mono', monospace; font-size: 11px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; min-width: 0">{{ c.shortId }}</span>
                   <span style="overflow: hidden; text-overflow: ellipsis; white-space: nowrap">{{ c.name }}</span>
                   <span style="font-size: 11.5px; color: #6b7280; overflow: hidden; text-overflow: ellipsis; white-space: nowrap">{{ c.email }}</span>
                   <span style="font-family: 'Roboto Mono', monospace; text-align: right">{{ c.orders }}</span>
                   <span style="font-family: 'Roboto Mono', monospace; text-align: right">¥{{ c.ltv }}</span>
+                  <span style="font-family: 'Roboto Mono', monospace; text-align: right">{{ c.points }}</span>
                   <span><button type="button" onClick="{{ c.toggle }}" style="border: 1px solid {{ c.bd }}; background: {{ c.bg }}; color: {{ c.fg }}; padding: 5px 9px; font-size: 10.5px; border-radius: 2px; cursor: pointer; white-space: nowrap">{{ c.state }}</button></span>
                 </div>
               </sc-for>
@@ -385,41 +387,59 @@
       </sc-if>
 
       <sc-if value="{{ isCoupon }}" hint-placeholder-val="{{ false }}">
+        <div>
+        <sc-if value="{{ cpOff }}" hint-placeholder-val="{{ false }}">
+          <div style="background: #fff9e8; border: 1px solid #ecd9a0; border-radius: 4px; padding: 14px 16px; font-size: 12px; line-height: 1.85; color: #6b5a25; margin-bottom: 14px">クーポン・ポイントは Firebase に接続していないため使えません。管理者アカウントでログインし直してください。</div>
+        </sc-if>
         <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 16px; align-items: start">
           <div style="background: #ffffff; border: 1px solid #e0e2e6; border-radius: 4px; padding: 18px">
             <div style="font-size: 13px; font-weight: 700; margin-bottom: 16px">新規クーポン</div>
             <div style="display: flex; flex-direction: column; gap: 14px">
               <label style="display: block">
                 <span style="display: block; font-size: 11px; font-weight: 500; color: #4b5563; margin-bottom: 6px">クーポンコード</span>
-                <input type="text" value="{{ cpCode }}" onChange="{{ setCpCode }}" placeholder="AUTUMN15" style="width: 100%; box-sizing: border-box; border: 1px solid #d3d6db; border-radius: 3px; padding: 10px 11px; font-family: 'Roboto Mono', monospace; font-size: 12.5px" />
+                <input type="text" value="{{ cpCode }}" onChange="{{ setCpCode }}" placeholder="WINTER10" style="width: 100%; box-sizing: border-box; border: 1px solid #d3d6db; border-radius: 3px; padding: 10px 11px; font-size: 12.5px; font-family: 'Roboto Mono', monospace" />
               </label>
+              <div style="display: grid; grid-template-columns: 110px minmax(0, 1fr); gap: 10px">
+                <label style="display: block">
+                  <span style="display: block; font-size: 11px; font-weight: 500; color: #4b5563; margin-bottom: 6px">割引の種類</span>
+                  <select value="{{ cpType }}" onChange="{{ setCpType }}" style="width: 100%; box-sizing: border-box; border: 1px solid #d3d6db; border-radius: 3px; padding: 10px 11px; font-size: 12.5px; background: #ffffff">
+                    <option value="pct">％引き</option>
+                    <option value="yen">円引き</option>
+                  </select>
+                </label>
+                <label style="display: block">
+                  <span style="display: block; font-size: 11px; font-weight: 500; color: #4b5563; margin-bottom: 6px">{{ cpValueLabel }}</span>
+                  <input type="number" inputmode="numeric" min="1" value="{{ cpValue }}" onChange="{{ setCpValue }}" placeholder="{{ cpValuePh }}" style="width: 100%; box-sizing: border-box; border: 1px solid #d3d6db; border-radius: 3px; padding: 10px 11px; font-size: 12.5px; font-family: 'Roboto Mono', monospace; text-align: right" />
+                </label>
+              </div>
               <label style="display: block">
-                <span style="display: block; font-size: 11px; font-weight: 500; color: #4b5563; margin-bottom: 6px">割引</span>
-                <input type="text" value="{{ cpValue }}" onChange="{{ setCpValue }}" placeholder="15% または 1000円" style="width: 100%; box-sizing: border-box; border: 1px solid #d3d6db; border-radius: 3px; padding: 10px 11px; font-size: 12.5px" />
+                <span style="display: block; font-size: 11px; font-weight: 500; color: #4b5563; margin-bottom: 6px">有効期限（この日の23:59まで）</span>
+                <input type="date" value="{{ cpUntil }}" onChange="{{ setCpUntil }}" min="{{ cpToday }}" style="width: 100%; box-sizing: border-box; border: 1px solid #d3d6db; border-radius: 3px; padding: 10px 11px; font-size: 12.5px; font-family: 'Roboto Mono', monospace" />
               </label>
-              <label style="display: block">
-                <span style="display: block; font-size: 11px; font-weight: 500; color: #4b5563; margin-bottom: 6px">有効期限</span>
-                <input type="text" value="{{ cpUntil }}" onChange="{{ setCpUntil }}" placeholder="2026/10/31" style="width: 100%; box-sizing: border-box; border: 1px solid #d3d6db; border-radius: 3px; padding: 10px 11px; font-family: 'Roboto Mono', monospace; font-size: 12.5px" />
-              </label>
+              <label style="display: flex; gap: 8px; align-items: center; font-size: 12px; color: #4b5563"><input type="checkbox" checked="{{ cpPerMember }}" onChange="{{ setCpPerMember }}" />お一人様1回まで</label>
+              <sc-if value="{{ hasCpMsg }}" hint-placeholder-val="{{ false }}"><div style="font-size: 12px; line-height: 1.7; color: {{ cpMsgFg }}">{{ cpMsg }}</div></sc-if>
               <button type="button" onClick="{{ addCoupon }}" style="border: none; background: #16181c; color: #ffffff; padding: 11px; font-size: 12px; font-weight: 700; border-radius: 3px; cursor: pointer" style-hover="background:#1a6b3c">発行する</button>
+              <p style="margin: 0; font-size: 11px; line-height: 1.8; color: #6b7280">割引は商品代金にかかります（送料にはかかりません）。期限を過ぎたクーポンは自動で使えなくなります。</p>
             </div>
           </div>
           <div style="background: #ffffff; border: 1px solid #e0e2e6; border-radius: 4px; overflow-x: auto">
-            <div style="min-width: 520px">
-              <div style="display: grid; grid-template-columns: minmax(0, 1fr) 96px 104px 78px 86px; gap: 10px; padding: 11px 16px; border-bottom: 1px solid #e0e2e6; background: #f7f8f9; font-size: 11px; font-weight: 700; color: #4b5563">
-                <span>コード</span><span>割引</span><span>期限</span><span>利用</span><span>操作</span>
+            <div style="min-width: 600px">
+              <div style="display: grid; grid-template-columns: minmax(0, 1fr) 84px 96px 56px 64px 66px; gap: 10px; padding: 11px 16px; border-bottom: 1px solid #e0e2e6; background: #f7f8f9; font-size: 11px; font-weight: 700; color: #4b5563">
+                <span>コード</span><span>割引</span><span>有効期限</span><span>利用</span><span>状態</span><span>操作</span>
               </div>
               <sc-for list="{{ couponRows }}" as="c" hint-placeholder-count="4">
-                <div style="display: grid; grid-template-columns: minmax(0, 1fr) 96px 104px 78px 86px; gap: 10px; padding: 12px 16px; border-bottom: 1px solid #eceef1; font-size: 12px; align-items: center">
-                  <span style="font-family: 'Roboto Mono', monospace; font-size: 11.5px; color: {{ c.fg }}; overflow: hidden; text-overflow: ellipsis; white-space: nowrap">{{ c.code }}</span>
+                <div style="display: grid; grid-template-columns: minmax(0, 1fr) 84px 96px 56px 64px 66px; gap: 10px; padding: 12px 16px; border-bottom: 1px solid #eceef1; font-size: 12px; align-items: center">
+                  <span style="min-width: 0"><span style="display: block; font-family: 'Roboto Mono', monospace; font-size: 11.5px; color: {{ c.fg }}; overflow: hidden; text-overflow: ellipsis; white-space: nowrap">{{ c.code }}</span><span style="display: block; font-size: 10.5px; color: #9ca3af">{{ c.rule }}</span></span>
                   <span>{{ c.value }}</span>
-                  <span style="font-family: 'Roboto Mono', monospace; font-size: 11px; color: #6b7280">{{ c.until }}</span>
+                  <span style="font-family: 'Roboto Mono', monospace; font-size: 11px; color: {{ c.untilFg }}">{{ c.until }}</span>
                   <span style="font-family: 'Roboto Mono', monospace; text-align: right">{{ c.uses }}</span>
-                  <span><button type="button" onClick="{{ c.toggle }}" style="border: 1px solid #d3d6db; background: #ffffff; padding: 5px 9px; font-size: 11px; border-radius: 3px; cursor: pointer" style-hover="border-color:#1a6b3c;color:#1a6b3c">{{ c.action }}</button></span>
+                  <span><span style="background: {{ c.stBg }}; color: {{ c.stFg }}; padding: 3px 7px; font-size: 10.5px; border-radius: 2px; white-space: nowrap">{{ c.state }}</span></span>
+                  <span><sc-if value="{{ c.canToggle }}" hint-placeholder-val="{{ true }}"><button type="button" onClick="{{ c.toggle }}" style="border: 1px solid #d3d6db; background: #ffffff; padding: 5px 9px; font-size: 11px; border-radius: 3px; cursor: pointer" style-hover="border-color:#1a6b3c;color:#1a6b3c">{{ c.action }}</button></sc-if></span>
                 </div>
               </sc-for>
             </div>
           </div>
+        </div>
         </div>
       </sc-if>
 
@@ -661,13 +681,6 @@ const COA = [
   { id: 'generation', lot: 'LOT-26I-0007', lab: '—', thc: '—', date: '—', file: '未添付' }
 ];
 
-const COUPONS = [
-  { code: 'WELCOME1000', value: '1,000円', until: '2026/12/31', uses: 128, active: true },
-  { code: 'REFER10', value: '10%', until: '期限なし', uses: 64, active: true },
-  { code: 'SUMMER15', value: '15%', until: '2026/08/31', uses: 211, active: false },
-  { code: 'LOT26G', value: '5%', until: '2026/09/30', uses: 17, active: true }
-];
-
 const SEGMENTS = [
   { key: 'all', label: '受信同意済み全会員', n: 1842 },
   { key: 'active', label: '直近90日の購入者', n: 613 },
@@ -716,7 +729,9 @@ const sendMailJS = (cfg, params) => {
 };
 const orderMailParams = (o, st, shop) => {
   const bank = (st && st.bankAccount) || {}, days = (st && st.bankPayDays) || 7;
-  const items = (o.lines || []).map(l => '・' + l.name + ' × ' + l.qty + '　¥' + Number((l.price || 0) * l.qty).toLocaleString('ja-JP')).join('\n');
+  const items = (o.lines || []).map(l => '・' + l.name + ' × ' + l.qty + '　¥' + Number((l.price || 0) * l.qty).toLocaleString('ja-JP')).join('\n')
+    + (o.couponDiscount ? '\nクーポン割引（' + o.couponCode + '）　−¥' + Number(o.couponDiscount).toLocaleString('ja-JP') : '')
+    + (o.pointsUsed ? '\nポイント利用（' + Number(o.pointsUsed).toLocaleString('ja-JP') + 'pt）　−¥' + Number(o.pointsUsed).toLocaleString('ja-JP') : '');
   const payInfo = o.pay === 'paypay'
     ? 'お支払い方法：PayPay\n決済ページからお支払いを完了してください。お支払い確認後に発送準備を開始します。'
     : 'お支払い方法：銀行振込\n以下の口座へ、ご注文から' + days + '日以内にお振込みください。\n'
@@ -767,9 +782,9 @@ class Component extends DCLogic {
     nc: { open: false, label: '', note: '', msg: '', ok: false, busy: false }, localCats: [],
     np: { name: '', sku: '', price: '', stock: '', cat: 'cbd', img: '', body: '', specs: '', notes: '', discType: '', discVal: '', msg: '', ok: false, editId: null }, delFor: null,
     coaList: (isProd() ? [] : COA).map((c, i) => ({ id: 'demo-' + i, productId: c.id, lot: c.lot, lab: c.lab, thc: c.thc, date: c.date, fileName: c.file === '未添付' ? '' : 'sample.pdf', url: null })),
-    cf: { productId: '', lot: '', lab: '', thc: '0.00%（不検出）', date: '', fileName: '', msg: '', ok: false, busy: false }, coaDelFor: null, products: isProd() ? [] : PRODUCTS, customers: isProd() ? [] : CUSTOMERS, codes: isProd() ? [] : CODES, coupons: COUPONS, staff: STAFF,
+    cf: { productId: '', lot: '', lab: '', thc: '0.00%（不検出）', date: '', fileName: '', msg: '', ok: false, busy: false }, coaDelFor: null, products: isProd() ? [] : PRODUCTS, customers: isProd() ? [] : CUSTOMERS, codes: isProd() ? [] : CODES, staff: STAFF,
     savedId: null, issueTo: '', segment: 'all',
-    cp: { code: '', value: '', until: '' },
+    cp: { code: '', type: 'pct', value: '', until: '', perMember: true }, cpMsg: '', cpOk: false,
     ml: { subject: '', body: '' }, sent: false,
     st: { name: '', email: '' } };
 
@@ -794,11 +809,12 @@ class Component extends DCLogic {
       this.unsub = VQO().subscribe(list => this.setState({ orders: list })); };
     start();
     try { const v = JSON.parse(localStorage.getItem('vq_shipcfg')); if (v) this.setState({ shipCfg: Object.assign({}, SHIP_DEFAULT, v) }); } catch (e) {}
+    if (window.VQLoyalty) this.unL = window.VQLoyalty.subscribe(() => this.forceUpdate());
     this.onFire = () => this.fireAttach();
     window.addEventListener('vqfire-auth', this.onFire);
     if (window.VQFire) this.fireAttach(); else window.addEventListener('vqfire-ready', this.onFire, { once: true });
   }
-  componentWillUnmount() { if (this.unsub) this.unsub(); if (this.unP) this.unP(); if (this.unC) this.unC(); if (this.unM) this.unM(); if (this.unCoa) this.unCoa(); if (this.unSet) this.unSet(); window.removeEventListener('vqfire-auth', this.onFire); }
+  componentWillUnmount() { if (this.unL) this.unL(); if (this.unsub) this.unsub(); if (this.unP) this.unP(); if (this.unC) this.unC(); if (this.unM) this.unM(); if (this.unCoa) this.unCoa(); if (this.unSet) this.unSet(); window.removeEventListener('vqfire-auth', this.onFire); }
   fireAttach() {
     const F = window.VQFire;
     if (this.unP) { this.unP(); this.unP = null; } if (this.unC) { this.unC(); this.unC = null; }
@@ -896,7 +912,10 @@ class Component extends DCLogic {
       '<div class="amt"><span>領収金額（税込）</span><b>¥' + YEN(total - refund) + '</b></div>' +
       '<p class="note">上記の金額を正に領収いたしました。<br>お支払い方法：' + (o.pay === 'paypay' ? 'PayPay' : '銀行振込') + (o.paidAt ? '（' + esc(o.paidAt) + ' 入金確認）' : '') + '</p>' +
       '<table><thead><tr><th>商品</th><th class="r">数量</th><th class="r">単価（税込）</th><th class="r">金額（税込）</th></tr></thead><tbody>' + rows + '</tbody></table>' +
-      '<table class="sum"><tr><td>小計</td><td class="r">¥' + YEN(sub) + '</td></tr><tr><td>送料</td><td class="r">' + (fee ? '¥' + YEN(fee) : '無料') + '</td></tr>' +
+      '<table class="sum"><tr><td>小計</td><td class="r">¥' + YEN(sub) + '</td></tr>' +
+      (o.couponDiscount ? '<tr><td>クーポン割引（' + esc(o.couponCode) + '）</td><td class="r">−¥' + YEN(o.couponDiscount) + '</td></tr>' : '') +
+      (o.pointsUsed ? '<tr><td>ポイント利用</td><td class="r">−¥' + YEN(o.pointsUsed) + '</td></tr>' : '') +
+      '<tr><td>送料</td><td class="r">' + (fee ? '¥' + YEN(fee) : '無料') + '</td></tr>' +
       (refund ? '<tr><td>返金</td><td class="r">−¥' + YEN(refund) + '</td></tr>' : '') +
       '<tr class="tot"><td>合計（税込）</td><td class="r">¥' + YEN(total - refund) + '</td></tr><tr><td>（内消費税 10%対象）</td><td class="r">¥' + YEN(Math.floor((total - refund) * 10 / 110)) + '</td></tr></table>' +
       '<p class="foot">このたびはご注文いただき誠にありがとうございます。<br>20歳未満の方のご使用はお控えください。</p></section>';
@@ -1117,6 +1136,30 @@ class Component extends DCLogic {
       .then(() => this.setState({ savedId: p.id })).catch(e => this.setState({ fireErr: e.code || String(e) }));
   }
   go(page) { this.setState({ page: page }); window.scrollTo(0, 0); }
+  // ───── クーポン（vq-loyalty.js） ─────
+  couponVals(s) {
+    const L = window.VQLoyalty, on = !!(L && L.enabled()), set = (k, v) => this.setState(st => ({ cp: Object.assign({}, st.cp, { [k]: v }), cpMsg: '' }));
+    const d = new Date(), today = d.getFullYear() + '-' + String(d.getMonth() + 1).padStart(2, '0') + '-' + String(d.getDate()).padStart(2, '0');
+    const ST = { active: ['有効', '#e8f3ec', '#1a6b3c'], expired: ['期限切れ', '#f0f1f3', '#6b7280'], stopped: ['停止中', '#fdf0f0', '#a32222'] };
+    const list = on ? L.coupons.list() : [];
+    return {
+      cpOff: !on, cpCode: s.cp.code, cpType: s.cp.type, cpValue: s.cp.value, cpUntil: s.cp.until, cpPerMember: s.cp.perMember, cpToday: today,
+      cpValueLabel: s.cp.type === 'pct' ? '割引率（％）' : '割引額（円）', cpValuePh: s.cp.type === 'pct' ? '10' : '1000',
+      setCpCode: e => set('code', e.target.value.toUpperCase().replace(/\s/g, '')), setCpType: e => set('type', e.target.value),
+      setCpValue: e => set('value', e.target.value), setCpUntil: e => set('until', e.target.value), setCpPerMember: e => set('perMember', e.target.checked),
+      cpMsg: s.cpMsg, hasCpMsg: !!s.cpMsg, cpMsgFg: s.cpOk ? '#1a6b3c' : '#a32222',
+      addCoupon: () => { if (!on) return this.setState({ cpMsg: 'Firebase の設定が済むまで、本番ではクーポンを発行できません。', cpOk: false });
+        const c = this.state.cp;
+        L.coupons.add(c).then(err => {
+          if (err) return this.setState({ cpMsg: err, cpOk: false });
+          this.setState({ cp: { code: '', type: c.type, value: '', until: '', perMember: true }, cpMsg: c.code + ' を発行しました。', cpOk: true }); }); },
+      couponRows: list.map(c => { const stt = L.coupons.status(c), t = ST[stt];
+        return { code: c.code, value: L.coupons.label(c), until: c.until ? String(c.until).replace(/-/g, '/') : '期限なし', uses: YEN(c.uses || 0),
+          rule: c.perMember ? 'お一人様1回' : '回数制限なし', fg: stt === 'active' ? '#16181c' : '#9ca3af', untilFg: stt === 'expired' ? '#a32222' : '#6b7280',
+          state: t[0], stBg: t[1], stFg: t[2], canToggle: stt !== 'expired', action: c.active ? '停止' : '再開',
+          toggle: () => L.coupons.update(c.code, { active: !c.active }) }; })
+    };
+  }
   patch(no, p) { if (!VQO()) return; const r = VQO().update(no, p); this.setState({ orders: r.list }); return r; }
   advance(o) {
     const st = stOf(o), today = VQO().today();
@@ -1231,6 +1274,8 @@ class Component extends DCLogic {
         fg: s.orderFilter === f ? '#ffffff' : '#4b5563',
         select: () => this.setState({ orderFilter: f }) })),
       orderRows: visible.map(o => ({ no: o.no, date: o.date, customer: o.customer, memberId: o.memberId,
+        hasDisc: !!(o.couponDiscount || o.pointsUsed),
+        discNote: [o.couponDiscount ? 'クーポン −' + YEN(o.couponDiscount) : '', o.pointsUsed ? 'pt −' + YEN(o.pointsUsed) : ''].filter(Boolean).join(' / '),
         qty: (o.lines || []).reduce((n, l) => n + l.qty, 0), total: YEN(o.total), status: o.status,
         payLabel: o.pay === 'paypay' ? 'PayPay' : '銀行振込',
         sub: o.status === '発送済み' || o.status === '配達完了' ? (o.trackNo || '') : o.status === '発送準備中' ? (o.paidAt || '') + ' 入金' : '',
@@ -1310,7 +1355,7 @@ class Component extends DCLogic {
       setShipCarrier: e => this.setState({ shipCarrier: e.target.value }),
       setShipTrack: e => this.setState({ shipTrack: e.target.value }),
       confirmShip: () => this.confirmShip(), closeShip: () => this.setState({ shipFor: null }),
-      resetOrders: () => { if (VQO()) this.setState({ orders: VQO().reset(), shipFor: null }); },
+      resetOrders: () => { if (window.VQLoyalty) window.VQLoyalty.reset(); if (VQO()) this.setState({ orders: VQO().reset(), shipFor: null }); },
       isDemoData: !s.fireOn,
       syncText: s.fireErr ? 'Firebase エラー：' + s.fireErr + '（セキュリティルールと admins 登録を確認してください）'
         : s.fireOn ? 'Firebase（vqcbd-8ecd5）に接続中 — 入金確認・発送の操作は会員の注文履歴に即時反映されます'
@@ -1340,7 +1385,8 @@ class Component extends DCLogic {
         const inviter = rb ? (rb.type === 'member' ? ((s.customers.find(x => x.id === rb.id) || {}).name || rb.name || '会員') + '（会員）' : '管理者')
           : c.invitedBy === '管理者発行' ? '管理者' : (c.invitedBy && c.invitedBy !== '—' ? '管理者' : '—');
         const canIssue = c.canIssue != null ? !!c.canIssue : c.invitedBy === '管理者発行';
-        return { id: c.id, fullId: c.id, inviter: inviter, ownCode: c.ownCode || '',
+        const Lp = window.VQLoyalty && window.VQLoyalty.enabled() ? window.VQLoyalty.points : null;
+        return { id: c.id, fullId: c.id, inviter: inviter, ownCode: c.ownCode || '', points: Lp && Lp.known(c.id) ? YEN(Lp.balance(c.id)) + 'pt' : '—',
         ciLabel: canIssue ? '可' : '不可', ciFg: canIssue ? '#1a6b3c' : '#9ca3af', ciBd: canIssue ? '#bcd9c6' : '#e0e2e6',
         toggleIssue: () => s.fireOn ? window.VQFire.setMemberCanIssue(c.id, !canIssue).catch(e => this.setState({ fireErr: e.code || String(e) }))
           : this.setState(st => ({ customers: st.customers.map(x => x.id === c.id ? Object.assign({}, x, { canIssue: !canIssue }) : x) })), shortId: c.id.length > 12 ? c.id.slice(0, 8) + '…' : c.id, name: c.name, email: c.email, code: c.code, invitedBy: c.invitedBy,
@@ -1365,15 +1411,7 @@ class Component extends DCLogic {
         fFg: c.fileName ? '#1a6b3c' : '#a32222', view: () => this.viewCoa(c),
         removeLabel: s.coaDelFor === c.id ? '本当に削除' : '削除', remove: () => this.removeCoa(c) }; }),
 
-      cpCode: s.cp.code, cpValue: s.cp.value, cpUntil: s.cp.until,
-      setCpCode: e => this.setState(st => ({ cp: Object.assign({}, st.cp, { code: e.target.value.toUpperCase() }) })),
-      setCpValue: e => this.setState(st => ({ cp: Object.assign({}, st.cp, { value: e.target.value }) })),
-      setCpUntil: e => this.setState(st => ({ cp: Object.assign({}, st.cp, { until: e.target.value }) })),
-      addCoupon: () => { const c = this.state.cp; if (!c.code.trim()) return;
-        this.setState(st => ({ coupons: [{ code: c.code.trim(), value: c.value || '—', until: c.until || '期限なし', uses: 0, active: true }].concat(st.coupons), cp: { code: '', value: '', until: '' } })); },
-      couponRows: s.coupons.map(c => ({ code: c.code, value: c.value, until: c.until, uses: c.uses,
-        fg: c.active ? '#16181c' : '#9ca3af', action: c.active ? '停止' : '再開',
-        toggle: () => this.setState(st => ({ coupons: st.coupons.map(x => x.code === c.code ? Object.assign({}, x, { active: !x.active }) : x) })) })),
+      ...this.couponVals(s),
 
       segments: SEGMENTS.map(sg => ({ label: sg.label, n: YEN(sg.n),
         bd: s.segment === sg.key ? '#16181c' : '#d3d6db',

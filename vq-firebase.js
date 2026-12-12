@@ -2,7 +2,7 @@
 // Exposes window.VQFire and fires window events 'vqfire-ready' / 'vqfire-auth'.
 import { initializeApp } from 'https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js';
 import { getAuth, onAuthStateChanged, signInWithEmailAndPassword, createUserWithEmailAndPassword, signOut, sendPasswordResetEmail, reauthenticateWithCredential, EmailAuthProvider, updatePassword } from 'https://www.gstatic.com/firebasejs/10.12.2/firebase-auth.js';
-import { getFirestore, doc, getDoc, setDoc, updateDoc, collection, query, where, orderBy, onSnapshot, serverTimestamp, increment, writeBatch, addDoc, deleteDoc, getDocs } from 'https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js';
+import { getFirestore, doc, getDoc, setDoc, updateDoc, collection, query, where, orderBy, onSnapshot, serverTimestamp, increment, writeBatch, addDoc, deleteDoc, getDocs, Timestamp } from 'https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js';
 
 const firebaseConfig = {
   apiKey: 'AIzaSyAPmEalBu5ib5jq109BaHcZ1-CaIciDXcQ',
@@ -199,6 +199,91 @@ const VQFire = {
   },
   setMemberCanIssue: (uid, v) => updateDoc(doc(db, 'members', uid), { canIssue: !!v, updatedAt: serverTimestamp() }),
   setCodeActive: (code, active) => updateDoc(doc(db, 'referralCodes', code), { active: active }),
+
+  // ───── クーポン・ポイント（vq-loyalty.js から使う。ルールは firestore.rules の「v_Q クーポン・ポイント」） ─────
+  loyaltyReady: true,
+  // 本人のポイント履歴と、ログインボーナスの記録を購読
+  subscribePoints(uid, cbEntries, cbAcct, onErr) {
+    const a = onSnapshot(collection(db, 'pointAccounts', uid, 'entries'), s => cbEntries(mapSnap(s)), e => onErr && onErr(e));
+    const b = onSnapshot(doc(db, 'pointAccounts', uid), d => cbAcct(d.exists() ? d.data() : null), e => onErr && onErr(e));
+    return () => { a(); b(); };
+  },
+  // ログインボーナス：前回から24時間たっていれば 1pt（ルール側でも24時間を確認）
+  async loginBonus(uid, expiresAtMs) {
+    const aref = doc(db, 'pointAccounts', uid), a = await getDoc(aref);
+    const d = a.exists() ? a.data() : {}, n = d.loginCount || 0, last = d.lastLoginBonusAt && d.lastLoginBonusAt.toMillis ? d.lastLoginBonusAt.toMillis() : 0;
+    if (last && Date.now() - last < 24 * 60 * 60 * 1000) return 0;
+    const b = writeBatch(db);
+    if (a.exists()) b.update(aref, { lastLoginBonusAt: serverTimestamp(), loginCount: n + 1 });
+    else b.set(aref, { lastLoginBonusAt: serverTimestamp(), loginCount: 1 });
+    b.set(doc(db, 'pointAccounts', uid, 'entries', 'login-' + (n + 1)), { type: 'login', amount: 1, remaining: 1, at: serverTimestamp(), expiresAt: Timestamp.fromMillis(expiresAtMs), note: 'ログインボーナス' });
+    await b.commit();
+    return 1;
+  },
+  // 注文時の利用（本人）：from = [{ id, n, rest }]
+  async usePoints(uid, from, n, orderNo) {
+    const b = writeBatch(db);
+    from.forEach(f => b.update(doc(db, 'pointAccounts', uid, 'entries', f.id), { remaining: f.rest }));
+    b.set(doc(db, 'pointAccounts', uid, 'entries', 'use-' + orderNo), { type: 'use', amount: -n, at: serverTimestamp(), note: 'お買い物で利用', orderNo: orderNo, from: from.map(f => ({ id: f.id, n: f.n })) });
+    await b.commit();
+  },
+  // 期限切れの記録（本人）
+  async expirePoints(uid, list) {
+    const b = writeBatch(db);
+    list.forEach(e => {
+      b.update(doc(db, 'pointAccounts', uid, 'entries', e.id), { remaining: 0 });
+      b.set(doc(db, 'pointAccounts', uid, 'entries', 'expire-' + e.id), { type: 'expire', amount: -e.remaining, at: Timestamp.fromMillis(e.expiresAt), note: '有効期限切れ', lot: e.id });
+    });
+    await b.commit();
+  },
+  // ↓ 管理者のみ（発送時の付与・キャンセル時の返却・返金時の取り消し）
+  async grantPoints(uid, orderNo, n, expiresAtMs) {
+    const ref = doc(db, 'pointAccounts', uid, 'entries', 'purchase-' + orderNo);
+    if ((await getDoc(ref)).exists()) return 0;
+    await setDoc(ref, { type: 'purchase', amount: n, remaining: n, at: serverTimestamp(), expiresAt: Timestamp.fromMillis(expiresAtMs), note: '購入ポイント', orderNo: orderNo });
+    return n;
+  },
+  async returnPoints(uid, orderNo) {
+    const uref = doc(db, 'pointAccounts', uid, 'entries', 'use-' + orderNo), u = await getDoc(uref);
+    if (!u.exists() || u.data().returned) return 0;
+    const b = writeBatch(db); let back = 0;
+    for (const f of (u.data().from || [])) {
+      const lref = doc(db, 'pointAccounts', uid, 'entries', f.id), l = await getDoc(lref);
+      if (l.exists() && l.data().expiresAt && l.data().expiresAt.toMillis() >= Date.now()) { b.update(lref, { remaining: (l.data().remaining || 0) + f.n }); back += f.n; }
+    }
+    b.update(uref, { returned: true });
+    if (back) b.set(doc(db, 'pointAccounts', uid, 'entries', 'return-' + orderNo), { type: 'return', amount: back, at: serverTimestamp(), note: '利用ポイントの返却（注文キャンセル・返金）', orderNo: orderNo });
+    await b.commit();
+    return back;
+  },
+  async revokePoints(uid, orderNo) {
+    const ref = doc(db, 'pointAccounts', uid, 'entries', 'purchase-' + orderNo), g = await getDoc(ref);
+    if (!g.exists() || g.data().revoked) return 0;
+    const k = g.data().remaining || 0, b = writeBatch(db);
+    b.update(ref, { remaining: 0, revoked: true });
+    if (k) b.set(doc(db, 'pointAccounts', uid, 'entries', 'revoke-' + orderNo), { type: 'revoke', amount: -k, at: serverTimestamp(), note: '購入ポイントの取り消し（返金）', orderNo: orderNo });
+    await b.commit();
+    return k;
+  },
+  // クーポン：一覧・発行・停止は管理者、1件の確認と利用は会員
+  subscribeCoupons: (cb, onErr) => onSnapshot(collection(db, 'coupons'), s => cb(mapSnap(s).sort((a, b) => String(b.until || '').localeCompare(String(a.until || '')))), e => onErr && onErr(e)),
+  saveCoupon: (code, data, expiresAtMs) => setDoc(doc(db, 'coupons', code), Object.assign({}, data, { expiresAt: Timestamp.fromMillis(expiresAtMs), createdAt: serverTimestamp() })),
+  updateCoupon: (code, patch) => updateDoc(doc(db, 'coupons', code), patch),
+  async getCoupon(code) { const d = await getDoc(doc(db, 'coupons', code)); return d.exists() ? Object.assign({ id: d.id }, d.data()) : null; },
+  async getRedemption(code, uid) { const d = await getDoc(doc(db, 'coupons', code, 'redemptions', uid)).catch(() => null); return !!(d && d.exists()); },
+  async redeemCoupon(code, uid, orderNo, perMember) {
+    const b = writeBatch(db);
+    b.set(doc(db, 'coupons', code, 'redemptions', perMember ? uid : uid + '_' + orderNo), { uid: uid, orderNo: orderNo, usedAt: serverTimestamp() });
+    b.update(doc(db, 'coupons', code), { uses: increment(1) });
+    await b.commit();
+  },
+  async releaseCoupon(code, uid, orderNo) {
+    const b = writeBatch(db);
+    b.delete(doc(db, 'coupons', code, 'redemptions', uid));
+    b.delete(doc(db, 'coupons', code, 'redemptions', uid + '_' + orderNo));
+    b.update(doc(db, 'coupons', code), { uses: increment(-1) });
+    await b.commit();
+  },
 
   async seed() {
     const b = writeBatch(db);
