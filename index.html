@@ -69,6 +69,11 @@
   .vq-cta { margin-top: 30px; display: inline-flex; align-items: center; gap: 16px; background: none; border: none; padding: 0; color: #e6e6e3; font-family: Jost, 'Noto Sans JP', sans-serif; font-size: 12px; letter-spacing: 0.32em; cursor: pointer; }
   .vq-cta i { display: block; width: 56px; height: 1px; background: currentColor; transition: width 500ms cubic-bezier(.2,.7,.2,1); }
   .vq-cta:hover i { width: 96px; }
+  .vq-price { margin-top: 22px; display: flex; align-items: baseline; flex-wrap: wrap; gap: 6px 12px; font-family: Jost, 'Noto Sans JP', sans-serif; }
+  .vq-yen { font-size: 26px; font-weight: 300; letter-spacing: 0.06em; color: #f2f2f0; }
+  .vq-was { font-size: 14px; color: rgba(242,242,240,0.6); text-decoration: line-through; }
+  .vq-tax { font-size: 11px; letter-spacing: 0.1em; color: rgba(242,242,240,0.6); }
+  .vq-off { align-self: center; background: #d92d20; color: #ffffff; font-size: 12px; font-weight: 600; letter-spacing: 0.08em; padding: 4px 10px; border-radius: 2px; }
   .vq-pager { position: absolute; right: max(32px, calc((100% - 1400px) / 2 + 32px)); bottom: 216px; z-index: 5; display: flex; flex-direction: column; gap: 14px; align-items: flex-end; }
   .vq-pager button { display: flex; align-items: center; gap: 12px; background: none; border: none; padding: 0; cursor: pointer; font-family: Jost, sans-serif; font-size: 11px; letter-spacing: 0.2em; }
   .vq-pager b { display: block; height: 1px; background: currentColor; transition: width 600ms cubic-bezier(.2,.7,.2,1); }
@@ -84,6 +89,10 @@
     .vq-obj, .vq-refl { height: 34%; bottom: 340px; }
     .vq-floor { bottom: 305px; }
     .vq-copy { left: 24px; right: 24px; width: auto; bottom: 150px; }
+    .vq-eyebrow { margin-bottom: 14px; }
+    .vq-jp { margin-top: 12px; }
+    .vq-price { margin-top: 14px; }
+    .vq-cta { margin-top: 18px; }
     .vq-pager { right: 24px; bottom: auto; top: 28px; }
     .vq-word { top: 26%; }
   }
@@ -167,6 +176,7 @@
               <div class="vq-eyebrow">{{ s.name }}</div>
               <div class="vq-h"><span>{{ s.h1 }}</span> <em>{{ s.h2 }}</em></div>
               <div class="vq-jp">{{ s.jp }}</div>
+              <sc-if value="{{ s.hasPrice }}" hint-placeholder-val="{{ true }}"><div class="vq-price"><sc-if value="{{ s.hasOff }}" hint-placeholder-val="{{ false }}"><span class="vq-was">{{ s.was }}</span></sc-if><span class="vq-yen">{{ s.price }}</span><span class="vq-tax">税込</span><sc-if value="{{ s.hasOff }}" hint-placeholder-val="{{ false }}"><span class="vq-off">{{ s.off }}</span></sc-if></div></sc-if>
               <button type="button" class="vq-cta" onClick="{{ s.open }}">詳しく見る<i></i></button>
             </div>
           </div>
@@ -191,6 +201,7 @@
               <span style="padding: 26px 26px 28px; display: flex; flex-direction: column; gap: 8px">
                 <span style="font-family: Jost, 'Noto Sans JP', sans-serif; font-size: 26px; font-weight: 300; letter-spacing: 0.3em">{{ c.en }}</span>
                 <span style="font-family: Jost, 'Noto Sans JP', sans-serif; font-size: 13px; letter-spacing: 0.2em; opacity: 0.8">{{ c.sub }}</span>
+                <sc-if value="{{ c.hasPrice }}" hint-placeholder-val="{{ true }}"><span style="display: flex; align-items: baseline; flex-wrap: wrap; gap: 4px 10px; margin-top: 6px; font-family: Jost, 'Noto Sans JP', sans-serif"><sc-if value="{{ c.hasOff }}" hint-placeholder-val="{{ false }}"><span style="font-size: 13px; opacity: 0.65; text-decoration: line-through">{{ c.was }}</span></sc-if><span style="font-size: 20px; font-weight: 400; letter-spacing: 0.04em">{{ c.price }}</span><span style="font-size: 11px; opacity: 0.75">税込</span><sc-if value="{{ c.hasOff }}" hint-placeholder-val="{{ false }}"><span style="align-self: center; background: #d92d20; color: #ffffff; font-size: 11px; font-weight: 600; letter-spacing: 0.08em; padding: 3px 8px; border-radius: 2px">{{ c.off }}</span></sc-if></span></sc-if>
                 <span style="font-size: 14px; margin-top: 10px; text-decoration: underline; text-underline-offset: 4px">詳しく見る →</span>
               </span>
             </button>
@@ -303,12 +314,12 @@
               <div style="position: relative; width: 100%; aspect-ratio: 3 / 4; background-color: #2e2e2e; background-image: url('{{ p.img }}'); background-size: cover; background-position: center 45%">
                 
                 <sc-if value="{{ p.soldOut }}" hint-placeholder-val="{{ false }}"><span style="position: absolute; inset: 0; background: rgba(255,255,255,0.62); display: flex; align-items: center; justify-content: center; text-align: center; pointer-events: none; z-index: 1"><span style="font-family: Jost, 'Noto Sans JP', sans-serif; font-size: clamp(18px, 2.2vw, 26px); font-weight: 400; letter-spacing: 0.3em; padding-left: 0.3em; text-align: center; white-space: nowrap; color: #cfcfcc">COMING SOON</span></span></sc-if>
-                <sc-if value="{{ p.hasOff }}" hint-placeholder-val="{{ false }}"><span style="position: absolute; top: 16px; right: 16px; background: #111111; color: #ffffff; font-family: Jost, 'Noto Sans JP', sans-serif; font-weight: 500; font-size: 12px; letter-spacing: 0.1em; padding: 6px 12px">{{ p.off }}</span></sc-if>
+                <sc-if value="{{ p.hasOff }}" hint-placeholder-val="{{ false }}"><span style="position: absolute; top: 14px; left: 14px; z-index: 2; background: #d92d20; color: #ffffff; font-family: Jost, 'Noto Sans JP', sans-serif; font-weight: 600; font-size: 13px; letter-spacing: 0.08em; padding: 7px 12px; border-radius: 2px">{{ p.off }}</span></sc-if>
               </div>
               <div style="display: flex; flex-direction: column; gap: 8px; padding: 22px 22px 24px; flex: 1">
                 <div style="font-family: Jost, 'Noto Sans JP', sans-serif; font-size: 12px; font-weight: 400; letter-spacing: 0.24em; color: #9a9a97">{{ p.cat }}</div>
                 <div style="font-size: 16px; font-weight: 500; line-height: 1.55; text-wrap: pretty">{{ p.name }}</div>
-                <div style="display: flex; align-items: baseline; gap: 10px; flex-wrap: wrap; margin-top: auto; padding-top: 6px"><span style="font-family: Jost, 'Noto Sans JP', sans-serif; font-size: 22px; font-weight: 400; color: {{ p.priceColor }}">¥{{ p.price }}</span><span style="font-size: 13px; color: #9a9a97; text-decoration: line-through">{{ p.was }}</span><span style="font-size: 12px; color: #9a9a97">税込</span></div>
+                <div style="display: flex; align-items: baseline; gap: 4px 10px; flex-wrap: wrap; margin-top: auto; padding-top: 6px"><sc-if value="{{ p.hasOff }}" hint-placeholder-val="{{ false }}"><span style="font-size: 13px; color: #9a9a97; text-decoration: line-through">{{ p.was }}</span></sc-if><span style="font-family: Jost, 'Noto Sans JP', sans-serif; font-size: 22px; font-weight: 400; color: {{ p.priceColor }}">¥{{ p.price }}</span><span style="font-size: 12px; color: #9a9a97">税込</span><sc-if value="{{ p.hasOff }}" hint-placeholder-val="{{ false }}"><span style="flex-basis: 100%; font-size: 12px; font-weight: 600; color: #ff6b5e">{{ p.save }}</span></sc-if></div>
                 <div style="margin-top: 10px; font-size: 14px; text-decoration: underline; text-underline-offset: 4px">詳しく見る →</div>
               </div>
             </button>
@@ -346,11 +357,19 @@
             <h1 style="font-family: Jost, 'Noto Sans JP', sans-serif; font-size: clamp(26px, 2.8vw, 36px); font-weight: 300; line-height: 1.2; letter-spacing: 0.12em; margin: 0 0 10px">{{ detailName }}</h1>
             <div style="font-size: 15px; color: {{ th.sub }}">{{ detailNameJa }}</div>
           </div>
-          <div style="display: flex; align-items: baseline; gap: 12px; flex-wrap: wrap">
-            <span style="font-family: Jost, 'Noto Sans JP', sans-serif; font-size: 40px; font-weight: 300">{{ detailPrice }}</span>
-            <span style="font-size: 16px; color: {{ th.sub }}; text-decoration: line-through">{{ detailWas }}</span>
-            <span style="font-size: 13px; color: {{ th.sub }}">{{ detailTax }}</span>
-            <span style="font-size: 13px; color: {{ th.sub }}; margin-left: auto">{{ detailStock }}</span>
+          <div style="display: flex; flex-direction: column; gap: 10px">
+            <sc-if value="{{ detailHasOff }}" hint-placeholder-val="{{ false }}">
+              <div style="display: flex; align-items: center; gap: 12px; flex-wrap: wrap">
+                <span style="background: #d92d20; color: #ffffff; font-family: Jost, 'Noto Sans JP', sans-serif; font-size: 15px; font-weight: 600; letter-spacing: 0.08em; padding: 7px 14px; border-radius: 2px">{{ detailOff }}</span>
+                <span style="font-size: 14px; color: {{ th.sub }}">通常価格 <span style="text-decoration: line-through">{{ detailWas }}</span></span>
+              </div>
+            </sc-if>
+            <div style="display: flex; align-items: baseline; gap: 12px; flex-wrap: wrap">
+              <span style="font-family: Jost, 'Noto Sans JP', sans-serif; font-size: 40px; font-weight: 300">{{ detailPrice }}</span>
+              <span style="font-size: 13px; color: {{ th.sub }}">{{ detailTax }}</span>
+              <sc-if value="{{ detailHasOff }}" hint-placeholder-val="{{ false }}"><span style="align-self: center; border: 1px solid #d92d20; color: {{ detailSaveFg }}; font-size: 13px; font-weight: 700; padding: 4px 10px; border-radius: 999px">{{ detailSave }}</span></sc-if>
+              <span style="font-size: 13px; color: {{ th.sub }}; margin-left: auto">{{ detailStock }}</span>
+            </div>
           </div>
           <p style="font-size: 15px; line-height: 2; color: {{ th.fg }}; opacity: 0.88; margin: 0">{{ detailBody }}</p>
           <div style="display: flex; gap: 12px; flex-wrap: wrap">
@@ -413,12 +432,12 @@
               <div style="position: relative; width: 100%; aspect-ratio: 3 / 4; background-color: #2e2e2e; background-image: url('{{ p.img }}'); background-size: cover; background-position: center 45%">
                 
                 <sc-if value="{{ p.soldOut }}" hint-placeholder-val="{{ false }}"><span style="position: absolute; inset: 0; background: rgba(255,255,255,0.62); display: flex; align-items: center; justify-content: center; text-align: center; pointer-events: none; z-index: 1"><span style="font-family: Jost, 'Noto Sans JP', sans-serif; font-size: clamp(18px, 2.2vw, 26px); font-weight: 400; letter-spacing: 0.3em; padding-left: 0.3em; text-align: center; white-space: nowrap; color: #cfcfcc">COMING SOON</span></span></sc-if>
-                <sc-if value="{{ p.hasOff }}" hint-placeholder-val="{{ false }}"><span style="position: absolute; top: 16px; right: 16px; background: #111111; color: #ffffff; font-family: Jost, 'Noto Sans JP', sans-serif; font-weight: 500; font-size: 12px; letter-spacing: 0.1em; padding: 6px 12px">{{ p.off }}</span></sc-if>
+                <sc-if value="{{ p.hasOff }}" hint-placeholder-val="{{ false }}"><span style="position: absolute; top: 14px; left: 14px; z-index: 2; background: #d92d20; color: #ffffff; font-family: Jost, 'Noto Sans JP', sans-serif; font-weight: 600; font-size: 13px; letter-spacing: 0.08em; padding: 7px 12px; border-radius: 2px">{{ p.off }}</span></sc-if>
               </div>
               <div style="display: flex; flex-direction: column; gap: 8px; padding: 22px 22px 24px; flex: 1">
                 <div style="font-family: Jost, 'Noto Sans JP', sans-serif; font-size: 12px; font-weight: 400; letter-spacing: 0.24em; color: #9a9a97">{{ p.cat }}</div>
                 <div style="font-size: 16px; font-weight: 500; line-height: 1.55; text-wrap: pretty">{{ p.name }}</div>
-                <div style="display: flex; align-items: baseline; gap: 10px; flex-wrap: wrap; margin-top: auto; padding-top: 6px"><span style="font-family: Jost, 'Noto Sans JP', sans-serif; font-size: 22px; font-weight: 400; color: {{ p.priceColor }}">¥{{ p.price }}</span><span style="font-size: 13px; color: #9a9a97; text-decoration: line-through">{{ p.was }}</span><span style="font-size: 12px; color: #9a9a97">税込</span></div>
+                <div style="display: flex; align-items: baseline; gap: 4px 10px; flex-wrap: wrap; margin-top: auto; padding-top: 6px"><sc-if value="{{ p.hasOff }}" hint-placeholder-val="{{ false }}"><span style="font-size: 13px; color: #9a9a97; text-decoration: line-through">{{ p.was }}</span></sc-if><span style="font-family: Jost, 'Noto Sans JP', sans-serif; font-size: 22px; font-weight: 400; color: {{ p.priceColor }}">¥{{ p.price }}</span><span style="font-size: 12px; color: #9a9a97">税込</span><sc-if value="{{ p.hasOff }}" hint-placeholder-val="{{ false }}"><span style="flex-basis: 100%; font-size: 12px; font-weight: 600; color: #ff6b5e">{{ p.save }}</span></sc-if></div>
                 <div style="margin-top: 10px; font-size: 14px; text-decoration: underline; text-underline-offset: 4px">詳しく見る →</div>
               </div>
             </button>
@@ -1100,6 +1119,12 @@
 </x-dc>
 <script type="text/x-dc" data-dc-script data-props="{&quot;ageGate&quot;:{&quot;editor&quot;:&quot;boolean&quot;,&quot;default&quot;:true,&quot;tsType&quot;:&quot;boolean&quot;,&quot;section&quot;:&quot;Behavior&quot;},&quot;showRanking&quot;:{&quot;editor&quot;:&quot;boolean&quot;,&quot;default&quot;:true,&quot;tsType&quot;:&quot;boolean&quot;,&quot;section&quot;:&quot;Sections&quot;},&quot;freeShipThreshold&quot;:{&quot;editor&quot;:&quot;int&quot;,&quot;default&quot;:8000,&quot;min&quot;:3000,&quot;max&quot;:20000,&quot;step&quot;:500,&quot;unit&quot;:&quot;円&quot;,&quot;tsType&quot;:&quot;number&quot;,&quot;section&quot;:&quot;Behavior&quot;},&quot;shopName&quot;:{&quot;editor&quot;:&quot;text&quot;,&quot;default&quot;:&quot;v_Q&quot;,&quot;tsType&quot;:&quot;string&quot;,&quot;section&quot;:&quot;Brand&quot;},&quot;adminSim&quot;:{&quot;editor&quot;:&quot;boolean&quot;,&quot;default&quot;:false,&quot;tsType&quot;:&quot;boolean&quot;,&quot;label&quot;:&quot;管理サイト操作デモを表示&quot;,&quot;section&quot;:&quot;デモ&quot;}}">
 const YEN = n => n.toLocaleString('ja-JP');
+// 割引（管理画面の discountType / discountValue）：'yen' = 円引き、'pct' = ％引き。割引後の税込価格を返す
+const discPrice = (price, type, val) => { price = Number(price) || 0; val = Number(val) || 0;
+  if (type === 'pct' && val >= 1 && val <= 99) return Math.max(0, Math.round(price * (100 - val) / 100));
+  if (type === 'yen' && val > 0 && val < price) return price - val;
+  return price; };
+const offOf = p => !p.was || p.was <= p.price ? '' : p.offLabel || Math.round((1 - p.price / p.was) * 100) + '%OFF';
 
 const COMMON_NOTES = ['20歳未満の方はご使用・ご購入いただけません。', '510規格対応バッテリーでご使用ください。推奨電圧は2.2V〜2.8Vです。', '体調に異変を感じた場合はただちに使用を中止してください。', '直射日光・高温多湿を避け、子どもの手の届かない場所で保管してください。'];
 const IMG = n => 'assets/vq-s/' + n + (n.indexOf('logo') === 0 ? '.png' : '.jpg');
@@ -1137,7 +1162,7 @@ const specOf = (p, k) => ((p.specs || []).find(r => r[0] === k) || [])[1] || '';
 const firstLine = t => String(t || '').split(/(?<=。)/)[0].trim();
 const homeItems = () => PRODUCTS.slice().sort((a, b) => (a.sort ?? 999) - (b.sort ?? 999));
 const homeSlides = () => { const list = homeItems().slice(0, 6).map(p => { const sl = SLIDES.find(x => x.key === p.lineupKey);
-    return { key: shortName(p), pid: p.id, name: p.name, h1: sl ? sl.h1 : shortName(p), h2: sl ? sl.h2 : (subName(p) || 'v_Q.'), jp: firstLine(p.body) || (sl ? sl.jp : ''), obj: p.img || '', soon: p.img ? '' : 'IMAGE COMING SOON', shadow: false, base: sl ? sl.base : '#0d0d0c' }; });
+    return { key: shortName(p), pid: p.id, name: p.name, h1: sl ? sl.h1 : shortName(p), h2: sl ? sl.h2 : (subName(p) || 'v_Q.'), jp: firstLine(p.body) || (sl ? sl.jp : ''), price: p.preview ? 0 : p.price, was: p.was, off: offOf(p), obj: p.img || '', soon: p.img ? '' : 'IMAGE COMING SOON', shadow: false, base: sl ? sl.base : '#0d0d0c' }; });
   return list.length ? list : [{ key: 'v_Q', pid: '', name: 'v_Q', h1: 'COMING', h2: 'SOON.', jp: '新しい v_Q を準備しています。', obj: '', soon: '', base: '#0d0d0c' }]; };
 const lineupImg = key => { const p = MASTER.find(x => x.lineupKey === key && !x.hidden && x.fireImg); return p ? p.img : ''; };
 const lineupOf = d => LINEUP.find(t => t.re.test((d && d.name) || '') || t.re.test((d && d.sku) || ''));
@@ -1314,7 +1339,7 @@ const syncProducts = list => {
     const lt = lineupOf(d);
     if (lt && p.lineupKey !== lt.key) { const np = makeProduct(d); MASTER[MASTER.indexOf(p)] = np; p = np; }
     if (d.name && d.name !== p.name) { p.name = d.name; p.nameJa = ''; }
-    if (typeof d.price === 'number') p.price = d.price; if (typeof d.stock === 'number') p.stock = d.stock;
+    if (typeof d.price === 'number') { const dp = discPrice(d.price, d.discountType, d.discountValue); p.price = dp; p.was = dp < d.price ? d.price : 0; p.offLabel = dp >= d.price ? '' : d.discountType === 'pct' ? Number(d.discountValue) + '%OFF' : '¥' + YEN(d.price - dp) + ' OFF'; } if (typeof d.stock === 'number') p.stock = d.stock;
     const fimg = typeof d.img === 'string' ? d.img.trim() : '';
     if (!p.origImg) { p.origImg = p.img; p.origMain = p.main || p.img; p.origThumbs = (p.thumbs || []).slice(); }
     if (fimg && /^(https?:|data:|blob:|\.?\/?assets\/)/.test(fimg)) {
@@ -1784,7 +1809,7 @@ class Component extends DCLogic {
   pwf(k, v) { this.setState(s => ({ pwf: Object.assign({}, s.pwf, { [k]: v }), pwMsg: '' })); }
 
   card(p) {
-    return { name: p.name, img: p.img, cat: p.cat, price: YEN(p.price), was: p.was ? '¥' + YEN(p.was) : '', spec: (p.catKey && CUSTOM_LABEL[p.catKey]) || p.spec, slot: p.slot, rank: p.rank, hasOff: !!p.was, off: p.was ? Math.round((1 - p.price / p.was) * 100) + '%OFF' : '', priceColor: p.was ? '#111111' : '#111111', showRank: false, locked: !!p.locked && !this.state.unlocked, soldOut: this.stockOf(p.id) <= 0 && !(p.locked && !this.state.unlocked), open: () => this.openProduct(p.id) };
+    return { name: p.name, img: p.img, cat: p.cat, price: YEN(p.price), was: p.was ? '¥' + YEN(p.was) : '', spec: (p.catKey && CUSTOM_LABEL[p.catKey]) || p.spec, slot: p.slot, rank: p.rank, hasOff: !!offOf(p), off: offOf(p), save: offOf(p) ? '¥' + YEN(p.was - p.price) + ' おトク' : '', priceColor: offOf(p) ? '#ff6b5e' : '#f2f2f0', showRank: false, locked: !!p.locked && !this.state.unlocked, soldOut: this.stockOf(p.id) <= 0 && !(p.locked && !this.state.unlocked), open: () => this.openProduct(p.id) };
   }
 
   renderVals() {
@@ -1992,7 +2017,7 @@ class Component extends DCLogic {
       freeShipLabel: YEN(threshold),
       cartCount: s.cart.reduce((a, l) => a + l.qty, 0),
       quick: homeItems().slice(0, 8).map(p => ({ vibe: shortName(p), flavor: [specOf(p, '香り') || subName(p), specOf(p, '内容量') || '1.0 mL'].filter(Boolean).join(' / '), img: p.img, open: () => this.openProduct(p.id) })),
-      vibes: homeItems().slice(0, 8).map(p => ({ en: shortName(p), sub: [specOf(p, '香り') || subName(p), specOf(p, '内容量') || '1.0 mL'].filter(Boolean).join(' / '), img: p.img, bg: (VIBE[p.lineupKey] || {}).bg || '#141416', fg: (VIBE[p.lineupKey] || {}).fg || '#ffffff', open: () => this.openProduct(p.id) })),
+      vibes: homeItems().slice(0, 8).map(p => ({ hasPrice: !p.preview && p.price > 0, price: '¥' + YEN(p.price || 0), hasOff: !!offOf(p), off: offOf(p), was: p.was ? '¥' + YEN(p.was) : '', en: shortName(p), sub: [specOf(p, '香り') || subName(p), specOf(p, '内容量') || '1.0 mL'].filter(Boolean).join(' / '), img: p.img, bg: (VIBE[p.lineupKey] || {}).bg || '#141416', fg: (VIBE[p.lineupKey] || {}).fg || '#ffffff', open: () => this.openProduct(p.id) })),
       vibeLine: homeItems().length ? homeItems().slice(0, 8).map(shortName).join('、') + '。' + (homeItems().length > 1 ? homeItems().length + 'つの v_Q から、あなたの1本を。' : '') : '新しい v_Q を準備しています。',
       tickerItems: (() => { const a = ['v_Q'].concat(homeItems().slice(0, 8).map(shortName), ['20歳以上の方のみご購入いただけます', '¥8,000以上で送料無料']); return a.concat(a); })(),
       bandItems: (() => { const a = homeItems().slice(0, 8).map(shortName); const b = a.length ? a : ['v_Q']; return b.concat(b, b, b).slice(0, Math.max(8, b.length * 2)); })(),
@@ -2002,7 +2027,7 @@ class Component extends DCLogic {
       goNight: e => { if (e) e.preventDefault(); this.openLineup('VANQUISH'); },
       goDrift: e => { if (e) e.preventDefault(); this.openLineup('DRIFT'); },
       goAurora: e => { if (e) e.preventDefault(); this.openLineup('AURORA'); },
-      slides: homeSlides().map((sl, i, all) => ({ word: sl.key, num: String(i + 1).padStart(2, '0'), obj: sl.obj, objCls: '', soon: sl.soon, name: sl.name, h1: sl.h1, h2: sl.h2, jp: sl.jp, base: sl.base, open: () => sl.pid ? this.openProduct(sl.pid) : this.go('list'),
+      slides: homeSlides().map((sl, i, all) => ({ word: sl.key, num: String(i + 1).padStart(2, '0'), obj: sl.obj, objCls: '', soon: sl.soon, name: sl.name, h1: sl.h1, h2: sl.h2, jp: sl.jp, base: sl.base, hasPrice: sl.price > 0, price: '¥' + YEN(sl.price || 0), hasOff: !!sl.off, off: sl.off || '', was: sl.was ? '¥' + YEN(sl.was) : '', open: () => sl.pid ? this.openProduct(sl.pid) : this.go('list'),
         pe: i === s.slide % all.length ? 'auto' : 'none', aGlow: i === s.slide % all.length ? 'vq-glowin 1800ms ease-out 100ms both' : 'none', aWord: i === s.slide % all.length ? 'vq-wordin 2600ms cubic-bezier(.2,.7,.2,1) 300ms both' : 'none',
         aObj: i === s.slide % all.length ? 'vq-lit 2400ms cubic-bezier(.25,.6,.2,1) 1100ms both' : 'vq-fadeaway 1100ms ease-in both', aRefl: i === s.slide % all.length ? 'vq-reflin 1600ms ease 2500ms both' : 'none', aSoon: i === s.slide % all.length ? 'vq-fadein 1200ms ease 2600ms both' : 'none', aCopy: i === s.slide % all.length ? 'vq-copyin 1400ms cubic-bezier(.2,.7,.2,1) 1500ms both' : 'none',
         op: i === s.slide % all.length ? 1 : 0, dot: i === s.slide % all.length ? '#f2f2f0' : 'rgba(242,242,240,0.3)', w: i === s.slide % all.length ? '48px' : '16px', select: () => { this.setState({ slide: i }); this.startSlides && this.startSlides(); } })),
@@ -2043,7 +2068,7 @@ class Component extends DCLogic {
         detailPrice: p.preview ? 'COMING SOON' : '¥' + YEN(p.price), detailTax: p.preview ? '' : '税込', detailBody: p.body, detailSlot: p.slot, detailLot: (coaOf[0] && coaOf[0].lot) || p.lot,
         detailCoa: coaOf.map((c, i) => ({ label: '成分分析書を見る' + (coaOf.length > 1 ? '（' + (i + 1) + '）' : '') + ' →', meta: [c.lot, c.date && c.date !== '—' ? c.date : ''].filter(Boolean).join(' / '), open: e => { if (e) e.preventDefault(); this.openCoa(c); } })),
         detailHasCoa: coaOf.length > 0, detailNoCoa: coaOf.length === 0,
-        detailWas: p.was ? '¥' + YEN(p.was) : '', detailStock: p.preview ? '発売日はお知らせでご案内します' : this.stockOf(p.id) > 0 ? (this.stockOf(p.id) < 10 ? '残り ' + this.stockOf(p.id) + '個' : '在庫あり') : '在庫切れ',
+        detailWas: p.was ? '¥' + YEN(p.was) : '', detailHasOff: !p.preview && !!offOf(p), detailOff: offOf(p), detailSave: offOf(p) ? '¥' + YEN(p.was - p.price) + ' おトク' : '', detailSaveFg: (THEME[p.theme || p.cat] || THEME.DAY).light ? '#ff6b5e' : '#b42318', detailStock: p.preview ? '発売日はお知らせでご案内します' : this.stockOf(p.id) > 0 ? (this.stockOf(p.id) < 10 ? '残り ' + this.stockOf(p.id) + '個' : '在庫あり') : '在庫切れ',
         addLabel: p.preview ? '近日発売' : this.stockOf(p.id) > 0 ? 'カートに入れる' : '在庫切れ', addOpacity: this.stockOf(p.id) > 0 ? '1' : '0.4', addCursor: this.stockOf(p.id) > 0 ? 'pointer' : 'not-allowed',
         detailNotes: p.notes.map(n => ({ t: n })),
         detailImg: this.curImg(p), detailSoldOut: this.stockOf(p.id) <= 0, detailLocked: !!p.locked,
