@@ -1258,7 +1258,7 @@ const specOf = (p, k) => ((p.specs || []).find(r => r[0] === k) || [])[1] || '';
 const firstLine = t => String(t || '').split(/(?<=。)/)[0].trim();
 const homeItems = () => PRODUCTS.slice().sort((a, b) => (a.sort ?? 999) - (b.sort ?? 999));
 // 2026-12-13 トップのスライドだけ、背景を消した画像（棒が浮いて見える）を使う。商品ページは管理画面の画像のまま
-const HERO_CUT = { AURORA: 'assets/vq-s/hero-aurora.png', RISE: 'assets/vq-s/hero-rise.png', DRIFT: 'assets/vq-s/hero-drift.png', VANQUISH: 'assets/vq-s/hero-vanquish.png' };
+const HERO_CUT = { AURORA: 'vq-s/hero-aurora.png', RISE: 'vq-s/hero-rise.png', DRIFT: 'vq-s/hero-drift.png', VANQUISH: 'vq-s/hero-vanquish.png' };
 const heroObj = p => HERO_CUT[p.lineupKey || ((lineupOf(p) || {}).key)] || p.img || '';
 const homeSlides = () => { const list = homeItems().slice(0, 6).map(p => { const sl = SLIDES.find(x => x.key === p.lineupKey);
     return { key: shortName(p), pid: p.id, name: p.name, h1: sl ? sl.h1 : shortName(p), h2: sl ? sl.h2 : (subName(p) || 'v_Q.'), jp: firstLine(p.body) || (sl ? sl.jp : ''), price: p.preview ? 0 : p.price, was: p.was, off: saleTag(p), obj: heroObj(p), soon: heroObj(p) ? '' : 'IMAGE COMING SOON', shadow: false, base: sl ? sl.base : '#0d0d0c' }; });
