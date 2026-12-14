@@ -270,13 +270,15 @@
               <label style="display: block"><span style="display: block; font-size: 11px; font-weight: 500; color: #4b5563; margin-bottom: 6px">価格（税込）</span><input type="text" value="{{ npPrice }}" onChange="{{ setNpPrice }}" style="width: 100px; box-sizing: border-box; border: 1px solid #d3d6db; border-radius: 3px; padding: 8px 10px; font-family: 'Roboto Mono', monospace; font-size: 12px; text-align: right" /></label>
               <div style="display: block"><label for="np-disc" style="display: block; font-size: 11px; font-weight: 500; color: #4b5563; margin-bottom: 6px">割引（任意）</label>
                 <div style="display: flex; gap: 6px; align-items: center">
-                  <select id="np-disc" value="{{ npDiscType }}" onChange="{{ setNpDiscType }}" style="width: 120px; box-sizing: border-box; border: 1px solid #d3d6db; border-radius: 3px; padding: 8px 10px; font-size: 12px; background: #ffffff">
+                  <select id="np-disc" value="{{ npDiscType }}" onChange="{{ setNpDiscType }}" style="width: 150px; box-sizing: border-box; border: 1px solid #d3d6db; border-radius: 3px; padding: 8px 10px; font-size: 12px; background: #ffffff">
                     <option value="">割引なし</option>
+                    <option value="sale">セール価格を入力</option>
                     <option value="yen">金額（円引き）</option>
                     <option value="pct">％引き</option>
                   </select>
                   <sc-if value="{{ npHasDisc }}" hint-placeholder-val="{{ true }}"><span style="display: flex; gap: 6px; align-items: center"><input type="text" value="{{ npDiscVal }}" onChange="{{ setNpDiscVal }}" aria-label="{{ npDiscAria }}" placeholder="{{ npDiscPh }}" style="width: 80px; box-sizing: border-box; border: 1px solid #d3d6db; border-radius: 3px; padding: 8px 10px; font-family: 'Roboto Mono', monospace; font-size: 12px; text-align: right" /><span style="font-size: 12px; color: #4b5563">{{ npDiscUnit }}</span></span></sc-if>
                 </div>
+                <div style="display: flex; flex-wrap: wrap; gap: 6px; margin-top: 8px; align-items: center"><span style="font-size: 11px; color: #6b7280">ワンタッチ</span><sc-for list="{{ npQuick }}" as="q" hint-placeholder-count="4"><button type="button" onClick="{{ q.pick }}" aria-pressed="{{ q.on }}" style="border: 1px solid {{ q.bd }}; background: {{ q.bg }}; color: {{ q.fg }}; padding: 6px 10px; font-size: 11px; font-weight: 700; border-radius: 999px; cursor: pointer; white-space: nowrap; min-height: 30px">{{ q.label }}</button></sc-for></div>
               </div>
               <sc-if value="{{ npHasDisc }}" hint-placeholder-val="{{ true }}"><div style="display: block; align-self: flex-end; padding-bottom: 8px; font-size: 12px; color: {{ npDiscFg }}; font-weight: 600">{{ npDiscPreview }}</div></sc-if>
               <label style="display: block"><span style="display: block; font-size: 11px; font-weight: 500; color: #4b5563; margin-bottom: 6px">在庫</span><input type="text" value="{{ npStock }}" onChange="{{ setNpStock }}" style="width: 80px; box-sizing: border-box; border: 1px solid #d3d6db; border-radius: 3px; padding: 8px 10px; font-family: 'Roboto Mono', monospace; font-size: 12px; text-align: right" /></label>
@@ -314,7 +316,7 @@
             </div>
             <sc-if value="{{ npHasMsg }}" hint-placeholder-val="{{ false }}"><div style="margin-top: 12px; font-size: 12px; color: {{ npMsgFg }}">{{ npMsg }}</div></sc-if>
           </div>
-          <div style="background: #fff9e8; border: 1px solid #ecd9a0; border-radius: 4px; padding: 14px 16px; font-size: 12px; line-height: 1.85; color: #6b5a25">商品名・SKU・価格・在庫・公開状態の変更は「保存」でストアに反映されます。割引は「編集」から「金額（円引き）」か「％引き」を選んで設定します（割引なしに戻すと通常価格に戻ります）。カテゴリは一覧で選んで「保存」、新しいカテゴリは「＋ カテゴリ追加」から作れます。画像や説明文を変えるときは「編集」を押し、フォームで変更して「更新」してください。在庫が10個を下回った商品は在庫アラートに表示されます。削除はボタンを2回押すと確定します。</div>
+          <div style="background: #fff9e8; border: 1px solid #ecd9a0; border-radius: 4px; padding: 14px 16px; font-size: 12px; line-height: 1.85; color: #6b5a25">商品名・SKU・価格・在庫・公開状態の変更は「保存」でストアに反映されます。セール（値引き）は「編集」を押し、「割引」で「セール価格を入力」（例：3480）を選ぶか、ワンタッチの「10%OFF」などを押して「更新」します。ストアでは赤い「セール」マークと、取り消し線つきの元の価格が出ます。「セール解除」で通常価格に戻ります。カテゴリは一覧で選んで「保存」、新しいカテゴリは「＋ カテゴリ追加」から作れます。画像や説明文を変えるときは「編集」を押し、フォームで変更して「更新」してください。在庫が10個を下回った商品は在庫アラートに表示されます。削除はボタンを2回押すと確定します。</div>
         </div>
       </sc-if>
 
@@ -610,12 +612,13 @@
 </x-dc>
 <script type="text/x-dc" data-dc-script data-props="{&quot;$preview&quot;:{&quot;width&quot;:1440,&quot;height&quot;:960},&quot;embedded&quot;:{&quot;editor&quot;:&quot;boolean&quot;,&quot;default&quot;:false,&quot;tsType&quot;:&quot;boolean&quot;},&quot;onLogout&quot;:{&quot;editor&quot;:null,&quot;tsType&quot;:&quot;() =&gt; void&quot;},&quot;onViewStore&quot;:{&quot;editor&quot;:null,&quot;tsType&quot;:&quot;() =&gt; void&quot;}}">
 const YEN = n => n.toLocaleString('ja-JP');
-// 割引：type 'yen'（円引き）/'pct'（％引き）。割引後の税込価格を返す（不正な値は割引なし）
+// 割引：type 'sale'（セール価格を直接入力）/'yen'（円引き）/'pct'（％引き）。割引後の税込価格を返す（不正な値は割引なし）
 const discPrice = (price, type, val) => { price = Number(price) || 0; val = Number(val) || 0;
+  if (type === 'sale' && val > 0 && val < price) return val;
   if (type === 'pct' && val >= 1 && val <= 99) return Math.max(0, Math.round(price * (100 - val) / 100));
   if (type === 'yen' && val > 0 && val < price) return price - val;
   return price; };
-const discLabel = (type, val) => type === 'pct' ? val + '%OFF' : type === 'yen' ? '¥' + YEN(Number(val) || 0) + ' OFF' : '';
+const discLabel = (type, val) => type === 'sale' ? 'セール' : type === 'pct' ? val + '%OFF' : type === 'yen' ? '¥' + YEN(Number(val) || 0) + ' OFF' : '';
 
 const NAV = [
   { key: 'dash', label: 'ダッシュボード', title: 'ダッシュボード', sub: '売上サマリと対応待ちの確認' },
@@ -1052,6 +1055,7 @@ class Component extends DCLogic {
     const v = Number(n.discVal), pr = Number(n.price) || 0;
     if (n.discType === 'pct' && (v < 1 || v > 99)) return '割引率は1〜99％で入力してください。';
     if (n.discType === 'yen' && v >= pr) return '割引額は価格より小さくしてください。';
+    if (n.discType === 'sale' && v >= pr) return 'セール価格は通常価格より安くしてください。';
     return '';
   }
   addProduct() {
@@ -1317,7 +1321,10 @@ class Component extends DCLogic {
       setNpPrice: e => this.npSet('price', e.target.value.replace(/[^0-9]/g, '')), setNpStock: e => this.npSet('stock', e.target.value.replace(/[^0-9]/g, '')),
       setNpCat: e => this.npSet('cat', e.target.value),
       npDiscType: s.np.discType, npHasDisc: !!s.np.discType, npDiscVal: s.np.discVal,
-      npDiscUnit: s.np.discType === 'pct' ? '％' : '円', npDiscPh: s.np.discType === 'pct' ? '10' : '500', npDiscAria: s.np.discType === 'pct' ? '割引率（％）' : '割引額（円）',
+      npDiscUnit: s.np.discType === 'pct' ? '％' : s.np.discType === 'sale' ? '円で販売' : '円', npDiscPh: s.np.discType === 'pct' ? '10' : s.np.discType === 'sale' ? String(Math.max(0, Math.round((Number(s.np.price) || 0) * 0.9)) || 3480) : '500', npDiscAria: s.np.discType === 'pct' ? '割引率（％）' : s.np.discType === 'sale' ? 'セール価格（円）' : '割引額（円）',
+      npQuick: [['pct', '10', '10%OFF'], ['pct', '20', '20%OFF'], ['pct', '30', '30%OFF'], ['', '', 'セール解除']].map(([t, v, label]) => { const on = s.np.discType === t && String(s.np.discVal || '') === v;
+        return { label: label, on: on ? 'true' : 'false', bg: on ? '#b42318' : '#ffffff', fg: on ? '#ffffff' : t ? '#b42318' : '#4b5563', bd: t ? '#b42318' : '#d3d6db',
+          pick: () => this.setState(st => ({ np: Object.assign({}, st.np, { discType: t, discVal: v, msg: '' }) })) }; }),
       setNpDiscType: e => this.setState(st => ({ np: Object.assign({}, st.np, { discType: e.target.value, discVal: e.target.value ? st.np.discVal : '', msg: '' }) })),
       setNpDiscVal: e => this.npSet('discVal', e.target.value.replace(/[^0-9]/g, '')),
       npDiscPreview: (() => { const n = s.np, pr = Number(n.price) || 0; if (!n.discVal) return '値を入れると割引後の価格が出ます'; const er = this.discError(n); if (er) return er; return pr ? '→ ¥' + YEN(discPrice(pr, n.discType, n.discVal)) + '（' + discLabel(n.discType, n.discVal) + '）' : '価格を入れてください'; })(),

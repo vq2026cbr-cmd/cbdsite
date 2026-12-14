@@ -169,7 +169,7 @@
             <div class="vq-stage" aria-hidden="true">
               <div class="vq-floor" style="animation: {{ s.aGlow }}"></div>
               <img class="vq-refl {{ s.objCls }}" src="{{ s.obj }}" alt="" style="animation: {{ s.aRefl }}">
-              <img class="vq-obj {{ s.objCls }}" src="{{ s.obj }}" alt="" style="animation: {{ s.aObj }}">
+              <img class="vq-obj {{ s.objCls }}" src="{{ s.obj }}" alt="{{ s.name }}" onClick="{{ s.open }}" style="animation: {{ s.aObj }}; pointer-events: {{ s.pe }}; cursor: pointer">
               <div class="vq-soon" style="animation: {{ s.aSoon }}">{{ s.soon }}</div>
             </div>
             <div class="vq-grain" aria-hidden="true"></div>
@@ -1196,7 +1196,7 @@
 
   <footer style="background: #111111; color: #ffffff; padding: 88px 32px 40px">
     <div style="max-width: 1400px; margin: 0 auto; display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 48px">
-      <div style="display: flex; flex-direction: column; gap: 22px"><img src="assets/vq-s/logo-light2.png" alt="v_Q" style="height: 64px; width: auto; display: block" /><div style="font-family: Jost, 'Noto Sans JP', sans-serif; font-size: 13px; font-weight: 300; letter-spacing: 0.3em; color: rgba(255,255,255,0.7)">CHOOSE YOUR VIBE.</div></div>
+      <div style="display: flex; flex-direction: column; gap: 22px"><img src="assets/vq-s/logo-light2.png" alt="v_Q" style="height: 72px; width: auto; display: block; align-self: flex-start; object-fit: contain" /><div style="font-family: Jost, 'Noto Sans JP', sans-serif; font-size: 13px; font-weight: 300; letter-spacing: 0.3em; color: rgba(255,255,255,0.7)">CHOOSE YOUR VIBE.</div></div>
       <div style="display: flex; flex-direction: column; gap: 14px; font-size: 14px"><div style="font-family: Jost, 'Noto Sans JP', sans-serif; font-size: 12px; font-weight: 400; letter-spacing: 0.24em; color: #ffffff; margin-bottom: 6px">PRODUCTS</div><a href="#" onClick="{{ goList }}" style="color: rgba(255,255,255,0.7)" style-hover="color:#ffffff">製品一覧</a><sc-for list="{{ footItems }}" as="fi" hint-placeholder-count="4"><a href="#" onClick="{{ fi.open }}" style="color: rgba(255,255,255,0.7)" style-hover="color:#ffffff">{{ fi.label }}</a></sc-for></div>
       <div style="display: flex; flex-direction: column; gap: 14px; font-size: 14px"><div style="font-family: Jost, 'Noto Sans JP', sans-serif; font-size: 12px; font-weight: 400; letter-spacing: 0.24em; color: #ffffff; margin-bottom: 6px">SUPPORT</div><a href="#" onClick="{{ goShip }}" style="color: rgba(255,255,255,0.7)" style-hover="color:#ffffff">送料・配送について</a><a href="#" onClick="{{ goFaq }}" style="color: rgba(255,255,255,0.7)" style-hover="color:#ffffff">よくある質問</a><a href="#" onClick="{{ goCoa }}" style="color: rgba(255,255,255,0.7)" style-hover="color:#ffffff">成分分析（COA）</a><a href="#" onClick="{{ goContact }}" style="color: rgba(255,255,255,0.7)" style-hover="color:#ffffff">お問い合わせ</a></div>
       <div style="display: flex; flex-direction: column; gap: 14px; font-size: 14px"><div style="font-family: Jost, 'Noto Sans JP', sans-serif; font-size: 12px; font-weight: 400; letter-spacing: 0.24em; color: #ffffff; margin-bottom: 6px">COMPANY</div><a href="#" onClick="{{ goTokusho }}" style="color: rgba(255,255,255,0.7)" style-hover="color:#ffffff">特定商取引法に基づく表記</a><a href="#" onClick="{{ goPrivacy }}" style="color: rgba(255,255,255,0.7)" style-hover="color:#ffffff">個人情報の取り扱い</a><a href="#" onClick="{{ goTerms }}" style="color: rgba(255,255,255,0.7)" style-hover="color:#ffffff">利用規約</a><a href="#" onClick="{{ goCompany }}" style="color: rgba(255,255,255,0.7)" style-hover="color:#ffffff">会社概要</a></div>
@@ -1215,9 +1215,11 @@
 const YEN = n => n.toLocaleString('ja-JP');
 // 割引（管理画面の discountType / discountValue）：'yen' = 円引き、'pct' = ％引き。割引後の税込価格を返す
 const discPrice = (price, type, val) => { price = Number(price) || 0; val = Number(val) || 0;
+  if (type === 'sale' && val > 0 && val < price) return val;
   if (type === 'pct' && val >= 1 && val <= 99) return Math.max(0, Math.round(price * (100 - val) / 100));
   if (type === 'yen' && val > 0 && val < price) return price - val;
   return price; };
+const saleTag = p => offOf(p) ? 'セール ' + offOf(p) : '';
 const offOf = p => !p.was || p.was <= p.price ? '' : p.offLabel || Math.round((1 - p.price / p.was) * 100) + '%OFF';
 
 const COMMON_NOTES = ['20歳未満の方はご使用・ご購入いただけません。', '510規格対応バッテリーでご使用ください。推奨電圧は2.2V〜2.8Vです。', '体調に異変を感じた場合はただちに使用を中止してください。', '直射日光・高温多湿を避け、子どもの手の届かない場所で保管してください。'];
@@ -1255,8 +1257,11 @@ const subName = p => { const t = String(p.name || '').split(/\s+[—–-]\s+/)[1
 const specOf = (p, k) => ((p.specs || []).find(r => r[0] === k) || [])[1] || '';
 const firstLine = t => String(t || '').split(/(?<=。)/)[0].trim();
 const homeItems = () => PRODUCTS.slice().sort((a, b) => (a.sort ?? 999) - (b.sort ?? 999));
+// 2026-12-13 トップのスライドだけ、背景を消した画像（棒が浮いて見える）を使う。商品ページは管理画面の画像のまま
+const HERO_CUT = { AURORA: 'assets/vq-s/hero-aurora.png', RISE: 'assets/vq-s/hero-rise.png', DRIFT: 'assets/vq-s/hero-drift.png', VANQUISH: 'assets/vq-s/hero-vanquish.png' };
+const heroObj = p => HERO_CUT[p.lineupKey || ((lineupOf(p) || {}).key)] || p.img || '';
 const homeSlides = () => { const list = homeItems().slice(0, 6).map(p => { const sl = SLIDES.find(x => x.key === p.lineupKey);
-    return { key: shortName(p), pid: p.id, name: p.name, h1: sl ? sl.h1 : shortName(p), h2: sl ? sl.h2 : (subName(p) || 'v_Q.'), jp: firstLine(p.body) || (sl ? sl.jp : ''), price: p.preview ? 0 : p.price, was: p.was, off: offOf(p), obj: p.img || '', soon: p.img ? '' : 'IMAGE COMING SOON', shadow: false, base: sl ? sl.base : '#0d0d0c' }; });
+    return { key: shortName(p), pid: p.id, name: p.name, h1: sl ? sl.h1 : shortName(p), h2: sl ? sl.h2 : (subName(p) || 'v_Q.'), jp: firstLine(p.body) || (sl ? sl.jp : ''), price: p.preview ? 0 : p.price, was: p.was, off: saleTag(p), obj: heroObj(p), soon: heroObj(p) ? '' : 'IMAGE COMING SOON', shadow: false, base: sl ? sl.base : '#0d0d0c' }; });
   return list.length ? list : [{ key: 'v_Q', pid: '', name: 'v_Q', h1: 'COMING', h2: 'SOON.', jp: '新しい v_Q を準備しています。', obj: '', soon: '', base: '#0d0d0c' }]; };
 const lineupImg = key => { const p = MASTER.find(x => x.lineupKey === key && !x.hidden && x.fireImg); return p ? p.img : ''; };
 const lineupOf = d => LINEUP.find(t => t.re.test((d && d.name) || '') || t.re.test((d && d.sku) || ''));
@@ -1433,7 +1438,7 @@ const syncProducts = list => {
     const lt = lineupOf(d);
     if (lt && p.lineupKey !== lt.key) { const np = makeProduct(d); MASTER[MASTER.indexOf(p)] = np; p = np; }
     if (d.name && d.name !== p.name) { p.name = d.name; p.nameJa = ''; }
-    if (typeof d.price === 'number') { const dp = discPrice(d.price, d.discountType, d.discountValue); p.price = dp; p.was = dp < d.price ? d.price : 0; p.offLabel = dp >= d.price ? '' : d.discountType === 'pct' ? Number(d.discountValue) + '%OFF' : '¥' + YEN(d.price - dp) + ' OFF'; } if (typeof d.stock === 'number') p.stock = d.stock;
+    if (typeof d.price === 'number') { const dp = discPrice(d.price, d.discountType, d.discountValue); p.price = dp; p.was = dp < d.price ? d.price : 0; p.offLabel = dp >= d.price || d.discountType === 'sale' ? '' : d.discountType === 'pct' ? Number(d.discountValue) + '%OFF' : '¥' + YEN(d.price - dp) + ' OFF'; } if (typeof d.stock === 'number') p.stock = d.stock;
     const fimg = typeof d.img === 'string' ? d.img.trim() : '';
     if (!p.origImg) { p.origImg = p.img; p.origMain = p.main || p.img; p.origThumbs = (p.thumbs || []).slice(); }
     if (fimg && /^(https?:|data:|blob:|\.?\/?assets\/)/.test(fimg)) {
@@ -1975,7 +1980,7 @@ class Component extends DCLogic {
   pwf(k, v) { this.setState(s => ({ pwf: Object.assign({}, s.pwf, { [k]: v }), pwMsg: '' })); }
 
   card(p) {
-    return { name: p.name, img: p.img, cat: p.cat, price: YEN(p.price), was: p.was ? '¥' + YEN(p.was) : '', spec: (p.catKey && CUSTOM_LABEL[p.catKey]) || p.spec, slot: p.slot, rank: p.rank, hasOff: !!offOf(p), off: offOf(p), save: offOf(p) ? '¥' + YEN(p.was - p.price) + ' おトク' : '', priceColor: offOf(p) ? '#ff6b5e' : '#f2f2f0', showRank: false, locked: !!p.locked && !this.state.unlocked, soldOut: this.stockOf(p.id) <= 0 && !(p.locked && !this.state.unlocked), open: () => this.openProduct(p.id) };
+    return { name: p.name, img: p.img, cat: p.cat, price: YEN(p.price), was: p.was ? '¥' + YEN(p.was) : '', spec: (p.catKey && CUSTOM_LABEL[p.catKey]) || p.spec, slot: p.slot, rank: p.rank, hasOff: !!offOf(p), off: saleTag(p), save: offOf(p) ? '¥' + YEN(p.was - p.price) + ' おトク' : '', priceColor: offOf(p) ? '#ff6b5e' : '#f2f2f0', showRank: false, locked: !!p.locked && !this.state.unlocked, soldOut: this.stockOf(p.id) <= 0 && !(p.locked && !this.state.unlocked), open: () => this.openProduct(p.id) };
   }
 
   renderVals() {
@@ -2191,7 +2196,7 @@ class Component extends DCLogic {
       freeShipLabel: YEN(threshold),
       cartCount: s.cart.reduce((a, l) => a + l.qty, 0),
       quick: homeItems().slice(0, 8).map(p => ({ vibe: shortName(p), flavor: [specOf(p, '香り') || subName(p), specOf(p, '内容量') || '1.0 mL'].filter(Boolean).join(' / '), img: p.img, open: () => this.openProduct(p.id) })),
-      vibes: homeItems().slice(0, 8).map(p => ({ hasPrice: !p.preview && p.price > 0, price: '¥' + YEN(p.price || 0), hasOff: !!offOf(p), off: offOf(p), was: p.was ? '¥' + YEN(p.was) : '', en: shortName(p), sub: [specOf(p, '香り') || subName(p), specOf(p, '内容量') || '1.0 mL'].filter(Boolean).join(' / '), img: p.img, bg: (VIBE[p.lineupKey] || {}).bg || '#141416', fg: (VIBE[p.lineupKey] || {}).fg || '#ffffff', open: () => this.openProduct(p.id) })),
+      vibes: homeItems().slice(0, 8).map(p => ({ hasPrice: !p.preview && p.price > 0, price: '¥' + YEN(p.price || 0), hasOff: !!offOf(p), off: saleTag(p), was: p.was ? '¥' + YEN(p.was) : '', en: shortName(p), sub: [specOf(p, '香り') || subName(p), specOf(p, '内容量') || '1.0 mL'].filter(Boolean).join(' / '), img: p.img, bg: (VIBE[p.lineupKey] || {}).bg || '#141416', fg: (VIBE[p.lineupKey] || {}).fg || '#ffffff', open: () => this.openProduct(p.id) })),
       vibeLine: homeItems().length ? homeItems().slice(0, 8).map(shortName).join('、') + '。' + (homeItems().length > 1 ? homeItems().length + 'つの v_Q から、あなたの1本を。' : '') : '新しい v_Q を準備しています。',
       tickerItems: (() => { const a = ['v_Q'].concat(homeItems().slice(0, 8).map(shortName), ['20歳以上の方のみご購入いただけます', '¥8,000以上で送料無料']); return a.concat(a); })(),
       bandItems: (() => { const a = homeItems().slice(0, 8).map(shortName); const b = a.length ? a : ['v_Q']; return b.concat(b, b, b).slice(0, Math.max(8, b.length * 2)); })(),
@@ -2243,7 +2248,7 @@ class Component extends DCLogic {
         detailPrice: p.preview ? 'COMING SOON' : '¥' + YEN(p.price), detailTax: p.preview ? '' : '税込', detailBody: p.body, detailSlot: p.slot, detailLot: (coaOf[0] && coaOf[0].lot) || p.lot,
         detailCoa: coaOf.map((c, i) => ({ label: '成分分析書を見る' + (coaOf.length > 1 ? '（' + (i + 1) + '）' : '') + ' →', meta: [c.lot, c.date && c.date !== '—' ? c.date : ''].filter(Boolean).join(' / '), open: e => { if (e) e.preventDefault(); this.openCoa(c); } })),
         detailHasCoa: coaOf.length > 0, detailNoCoa: coaOf.length === 0,
-        detailWas: p.was ? '¥' + YEN(p.was) : '', detailHasOff: !p.preview && !!offOf(p), detailOff: offOf(p), detailSave: offOf(p) ? '¥' + YEN(p.was - p.price) + ' おトク' : '', detailSaveFg: (THEME[p.theme || p.cat] || THEME.DAY).light ? '#ff6b5e' : '#b42318', detailStock: p.preview ? '発売日はお知らせでご案内します' : this.stockOf(p.id) > 0 ? (this.stockOf(p.id) < 10 ? '残り ' + this.stockOf(p.id) + '個' : '在庫あり') : '在庫切れ',
+        detailWas: p.was ? '¥' + YEN(p.was) : '', detailHasOff: !p.preview && !!offOf(p), detailOff: saleTag(p), detailSave: offOf(p) ? '¥' + YEN(p.was - p.price) + ' おトク' : '', detailSaveFg: (THEME[p.theme || p.cat] || THEME.DAY).light ? '#ff6b5e' : '#b42318', detailStock: p.preview ? '発売日はお知らせでご案内します' : this.stockOf(p.id) > 0 ? (this.stockOf(p.id) < 10 ? '残り ' + this.stockOf(p.id) + '個' : '在庫あり') : '在庫切れ',
         addLabel: p.preview ? '近日発売' : this.stockOf(p.id) > 0 ? 'カートに入れる' : '在庫切れ', addOpacity: this.stockOf(p.id) > 0 ? '1' : '0.4', addCursor: this.stockOf(p.id) > 0 ? 'pointer' : 'not-allowed',
         detailNotes: p.notes.map(n => ({ t: n })),
         detailImg: this.curImg(p), detailSoldOut: this.stockOf(p.id) <= 0, detailLocked: !!p.locked,

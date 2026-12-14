@@ -81,10 +81,25 @@ const VQFire = {
   },
   async signUp(f) {
     // 紹介制度は廃止 — 紹介コード・紹介者は保存しない
-    const cred = await createUserWithEmailAndPassword(auth, f.email, f.pw);
+    let cred;
+    try {
+      cred = await createUserWithEmailAndPassword(auth, f.email, f.pw);
+    } catch (e) {
+      if (!e || e.code !== 'auth/email-already-in-use') throw e;
+      // 前回の登録が途中で止まった（アカウントだけあって会員情報がない）場合は、同じパスワードなら登録を続ける
+      try { cred = await signInWithEmailAndPassword(auth, f.email, f.pw); } catch (_) { throw e; }
+      const m = await getDoc(doc(db, 'members', cred.user.uid)).catch(() => null);
+      if (m && m.exists()) { await signOut(auth); throw e; }
+    }
     const profile = { name: f.name, email: f.email, tel: '', birthDate: f.birthDate,
       status: 'active', favorites: [], mailOptIn: true, createdAt: serverTimestamp(), updatedAt: serverTimestamp() };
-    await setDoc(doc(db, 'members', cred.user.uid), profile);
+    try {
+      await setDoc(doc(db, 'members', cred.user.uid), profile);
+    } catch (e) {
+      // 会員情報を保存できなかったときはログイン状態を残さない（もう一度登録すれば続きから再開できる）
+      await signOut(auth).catch(() => {}); current = null; emit();
+      throw e;
+    }
     current = await resolveUser(cred.user); emit(); return current;
   },
   async signOut() { await signOut(auth); current = null; emit(); },
