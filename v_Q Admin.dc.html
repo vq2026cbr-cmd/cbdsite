@@ -419,9 +419,10 @@
                 <input type="date" value="{{ cpUntil }}" onChange="{{ setCpUntil }}" min="{{ cpToday }}" style="width: 100%; box-sizing: border-box; border: 1px solid #d3d6db; border-radius: 3px; padding: 10px 11px; font-size: 12.5px; font-family: 'Roboto Mono', monospace" />
               </label>
               <label style="display: flex; gap: 8px; align-items: center; font-size: 12px; color: #4b5563"><input type="checkbox" checked="{{ cpPerMember }}" onChange="{{ setCpPerMember }}" />お一人様1回まで</label>
+              <label style="display: flex; gap: 8px; align-items: center; font-size: 12px; color: #4b5563"><input type="checkbox" checked="{{ cpFreeShip }}" onChange="{{ setCpFreeShip }}" />送料も無料にする</label>
               <sc-if value="{{ hasCpMsg }}" hint-placeholder-val="{{ false }}"><div style="font-size: 12px; line-height: 1.7; color: {{ cpMsgFg }}">{{ cpMsg }}</div></sc-if>
               <button type="button" onClick="{{ addCoupon }}" style="border: none; background: #16181c; color: #ffffff; padding: 11px; font-size: 12px; font-weight: 700; border-radius: 3px; cursor: pointer" style-hover="background:#1a6b3c">発行する</button>
-              <p style="margin: 0; font-size: 11px; line-height: 1.8; color: #6b7280">割引は商品代金にかかります（送料にはかかりません）。期限を過ぎたクーポンは自動で使えなくなります。</p>
+              <p style="margin: 0; font-size: 11px; line-height: 1.8; color: #6b7280">割引は商品代金にかかります。送料は「送料も無料にする」をつけたときだけ0円になります。期限を過ぎたクーポンは自動で使えなくなります。</p>
             </div>
           </div>
           <div style="background: #ffffff; border: 1px solid #e0e2e6; border-radius: 4px; overflow-x: auto">
@@ -1147,16 +1148,16 @@ class Component extends DCLogic {
     const ST = { active: ['有効', '#e8f3ec', '#1a6b3c'], expired: ['期限切れ', '#f0f1f3', '#6b7280'], stopped: ['停止中', '#fdf0f0', '#a32222'] };
     const list = on ? L.coupons.list() : [];
     return {
-      cpOff: !on, cpCode: s.cp.code, cpType: s.cp.type, cpValue: s.cp.value, cpUntil: s.cp.until, cpPerMember: s.cp.perMember, cpToday: today,
+      cpOff: !on, cpCode: s.cp.code, cpType: s.cp.type, cpValue: s.cp.value, cpUntil: s.cp.until, cpPerMember: s.cp.perMember, cpFreeShip: !!s.cp.freeShip, cpToday: today,
       cpValueLabel: s.cp.type === 'pct' ? '割引率（％）' : '割引額（円）', cpValuePh: s.cp.type === 'pct' ? '10' : '1000',
       setCpCode: e => set('code', e.target.value.toUpperCase().replace(/\s/g, '')), setCpType: e => set('type', e.target.value),
-      setCpValue: e => set('value', e.target.value), setCpUntil: e => set('until', e.target.value), setCpPerMember: e => set('perMember', e.target.checked),
+      setCpValue: e => set('value', e.target.value), setCpUntil: e => set('until', e.target.value), setCpPerMember: e => set('perMember', e.target.checked), setCpFreeShip: e => set('freeShip', e.target.checked),
       cpMsg: s.cpMsg, hasCpMsg: !!s.cpMsg, cpMsgFg: s.cpOk ? '#1a6b3c' : '#a32222',
       addCoupon: () => { if (!on) return this.setState({ cpMsg: 'Firebase の設定が済むまで、本番ではクーポンを発行できません。', cpOk: false });
         const c = this.state.cp;
         L.coupons.add(c).then(err => {
           if (err) return this.setState({ cpMsg: err, cpOk: false });
-          this.setState({ cp: { code: '', type: c.type, value: '', until: '', perMember: true }, cpMsg: c.code + ' を発行しました。', cpOk: true }); }); },
+          this.setState({ cp: { code: '', type: c.type, value: '', until: c.until, perMember: true, freeShip: !!c.freeShip }, cpMsg: c.code + ' を発行しました。', cpOk: true }); }); },
       couponRows: list.map(c => { const stt = L.coupons.status(c), t = ST[stt];
         return { code: c.code, value: L.coupons.label(c), until: c.until ? String(c.until).replace(/-/g, '/') : '期限なし', uses: YEN(c.uses || 0),
           rule: c.perMember ? 'お一人様1回' : '回数制限なし', fg: stt === 'active' ? '#16181c' : '#9ca3af', untilFg: stt === 'expired' ? '#a32222' : '#6b7280',

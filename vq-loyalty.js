@@ -213,7 +213,7 @@
 
   var Coupons = {
     list: function () { return live() ? lv.couponList : loadCps(); },
-    label: function (c) { return c.type === 'pct' ? c.value + '%OFF' : '¥' + Number(c.value).toLocaleString('ja-JP') + ' OFF'; },
+    label: function (c) { return (c.type === 'pct' ? c.value + '%OFF' : '¥' + Number(c.value).toLocaleString('ja-JP') + ' OFF') + (c.freeShip ? '＋送料無料' : ''); },
     untilLabel: function (c) { return c.until ? String(c.until).replace(/-/g, '/') + ' まで' : '期限なし'; },
     status: function (c) { if (!c.active) return 'stopped'; if (endOf(c.until) < Date.now()) return 'expired'; return 'active'; },
     // 発行。エラー文（成功なら ''）を Promise で返す
@@ -225,7 +225,7 @@
       if (!/^\d{4}-\d{2}-\d{2}$/.test(c.until || '')) return Promise.resolve('有効期限を選んでください。');
       if (endOf(c.until) < Date.now()) return Promise.resolve('有効期限が過去の日付になっています。');
       if (Coupons.list().some(function (x) { return x.code === code; })) return Promise.resolve('このコードはすでにあります。');
-      var rec = { code: code, type: c.type, value: value, until: c.until, perMember: c.perMember !== false, active: true, uses: 0 };
+      var rec = { code: code, type: c.type, value: value, until: c.until, perMember: c.perMember !== false, freeShip: !!c.freeShip, active: true, uses: 0 };
       if (live()) return F().saveCoupon(code, rec, endOf(c.until)).then(function () { return ''; }, function (e) { warn(e); return '発行できませんでした（' + ((e && e.code) || 'error') + '）'; });
       saveCps([Object.assign({ usedBy: [], createdAt: Date.now() }, rec)].concat(loadCps()));
       return Promise.resolve('');
@@ -270,6 +270,8 @@
   // 注文の金額計算（ストアの注文画面と同じ式）
   function calc(sub, coupon, wantPts, have, ship) {
     var cd = coupon && coupon.ok ? Math.min(sub, coupon.discount) : 0;
+    // 2026-12-15 送料無料つきのクーポン（インスタ当選など）は送料を0円にする
+    if (coupon && coupon.ok && coupon.coupon && coupon.coupon.freeShip) ship = 0;
     var maxPts = Math.max(0, Math.min(have || 0, sub - cd));
     var pts = Math.max(0, Math.min(maxPts, Math.floor(Number(wantPts) || 0)));
     var goods = sub - cd - pts;

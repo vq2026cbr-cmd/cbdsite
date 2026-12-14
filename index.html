@@ -1610,7 +1610,7 @@ class Component extends DCLogic {
       ptNoHist: !!L && hist.length === 0,
       cpNone: !ok, cpApplied: !!ok, cpInput: s.cpInput, setCpInput: e => this.setState({ cpInput: e.target.value.toUpperCase(), cpErr: '' }),
       applyCoupon: () => this.applyCoupon(), removeCoupon: () => this.setState({ cpCode: '', cpErr: '' }),
-      cpCode: ok ? c.coupon.code : '', cpLabel: ok ? c.coupon.label : '', cpUntil: ok ? c.coupon.until : '', cpDisc: YEN(c.couponDiscount), hasCpDisc: c.couponDiscount > 0,
+      cpCode: ok ? c.coupon.code : '', cpLabel: ok ? c.coupon.label : '', cpUntil: ok ? c.coupon.until : '', cpDisc: YEN(c.couponDiscount), hasCpDisc: c.couponDiscount > 0, shipping: c.ship === 0 ? '無料' : '¥' + YEN(c.ship),
       cpErr: s.cpErr || (c.coupon && !c.coupon.ok ? c.coupon.error : ''), hasCpErr: !!(s.cpErr || (c.coupon && !c.coupon.ok)),
       coTotal: YEN(c.total), hasToast: !!s.toast, toast: s.toast
     };
