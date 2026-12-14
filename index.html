@@ -1450,7 +1450,7 @@ const syncProducts = list => {
     if (typeof d.notes === 'string' && d.notes.trim()) p.notes = d.notes.split('\n').map(l => l.trim()).filter(Boolean);
     if (d.category) p.catKey = d.category;
     p.sort = typeof d.sort === 'number' ? d.sort : 999;
-    p.hidden = d.published === false; p.locked = false; });
+    p.hidden = d.published === false || !lineupOf(d); p.locked = false; }); // 2026-12-15 RISE・DRIFT・VANQUISH・AURORA の4つだけ出す（古い見本の商品は出さない）
   MASTER.forEach(p => { if (!ids[p.id]) p.hidden = true; });
   PRODUCTS.length = 0; MASTER.filter(p => !p.hidden).forEach(p => PRODUCTS.push(p));
 };
