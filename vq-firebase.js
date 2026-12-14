@@ -18,15 +18,8 @@ const app = initializeApp(firebaseConfig);
 const auth = getAuth(app);
 const db = getFirestore(app);
 
-const SEED_PRODUCTS = [
-  { id: 'vq-day', name: 'v_Q DAY — CITRUS 1.0 mL', sku: 'VQ-DAY-CT10', price: 4980, category: 'cbg', requiresCode: false, img: '' },
-  { id: 'vq-chill', name: 'v_Q CHILL — OG KUSH 1.0 mL', sku: 'VQ-CHL-OG10', price: 4980, category: 'cbd', requiresCode: false, img: '' },
-  { id: 'vq-focus', name: 'v_Q FOCUS — LEMON HAZE 1.0 mL', sku: 'VQ-FCS-LH10', price: 4980, category: 'cbd', requiresCode: false, img: '' },
-  { id: 'vq-night', name: 'v_Q NIGHT — CBX 1.0 mL', sku: 'VQ-NGT-GL10', price: 4980, category: 'cbx', requiresCode: true, img: '' },
-  { id: 'vq-tron', name: 'v_Q CBX — TRON Pro 1.0 mL', sku: 'VQ-CBX-TRN10', price: 6980, category: 'cbx', requiresCode: true, img: '' },
-  { id: 'vq-glo', name: 'v_Q CBX — GLO Pro 1.0 mL', sku: 'VQ-CBX-GLO10', price: 7480, category: 'cbx', requiresCode: true, img: '' },
-  { id: 'vq-set', name: 'v_Q VIBE SET — 4本セット', sku: 'VQ-SET-4', price: 17800, category: 'cbx', requiresCode: false, img: '' }
-];
+// 2026-12-15 見本の商品（DAY・CHILL・FOCUS・NIGHT・TRON・GLO・SET）は消した。商品は管理画面で登録した4つ（RISE・DRIFT・VANQUISH・AURORA）だけ
+const SEED_PRODUCTS = [];
 const SEED_SETTINGS = {
   shippingFee: 550, freeShippingThreshold: 8000,
   bankAccount: { bank: 'PayPay銀行', branch: 'うぐいす支店（ウグイス）', branchNo: '008', type: '普通', number: '5245559', holder: 'タカキナオキ' },
