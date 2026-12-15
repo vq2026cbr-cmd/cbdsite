@@ -32,7 +32,7 @@ const MSG = {
   'auth/wrong-password': 'メールアドレスまたはパスワードが正しくありません。',
   'auth/user-not-found': 'メールアドレスまたはパスワードが正しくありません。',
   'auth/invalid-email': 'メールアドレスの形式が正しくありません。',
-  'auth/email-already-in-use': 'このメールアドレスはすでに登録されています。',
+  'auth/email-already-in-use': 'このメールアドレスはすでに登録されています。ログインしてください。登録の途中で止まった方は、ログイン画面の「パスワードをお忘れの場合」でパスワードを再設定してから、もう一度ここで登録してください。',
   'auth/weak-password': 'パスワードは8文字以上で設定してください。',
   'auth/too-many-requests': '試行回数が多すぎます。しばらくしてから再度お試しください。',
   'auth/network-request-failed': '通信に失敗しました。接続を確認してください。',

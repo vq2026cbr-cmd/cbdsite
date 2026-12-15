@@ -304,7 +304,12 @@
                   <sc-if value="{{ hasCatMsg }}" hint-placeholder-val="{{ false }}"><div style="flex-basis: 100%; font-size: 12px; color: {{ catMsgFg }}">{{ catMsg }}</div></sc-if>
                 </div>
               </sc-if>
-              <div style="display: block"><span style="display: block; font-size: 11px; font-weight: 500; color: #4b5563; margin-bottom: 6px">画像（任意）</span><div style="display: flex; align-items: center; gap: 8px"><span style="width: 36px; height: 36px; flex: none; background: #eceef1 url({{ npImgPreview }}) center/cover no-repeat; border: 1px solid #d3d6db; border-radius: 3px; display: block"></span><label style="border: 1px solid #16181c; background: #ffffff; color: #16181c; padding: 8px 12px; font-size: 12px; font-weight: 600; border-radius: 3px; cursor: pointer; white-space: nowrap" style-hover="background:#f3f4f6">{{ npImgBtn }}<input type="file" accept="image/*" onChange="{{ pickNpImg }}" style="display: none" /></label><input type="text" value="{{ npImgUrlField }}" onChange="{{ setNpImg }}" placeholder="またはURL https://…" style="width: 170px; box-sizing: border-box; border: 1px solid #d3d6db; border-radius: 3px; padding: 8px 10px; font-size: 12px" /></div></div>
+              <div style="display: block"><span style="display: block; font-size: 11px; font-weight: 500; color: #4b5563; margin-bottom: 6px">画像（任意）</span><div style="display: flex; align-items: center; gap: 8px"><span style="width: 36px; height: 36px; flex: none; background: #eceef1 url({{ npImgPreview }}) center/cover no-repeat; border: 1px solid #d3d6db; border-radius: 3px; display: block"></span><label style="border: 1px solid #16181c; background: #ffffff; color: #16181c; padding: 8px 12px; font-size: 12px; font-weight: 600; border-radius: 3px; cursor: pointer; white-space: nowrap" style-hover="background:#f3f4f6">{{ npImgBtn }}<input type="file" accept="image/*" onChange="{{ pickNpImg }}" style="display: none" /></label><input type="text" value="{{ npImgUrlField }}" onChange="{{ setNpImg }}" placeholder="またはURL https://…" style="width: 170px; box-sizing: border-box; border: 1px solid #d3d6db; border-radius: 3px; padding: 8px 10px; font-size: 12px" /><sc-if value="{{ npHasImg }}" hint-placeholder-val="{{ false }}"><button type="button" onClick="{{ clearNpImg }}" style="border: none; background: transparent; color: #a32222; font-size: 12px; cursor: pointer; padding: 4px">消す</button></sc-if></div>
+                <span style="display: block; font-size: 11px; font-weight: 500; color: #4b5563; margin: 12px 0 6px">追加の画像（商品ページの小さい画像。あと{{ npImgsLeft }}枚）</span>
+                <div style="display: flex; flex-wrap: wrap; align-items: center; gap: 8px">
+                  <sc-for list="{{ npImgs }}" as="m" hint-placeholder-count="2"><span style="position: relative; width: 52px; height: 52px; flex: none; background: #eceef1 url({{ m.url }}) center/cover no-repeat; border: 1px solid #d3d6db; border-radius: 3px; display: block"><button type="button" onClick="{{ m.remove }}" aria-label="この画像を消す" style="position: absolute; top: -7px; right: -7px; width: 20px; height: 20px; border-radius: 50%; border: none; background: #16181c; color: #ffffff; font-size: 12px; line-height: 20px; padding: 0; cursor: pointer">×</button></span></sc-for>
+                  <sc-if value="{{ npCanAddImgs }}" hint-placeholder-val="{{ true }}"><label style="border: 1px dashed #9aa1ab; background: #ffffff; color: #16181c; padding: 8px 12px; font-size: 12px; font-weight: 600; border-radius: 3px; cursor: pointer; white-space: nowrap">＋ 画像を追加<input type="file" accept="image/*" multiple="multiple" onChange="{{ pickNpImgs }}" style="display: none" /></label></sc-if>
+                </div></div>
               <div style="flex-basis: 100%; display: flex; flex-wrap: wrap; gap: 12px">
                 <label style="display: block; flex: 1 1 280px; min-width: 0"><span style="display: block; font-size: 11px; font-weight: 500; color: #4b5563; margin-bottom: 6px">商品説明</span><textarea value="{{ npBodyVal }}" onChange="{{ setNpBody }}" rows="5" placeholder="商品詳細ページに表示する説明文" style="width: 100%; box-sizing: border-box; border: 1px solid #d3d6db; border-radius: 3px; padding: 8px 10px; font-size: 12px; line-height: 1.7; font-family: inherit; resize: vertical"></textarea></label>
                 <label style="display: block; flex: 1 1 280px; min-width: 0"><span style="display: block; font-size: 11px; font-weight: 500; color: #4b5563; margin-bottom: 6px">成分・仕様（1行に「項目：内容」）</span><textarea value="{{ npSpecsVal }}" onChange="{{ setNpSpecs }}" rows="5" placeholder="配合：CBD 60% / CBG 20%&#10;内容量：1.0 mL" style="width: 100%; box-sizing: border-box; border: 1px solid #d3d6db; border-radius: 3px; padding: 8px 10px; font-size: 12px; line-height: 1.7; font-family: inherit; resize: vertical"></textarea></label>
@@ -784,7 +789,7 @@ class Component extends DCLogic {
     shipCfg: Object.assign({}, SHIP_DEFAULT), shipSaved: false, b2Msg: '', b2Ok: true,
     refundFor: null, rf: { amount: '', reason: '', restock: true },
     nc: { open: false, label: '', note: '', msg: '', ok: false, busy: false }, localCats: [],
-    np: { name: '', sku: '', price: '', stock: '', cat: 'cbd', img: '', body: '', specs: '', notes: '', discType: '', discVal: '', msg: '', ok: false, editId: null }, delFor: null,
+    np: { name: '', sku: '', price: '', stock: '', cat: 'cbd', img: '', imgs: [], body: '', specs: '', notes: '', discType: '', discVal: '', msg: '', ok: false, editId: null }, delFor: null,
     coaList: (isProd() ? [] : COA).map((c, i) => ({ id: 'demo-' + i, productId: c.id, lot: c.lot, lab: c.lab, thc: c.thc, date: c.date, fileName: c.file === '未添付' ? '' : 'sample.pdf', url: null })),
     cf: { productId: '', lot: '', lab: '', thc: '0.00%（不検出）', date: '', fileName: '', msg: '', ok: false, busy: false }, coaDelFor: null, products: isProd() ? [] : PRODUCTS, customers: isProd() ? [] : CUSTOMERS, codes: isProd() ? [] : CODES, staff: STAFF,
     savedId: null, issueTo: '', segment: 'all',
@@ -831,7 +836,7 @@ class Component extends DCLogic {
     const ymd = d => d.getFullYear() + '/' + String(d.getMonth() + 1).padStart(2, '0') + '/' + String(d.getDate()).padStart(2, '0');
     this.unP = F.subscribeProducts(list => {
       this.setState({ fireEmpty: list.length === 0, fireLoaded: true });
-      this.setState({ products: list.sort((x, y) => (x.sort || 0) - (y.sort || 0)).map(p => ({ id: p.id, name: p.name, sku: p.sku, price: p.price, stock: p.stock, pub: p.published !== false, img: p.img || '', category: p.category || 'cbd', body: p.body || '', specs: p.specs || '', notes: p.notes || '', discountType: p.discountType || '', discountValue: Number(p.discountValue) || 0 })) });
+      this.setState({ products: list.sort((x, y) => (x.sort || 0) - (y.sort || 0)).map(p => ({ id: p.id, name: p.name, sku: p.sku, price: p.price, stock: p.stock, pub: p.published !== false, img: p.img || '', imgs: Array.isArray(p.imgs) ? p.imgs : [], category: p.category || 'cbd', body: p.body || '', specs: p.specs || '', notes: p.notes || '', discountType: p.discountType || '', discountValue: Number(p.discountValue) || 0 })) });
     }, e => this.setState({ fireErr: e.code || String(e) }));
     if (this.unSet) this.unSet();
     this.unSet = F.subscribeSettings(st => { if (st) this.setState({ storeSettings: st }); if (st && st.mail && !this.mailDirty) this.setState({ mail: Object.assign({ enabled: false, serviceId: '', templateId: '', publicKey: '' }, st.mail, { serviceId: (st.mail && st.mail.serviceId) || 'service_x3zi1c8', publicKey: (st.mail && st.mail.publicKey) || 'Nx-xtwcYU3kD_5Asi', templateId: (st.mail && st.mail.templateId) || 'template_s1op5rw', contactTemplateId: (st.mail && st.mail.contactTemplateId) || 'template_50xdkqg' }) }); if (st && st.shipping) this.setState({ shipCfg: Object.assign({}, SHIP_DEFAULT, st.shipping) }); }, e => this.setState({ fireErr: e.code || String(e) }));
@@ -1039,15 +1044,15 @@ class Component extends DCLogic {
   }
   npSet(k, v) { this.setState(s => ({ np: Object.assign({}, s.np, { [k]: v, msg: '' }) })); }
   startEdit(p) {
-    this.setState({ np: { name: p.name || '', sku: p.sku || '', price: String(p.price || ''), stock: String(p.stock || ''), cat: p.category || 'cbd', img: p.img || '', body: p.body || (DEFAULT_COPY[p.id] || {}).body || '', specs: p.specs || (DEFAULT_COPY[p.id] || {}).specs || '', notes: p.notes || (DEFAULT_COPY[p.id] || {}).notes || '', discType: p.discountType || '', discVal: p.discountType ? String(p.discountValue || '') : '', msg: '', ok: false, editId: p.id } });
+    this.setState({ np: { name: p.name || '', sku: p.sku || '', price: String(p.price || ''), stock: String(p.stock || ''), cat: p.category || 'cbd', img: p.img || '', imgs: (p.imgs || []).slice(), body: p.body || (DEFAULT_COPY[p.id] || {}).body || '', specs: p.specs || (DEFAULT_COPY[p.id] || {}).specs || '', notes: p.notes || (DEFAULT_COPY[p.id] || {}).notes || '', discType: p.discountType || '', discVal: p.discountType ? String(p.discountValue || '') : '', msg: '', ok: false, editId: p.id } });
     const el = this.npFormEl; if (el) { const sc = el.closest('[data-scroll]') || document.scrollingElement; const top = el.getBoundingClientRect().top - (sc === document.scrollingElement ? 0 : sc.getBoundingClientRect().top) + sc.scrollTop - 80; sc.scrollTo({ top: top, behavior: 'smooth' }); }
   }
-  cancelEdit() { this.setState(s => ({ np: { name: '', sku: '', price: '', stock: '', cat: s.np.cat, img: '', body: '', specs: '', notes: '', discType: '', discVal: '', msg: '', ok: false, editId: null } })); }
+  cancelEdit() { this.setState(s => ({ np: { name: '', sku: '', price: '', stock: '', cat: s.np.cat, img: '', imgs: [], body: '', specs: '', notes: '', discType: '', discVal: '', msg: '', ok: false, editId: null } })); }
   updateProduct() {
     const n = this.state.np, F = window.VQFire, id = n.editId;
-    if (!n.name.trim() || !n.sku.trim() || !n.price) return this.npSet('msg', '商品名・SKU・価格を入力してください。'); const dErr = this.discError(n); if (dErr) return this.npSet('msg', dErr);
-    const data = { name: n.name.trim(), sku: n.sku.trim().toUpperCase(), price: Number(n.price) || 0, stock: Number(n.stock) || 0, category: n.cat, requiresCode: false, img: n.img.trim(), body: n.body.trim(), specs: n.specs.trim(), notes: n.notes.trim(), discountType: n.discType && Number(n.discVal) ? n.discType : '', discountValue: n.discType && Number(n.discVal) ? Number(n.discVal) : 0 };
-    const done = () => this.setState({ savedId: id, np: { name: '', sku: '', price: '', stock: '', cat: n.cat, img: '', body: '', specs: '', notes: '', discType: '', discVal: '', msg: '「' + data.name + '」を更新しました。', ok: true, editId: null } });
+    if (!n.name.trim() || !n.sku.trim() || !n.price) return this.npSet('msg', '商品名・SKU・価格を入力してください。'); const dErr = this.discError(n); if (dErr) return this.npSet('msg', dErr); if ((n.img || '').length + (n.imgs || []).reduce((a, u) => a + u.length, 0) > 900000) return this.npSet('msg', '画像が大きすぎます（合計約900KBまで）。枚数を減らしてください。');
+    const data = { name: n.name.trim(), sku: n.sku.trim().toUpperCase(), price: Number(n.price) || 0, stock: Number(n.stock) || 0, category: n.cat, requiresCode: false, img: n.img.trim(), imgs: (n.imgs || []).slice(0, 7), body: n.body.trim(), specs: n.specs.trim(), notes: n.notes.trim(), discountType: n.discType && Number(n.discVal) ? n.discType : '', discountValue: n.discType && Number(n.discVal) ? Number(n.discVal) : 0 };
+    const done = () => this.setState({ savedId: id, np: { name: '', sku: '', price: '', stock: '', cat: n.cat, img: '', imgs: [], body: '', specs: '', notes: '', discType: '', discVal: '', msg: '「' + data.name + '」を更新しました。', ok: true, editId: null } });
     if (this.state.fireOn) return F.saveProduct(id, data).then(done).catch(e => this.npSet('msg', F.msg(e)));
     this.setState(s => ({ products: s.products.map(p => p.id === id ? Object.assign({}, p, data) : p) })); done();
   }
@@ -1062,16 +1067,16 @@ class Component extends DCLogic {
   addProduct() {
     if (this.state.np.editId) return this.updateProduct();
     const n = this.state.np, F = window.VQFire;
-    if (!n.name.trim() || !n.sku.trim() || !n.price) return this.npSet('msg', '商品名・SKU・価格を入力してください。'); const dErr = this.discError(n); if (dErr) return this.npSet('msg', dErr);
+    if (!n.name.trim() || !n.sku.trim() || !n.price) return this.npSet('msg', '商品名・SKU・価格を入力してください。'); const dErr = this.discError(n); if (dErr) return this.npSet('msg', dErr); if ((n.img || '').length + (n.imgs || []).reduce((a, u) => a + u.length, 0) > 900000) return this.npSet('msg', '画像が大きすぎます（合計約900KBまで）。枚数を減らしてください。');
     const id = n.sku.trim().toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '') || ('p-' + Date.now());
     if (this.state.products.some(p => p.id === id)) return this.npSet('msg', '同じSKUの商品がすでにあります。');
     const data = { name: n.name.trim(), sku: n.sku.trim().toUpperCase(), price: Number(n.price) || 0, stock: Number(n.stock) || 0, category: n.cat,
-      requiresCode: false, img: n.img.trim(), body: n.body.trim(), specs: n.specs.trim(), notes: n.notes.trim(), discountType: n.discType && Number(n.discVal) ? n.discType : '', discountValue: n.discType && Number(n.discVal) ? Number(n.discVal) : 0, published: true, sort: this.state.products.length };
-    const done = () => this.setState({ np: { name: '', sku: '', price: '', stock: '', cat: n.cat, img: '', body: '', specs: '', notes: '', discType: '', discVal: '', msg: '「' + data.name + '」を追加しました。', ok: true, editId: null } });
+      requiresCode: false, img: n.img.trim(), imgs: (n.imgs || []).slice(0, 7), body: n.body.trim(), specs: n.specs.trim(), notes: n.notes.trim(), discountType: n.discType && Number(n.discVal) ? n.discType : '', discountValue: n.discType && Number(n.discVal) ? Number(n.discVal) : 0, published: true, sort: this.state.products.length };
+    const done = () => this.setState({ np: { name: '', sku: '', price: '', stock: '', cat: n.cat, img: '', imgs: [], body: '', specs: '', notes: '', discType: '', discVal: '', msg: '「' + data.name + '」を追加しました。', ok: true, editId: null } });
     if (this.state.fireOn) return F.createProduct(id, data).then(done).catch(e => this.npSet('msg', F.msg(e)));
     this.setState(s => ({ products: s.products.concat([{ id: id, name: data.name, sku: data.sku, price: data.price, stock: data.stock, pub: true, img: data.img, category: data.category, body: data.body, specs: data.specs, notes: data.notes, discountType: data.discountType, discountValue: data.discountValue }]) })); done();
   }
-  loadImgFile(f) {
+  loadImgFile(f, extra) {
     if (!/^image\//.test(f.type)) return this.npSet('msg', '画像ファイルを選択してください。');
     const url = URL.createObjectURL(f), im = new Image();
     im.onload = () => {
@@ -1083,10 +1088,11 @@ class Component extends DCLogic {
       ctx.drawImage(im, 0, 0, c.width, c.height);
       URL.revokeObjectURL(url);
       let q = 0.85, d = alpha ? c.toDataURL('image/png') : c.toDataURL('image/jpeg', q);
-      if (alpha && d.length > 700000) { q = 0.9; d = c.toDataURL('image/webp', q); if (!/^data:image\/webp/.test(d)) d = ''; while (d && d.length > 700000 && q > 0.4) { q -= 0.1; d = c.toDataURL('image/webp', q); } }
-      if (!d || d.length > 700000) { ctx.globalCompositeOperation = 'destination-over'; ctx.fillStyle = '#ffffff'; ctx.fillRect(0, 0, c.width, c.height); q = 0.85; d = c.toDataURL('image/jpeg', q);
-        while (d.length > 700000 && q > 0.4) { q -= 0.1; d = c.toDataURL('image/jpeg', q); } }
-      this.setState(s => ({ np: Object.assign({}, s.np, { img: d, msg: '画像を読み込みました（' + Math.round(d.length * 0.75 / 1024) + 'KB）', ok: true }) }));
+      if (alpha && d.length > 200000) { q = 0.9; d = c.toDataURL('image/webp', q); if (!/^data:image\/webp/.test(d)) d = ''; while (d && d.length > 200000 && q > 0.4) { q -= 0.1; d = c.toDataURL('image/webp', q); } }
+      if (!d || d.length > 200000) { ctx.globalCompositeOperation = 'destination-over'; ctx.fillStyle = '#ffffff'; ctx.fillRect(0, 0, c.width, c.height); q = 0.85; d = c.toDataURL('image/jpeg', q);
+        while (d.length > 200000 && q > 0.4) { q -= 0.1; d = c.toDataURL('image/jpeg', q); } }
+      this.setState(s => { const kb = Math.round(d.length * 0.75 / 1024); if (!extra) return { np: Object.assign({}, s.np, { img: d, msg: '画像を読み込みました（' + kb + 'KB）', ok: true }) };
+        const list = (s.np.imgs || []).concat([d]).slice(0, 7); return { np: Object.assign({}, s.np, { imgs: list, msg: '画像を追加しました（' + list.length + '枚目・' + kb + 'KB）', ok: true }) }; });
     };
     im.onerror = () => { URL.revokeObjectURL(url); this.npSet('msg', '画像を読み込めませんでした。'); };
     im.src = url;
@@ -1348,6 +1354,10 @@ class Component extends DCLogic {
       npImgUrlField: s.np.img.startsWith('data:') ? '' : s.np.img,
       npImgBtn: s.np.img.startsWith('data:') ? '画像を変更' : 'ファイルを選択',
       pickNpImg: e => { const f = e.target.files && e.target.files[0]; e.target.value = ''; if (f) this.loadImgFile(f); },
+      npHasImg: !!s.np.img, clearNpImg: () => this.npSet('img', ''),
+      npImgs: (s.np.imgs || []).map((u, i) => ({ url: "'" + safeImg(u) + "'", remove: () => this.setState(st => ({ np: Object.assign({}, st.np, { imgs: (st.np.imgs || []).filter((_, j) => j !== i), msg: '' }) })) })),
+      npImgsLeft: 7 - (s.np.imgs || []).length, npCanAddImgs: (s.np.imgs || []).length < 7,
+      pickNpImgs: e => { const fs = Array.from(e.target.files || []); e.target.value = ''; fs.slice(0, 7 - (this.state.np.imgs || []).length).forEach(f => this.loadImgFile(f, true)); },
       addProduct: () => this.addProduct(), cancelEdit: () => this.cancelEdit(),
       npEditing: !!s.np.editId, npTitle: s.np.editId ? '商品を編集' : '商品を追加', npBtn: s.np.editId ? '更新' : '追加',
       npFormBd: s.np.editId ? '#16181c' : '#e0e2e6', npFormRef: el => { this.npFormEl = el; },

@@ -1442,7 +1442,10 @@ const syncProducts = list => {
     const fimg = typeof d.img === 'string' ? d.img.trim() : '';
     if (!p.origImg) { p.origImg = p.img; p.origMain = p.main || p.img; p.origThumbs = (p.thumbs || []).slice(); }
     if (fimg && /^(https?:|data:|blob:|\.?\/?assets\/)/.test(fimg)) {
-      if (fimg !== p.fireImg) { p.fireImg = fimg; const si = safeImg(fimg); p.img = si; p.main = si; p.thumbs = [si].concat(p.origThumbs.filter(u => u !== si)).slice(0, 4); }
+      // 2026-12-15 商品ページの画像は管理画面で入れたもの（メイン＋追加の画像）だけ。元から入っていた画像は出さない
+      { p.fireImg = fimg; const si = safeImg(fimg); p.img = si; p.main = si;
+        const ex = (Array.isArray(d.imgs) ? d.imgs : []).filter(u => typeof u === 'string' && /^(https?:|data:|blob:|\.?\/?assets\/)/.test(u.trim())).map(u => safeImg(u.trim()));
+        p.thumbs = [si].concat(ex.filter(u => u !== si)).slice(0, 8); }
     } else if (p.fireImg) { p.fireImg = ''; p.img = p.origImg; p.main = p.origMain; p.thumbs = p.origThumbs.slice(); }
     if (d.name && p.isNew && p.rank === 99) p.name = d.name; if (typeof d.body === 'string' && d.body.trim()) p.body = d.body;
     if (typeof d.specs === 'string' && d.specs.trim()) p.specs = d.specs.split('\n').map(l => l.trim()).filter(Boolean).map(l => { const i = l.search(/[：:]/); return i > 0 ? [l.slice(0, i).trim(), l.slice(i + 1).trim()] : ['', l]; });
