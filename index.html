@@ -1,3 +1,4 @@
+<script>window.VQ_PROD = true;</script>
 <!DOCTYPE html>
 <html>
 <head>
@@ -10,7 +11,6 @@
 <body>
 <x-dc>
 <helmet>
-<script>window.VQ_PROD = true;</script>
 <script src="vq-wire.js"></script>
 
 <script src="./vq-loyalty.js"></script>
@@ -169,7 +169,7 @@
             <div class="vq-stage" aria-hidden="true">
               <div class="vq-floor" style="animation: {{ s.aGlow }}"></div>
               <img class="vq-refl {{ s.objCls }}" src="{{ s.obj }}" alt="" style="animation: {{ s.aRefl }}">
-              <img class="vq-obj {{ s.objCls }}" src="{{ s.obj }}" alt="{{ s.name }}" onClick="{{ s.open }}" style="animation: {{ s.aObj }}; pointer-events: {{ s.pe }}; cursor: pointer">
+              <img class="vq-obj {{ s.objCls }}" src="{{ s.obj }}" alt="" style="animation: {{ s.aObj }}">
               <div class="vq-soon" style="animation: {{ s.aSoon }}">{{ s.soon }}</div>
             </div>
             <div class="vq-grain" aria-hidden="true"></div>
@@ -619,6 +619,16 @@
             </div>
           </div>
           </sc-if>
+          <div style="background: #121212; padding: 32px">
+            <div style="display: flex; align-items: baseline; gap: 14px; margin-bottom: 20px">
+              <span style="font-family: Jost, 'Noto Sans JP', sans-serif; font-size: 12px; letter-spacing: 0.2em; color: #9a9a97">{{ noteNo }}</span>
+              <span style="font-size: 18px; font-weight: 500">備考</span>
+              <span style="font-size: 12px; color: #9a9a97">任意</span>
+            </div>
+            <label for="co-note" style="display: block; font-size: 13px; color: #cfcfcc; margin-bottom: 10px">ご要望・ご連絡事項</label>
+            <textarea id="co-note" value="{{ orderNote }}" onChange="{{ setOrderNote }}" rows="4" maxlength="500" placeholder="例：配達日時のご希望など" style="width: 100%; box-sizing: border-box; border: 1px solid #3a3a3a; background: #151515; color: #f2f2f0; border-radius: 12px; padding: 14px 16px; font-size: 16px; font-family: inherit; line-height: 1.8; resize: vertical" style-focus="border-color:#f2f2f0;outline:none"></textarea>
+            <p style="font-size: 12px; line-height: 1.9; color: #9a9a97; margin: 10px 0 0">500文字まで。内容によってはご希望に添えない場合があります。</p>
+          </div>
         </div>
 
         <div style="background: #121212; padding: 32px; position: sticky; top: 100px; flex: 1 1 320px">
@@ -1196,7 +1206,7 @@
 
   <footer style="background: #111111; color: #ffffff; padding: 88px 32px 40px">
     <div style="max-width: 1400px; margin: 0 auto; display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 48px">
-      <div style="display: flex; flex-direction: column; gap: 22px"><img src="assets/vq-s/logo-light2.png" alt="v_Q" style="height: 72px; width: auto; display: block; align-self: flex-start; object-fit: contain" /><div style="font-family: Jost, 'Noto Sans JP', sans-serif; font-size: 13px; font-weight: 300; letter-spacing: 0.3em; color: rgba(255,255,255,0.7)">CHOOSE YOUR VIBE.</div></div>
+      <div style="display: flex; flex-direction: column; gap: 22px"><img src="assets/vq-s/logo-light2.png" alt="v_Q" style="height: 64px; width: auto; display: block" /><div style="font-family: Jost, 'Noto Sans JP', sans-serif; font-size: 13px; font-weight: 300; letter-spacing: 0.3em; color: rgba(255,255,255,0.7)">CHOOSE YOUR VIBE.</div></div>
       <div style="display: flex; flex-direction: column; gap: 14px; font-size: 14px"><div style="font-family: Jost, 'Noto Sans JP', sans-serif; font-size: 12px; font-weight: 400; letter-spacing: 0.24em; color: #ffffff; margin-bottom: 6px">PRODUCTS</div><a href="#" onClick="{{ goList }}" style="color: rgba(255,255,255,0.7)" style-hover="color:#ffffff">製品一覧</a><sc-for list="{{ footItems }}" as="fi" hint-placeholder-count="4"><a href="#" onClick="{{ fi.open }}" style="color: rgba(255,255,255,0.7)" style-hover="color:#ffffff">{{ fi.label }}</a></sc-for></div>
       <div style="display: flex; flex-direction: column; gap: 14px; font-size: 14px"><div style="font-family: Jost, 'Noto Sans JP', sans-serif; font-size: 12px; font-weight: 400; letter-spacing: 0.24em; color: #ffffff; margin-bottom: 6px">SUPPORT</div><a href="#" onClick="{{ goShip }}" style="color: rgba(255,255,255,0.7)" style-hover="color:#ffffff">送料・配送について</a><a href="#" onClick="{{ goFaq }}" style="color: rgba(255,255,255,0.7)" style-hover="color:#ffffff">よくある質問</a><a href="#" onClick="{{ goCoa }}" style="color: rgba(255,255,255,0.7)" style-hover="color:#ffffff">成分分析（COA）</a><a href="#" onClick="{{ goContact }}" style="color: rgba(255,255,255,0.7)" style-hover="color:#ffffff">お問い合わせ</a></div>
       <div style="display: flex; flex-direction: column; gap: 14px; font-size: 14px"><div style="font-family: Jost, 'Noto Sans JP', sans-serif; font-size: 12px; font-weight: 400; letter-spacing: 0.24em; color: #ffffff; margin-bottom: 6px">COMPANY</div><a href="#" onClick="{{ goTokusho }}" style="color: rgba(255,255,255,0.7)" style-hover="color:#ffffff">特定商取引法に基づく表記</a><a href="#" onClick="{{ goPrivacy }}" style="color: rgba(255,255,255,0.7)" style-hover="color:#ffffff">個人情報の取り扱い</a><a href="#" onClick="{{ goTerms }}" style="color: rgba(255,255,255,0.7)" style-hover="color:#ffffff">利用規約</a><a href="#" onClick="{{ goCompany }}" style="color: rgba(255,255,255,0.7)" style-hover="color:#ffffff">会社概要</a></div>
@@ -1257,11 +1267,12 @@ const subName = p => { const t = String(p.name || '').split(/\s+[—–-]\s+/)[1
 const specOf = (p, k) => ((p.specs || []).find(r => r[0] === k) || [])[1] || '';
 const firstLine = t => String(t || '').split(/(?<=。)/)[0].trim();
 const homeItems = () => PRODUCTS.slice().sort((a, b) => (a.sort ?? 999) - (b.sort ?? 999));
-// 2026-12-13 トップのスライドだけ、背景を消した画像（棒が浮いて見える）を使う。商品ページは管理画面の画像のまま
-const HERO_CUT = { AURORA: 'vq-s/hero-aurora.png', RISE: 'vq-s/hero-rise.png', DRIFT: 'vq-s/hero-drift.png', VANQUISH: 'vq-s/hero-vanquish.png' };
-const heroObj = p => HERO_CUT[p.lineupKey || ((lineupOf(p) || {}).key)] || p.img || '';
+// トップ（最初のスライド）用の切り抜き画像。2026-11-22 撮影の新デザイン写真から切り抜き（2026-12-12）
+const HERO_CUTS = { VANQUISH: 'assets/vq-s/vanquish-cut2.png', RISE: 'assets/vq-s/rise-cut2.png', DRIFT: 'assets/vq-s/drift-cut2.png', AURORA: 'assets/vq-s/aurora-cut2.png' };
 const homeSlides = () => { const list = homeItems().slice(0, 6).map(p => { const sl = SLIDES.find(x => x.key === p.lineupKey);
-    return { key: shortName(p), pid: p.id, name: p.name, h1: sl ? sl.h1 : shortName(p), h2: sl ? sl.h2 : (subName(p) || 'v_Q.'), jp: firstLine(p.body) || (sl ? sl.jp : ''), price: p.preview ? 0 : p.price, was: p.was, off: saleTag(p), obj: heroObj(p), soon: heroObj(p) ? '' : 'IMAGE COMING SOON', shadow: false, base: sl ? sl.base : '#0d0d0c' }; });
+    // トップのスライドは切り抜き画像（HERO_CUTS）を優先。無い商品だけ商品写真を使う
+    const obj = HERO_CUTS[p.lineupKey] || p.img || '';
+    return { key: shortName(p), pid: p.id, name: p.name, h1: sl ? sl.h1 : shortName(p), h2: sl ? sl.h2 : (subName(p) || 'v_Q.'), jp: firstLine(p.body) || (sl ? sl.jp : ''), price: p.preview ? 0 : p.price, was: p.was, off: saleTag(p), obj: obj, soon: obj ? '' : 'IMAGE COMING SOON', shadow: false, base: sl ? sl.base : '#0d0d0c' }; });
   return list.length ? list : [{ key: 'v_Q', pid: '', name: 'v_Q', h1: 'COMING', h2: 'SOON.', jp: '新しい v_Q を準備しています。', obj: '', soon: '', base: '#0d0d0c' }]; };
 const lineupImg = key => { const p = MASTER.find(x => x.lineupKey === key && !x.hidden && x.fireImg); return p ? p.img : ''; };
 const lineupOf = d => LINEUP.find(t => t.re.test((d && d.name) || '') || t.re.test((d && d.sku) || ''));
@@ -1442,10 +1453,7 @@ const syncProducts = list => {
     const fimg = typeof d.img === 'string' ? d.img.trim() : '';
     if (!p.origImg) { p.origImg = p.img; p.origMain = p.main || p.img; p.origThumbs = (p.thumbs || []).slice(); }
     if (fimg && /^(https?:|data:|blob:|\.?\/?assets\/)/.test(fimg)) {
-      // 2026-12-15 商品ページの画像は管理画面で入れたもの（メイン＋追加の画像）だけ。元から入っていた画像は出さない
-      { p.fireImg = fimg; const si = safeImg(fimg); p.img = si; p.main = si;
-        const ex = (Array.isArray(d.imgs) ? d.imgs : []).filter(u => typeof u === 'string' && /^(https?:|data:|blob:|\.?\/?assets\/)/.test(u.trim())).map(u => safeImg(u.trim()));
-        p.thumbs = [si].concat(ex.filter(u => u !== si)).slice(0, 8); }
+      if (fimg !== p.fireImg) { p.fireImg = fimg; const si = safeImg(fimg); p.img = si; p.main = si; p.thumbs = [si].concat(p.origThumbs.filter(u => u !== si)).slice(0, 4); }
     } else if (p.fireImg) { p.fireImg = ''; p.img = p.origImg; p.main = p.origMain; p.thumbs = p.origThumbs.slice(); }
     if (d.name && p.isNew && p.rank === 99) p.name = d.name; if (typeof d.body === 'string' && d.body.trim()) p.body = d.body;
     if (typeof d.specs === 'string' && d.specs.trim()) p.specs = d.specs.split('\n').map(l => l.trim()).filter(Boolean).map(l => { const i = l.search(/[：:]/); return i > 0 ? [l.slice(0, i).trim(), l.slice(i + 1).trim()] : ['', l]; });
@@ -1453,7 +1461,7 @@ const syncProducts = list => {
     if (typeof d.notes === 'string' && d.notes.trim()) p.notes = d.notes.split('\n').map(l => l.trim()).filter(Boolean);
     if (d.category) p.catKey = d.category;
     p.sort = typeof d.sort === 'number' ? d.sort : 999;
-    p.hidden = d.published === false || !lineupOf(d); p.locked = false; }); // 2026-12-15 RISE・DRIFT・VANQUISH・AURORA の4つだけ出す（古い見本の商品は出さない）
+    p.hidden = d.published === false; p.locked = false; });
   MASTER.forEach(p => { if (!ids[p.id]) p.hidden = true; });
   PRODUCTS.length = 0; MASTER.filter(p => !p.hidden).forEach(p => PRODUCTS.push(p));
 };
@@ -1573,7 +1581,7 @@ class Component extends DCLogic {
     my: 'orders', pf: null, pwf: { cur: '', a: '', b: '' }, pwMsg: '', pwOk: false, saved: false,
     addresses: isProd() ? [] : ADDRESSES, defaultAddr: isProd() ? null : 1, favs: isProd() ? [] : ['vq-day', 'vq-focus', 'vq-set'], quitAgree: false,
     af: { open: false, name: '', zip: '', addr: '', tel: '', err: '' },
-    cpInput: '', cpCode: '', cpErr: '', ptMode: 'none', ptInput: '', toast: '' };
+    cpInput: '', cpCode: '', cpErr: '', ptMode: 'none', ptInput: '', toast: '', orderNote: '' };
 
   // ───── クーポン・ポイント（vq-loyalty.js） ─────
   loy() { const L = window.VQLoyalty; return L && L.enabled() ? L : null; }
@@ -1588,11 +1596,13 @@ class Component extends DCLogic {
     const sub = s.cart.reduce((a, l) => { const p = MASTER.find(x => x.id === l.id); return a + (p ? p.price * l.qty : 0); }, 0);
     const ship = sub >= this.shipRule().th || sub === 0 ? 0 : this.shipRule().fee;
     if (!L) return { sub: sub, couponDiscount: 0, maxPts: 0, pointsUsed: 0, ship: ship, total: sub + ship, earn: 0, coupon: null, have: 0 };
-    const coupon = s.cpCode ? L.coupons.check(s.cpCode, mid, sub) : null;
+    const coupon = s.cpCode ? L.coupons.check(s.cpCode, mid, sub, this.cpLines(s)) : null;
     const have = L.points.balance(mid);
     const want = s.ptMode === 'all' ? Infinity : s.ptMode === 'part' ? s.ptInput : 0;
     return Object.assign(L.calc(sub, coupon, want, have, ship), { coupon: coupon, have: have });
   }
+  // クーポンの対象商品判定用（商品ID・単価・数量）
+  cpLines(s) { return s.cart.map(l => { const p = MASTER.find(x => x.id === l.id); return { id: l.id, price: p ? p.price : 0, qty: l.qty }; }); }
   loyaltyVals(s, u) {
     const L = this.loy(), mid = u ? u.id : '';
     const c = this.coCalc(s), ok = c.coupon && c.coupon.ok;
@@ -1613,9 +1623,10 @@ class Component extends DCLogic {
       ptNoHist: !!L && hist.length === 0,
       cpNone: !ok, cpApplied: !!ok, cpInput: s.cpInput, setCpInput: e => this.setState({ cpInput: e.target.value.toUpperCase(), cpErr: '' }),
       applyCoupon: () => this.applyCoupon(), removeCoupon: () => this.setState({ cpCode: '', cpErr: '' }),
-      cpCode: ok ? c.coupon.code : '', cpLabel: ok ? c.coupon.label : '', cpUntil: ok ? c.coupon.until : '', cpDisc: YEN(c.couponDiscount), hasCpDisc: c.couponDiscount > 0, shipping: c.ship === 0 ? '無料' : '¥' + YEN(c.ship),
+      cpCode: ok ? c.coupon.code : '', cpLabel: ok ? c.coupon.label : '', cpUntil: ok ? c.coupon.until : '', cpDisc: YEN(c.couponDiscount), hasCpDisc: c.couponDiscount > 0,
       cpErr: s.cpErr || (c.coupon && !c.coupon.ok ? c.coupon.error : ''), hasCpErr: !!(s.cpErr || (c.coupon && !c.coupon.ok)),
-      coTotal: YEN(c.total), hasToast: !!s.toast, toast: s.toast
+      coTotal: YEN(c.total), hasToast: !!s.toast, toast: s.toast,
+      noteNo: !!L && !!u ? '04' : '03', orderNote: s.orderNote || '', setOrderNote: e => this.setState({ orderNote: String(e.target.value || '').slice(0, 500) })
     };
   }
   applyCoupon() {
@@ -1625,7 +1636,7 @@ class Component extends DCLogic {
     this.setState({ cpBusy: true, cpErr: '' });
     L.coupons.load(code, mid).then(() => {
       const st = this.state, c = this.coCalc(Object.assign({}, st, { cpCode: '' }));
-      const r = L.coupons.check(code, mid, c.sub);
+      const r = L.coupons.check(code, mid, c.sub, this.cpLines(st));
       this.setState(r.ok ? { cpBusy: false, cpCode: r.code, cpErr: '', cpInput: '' } : { cpBusy: false, cpErr: r.error });
     }).catch(e => { console.warn('[coupon]', e && (e.code || e.message) || e); this.setState({ cpBusy: false, cpErr: 'クーポンを確認できませんでした。時間をおいて再度お試しください。' }); });
   }
@@ -1876,6 +1887,7 @@ class Component extends DCLogic {
     if (!addr) { this.setState({ my: 'addr', af: Object.assign({}, s.af, { open: true }) }); return this.go('mypage'); }
     const rec = { no: no, date: jpDate(), pay: s.pay, payStatus: 'unpaid', shipStatus: 'pending', total: total, subtotal: sub, shippingFee: c.ship,
       couponCode: c.couponDiscount ? c.coupon.code : '', couponDiscount: c.couponDiscount, pointsUsed: c.pointsUsed, pointsEarn: c.earn,
+      note: String(s.orderNote || '').trim().slice(0, 500),
       lines: s.cart.map(l => { const p = byId(l.id); return { id: l.id, qty: l.qty, name: p ? p.name : l.id, sku: p ? p.sku : '', price: p ? p.price : 0 }; }),
       memberId: s.user ? s.user.id : '', customer: s.user ? s.user.name : '', email: s.user ? s.user.email : '',
       shipTo: addr ? addr.name + ' ' + addr.zip + ' ' + addr.addr : '',
@@ -1890,7 +1902,7 @@ class Component extends DCLogic {
     if (rec.email && mcfg && mcfg.enabled) sendMailJS(Object.assign({}, mcfg, { serviceId: mcfg.serviceId || EMAILJS_SERVICE_ID, templateId: mcfg.templateId || ORDER_TEMPLATE_ID, publicKey: mcfg.publicKey || EMAILJS_PUBLIC_KEY }), orderMailParams(rec, s.settings, { url: location.origin + location.pathname, name: (s.settings.shipping && s.settings.shipping.issuerName) || 'v_Q' }))
       .catch(e => console.warn('[order mail]', e && e.message || e));
     this.setState({ orders: list, done: { no: no, pay: s.pay, total: total, url: '#paypay-' + no, couponCode: rec.couponCode, couponDiscount: rec.couponDiscount, pointsUsed: rec.pointsUsed, pointsEarn: rec.pointsEarn },
-      cart: [], cpCode: '', cpInput: '', cpErr: '', ptMode: 'none', ptInput: '' });
+      cart: [], cpCode: '', cpInput: '', cpErr: '', ptMode: 'none', ptInput: '', orderNote: '' });
     this.go('thanks');
   }
   reorder(lines) {

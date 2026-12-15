@@ -2,6 +2,7 @@
 // ポイント：商品代金（クーポン・ポイント利用後、送料除く）100円につき1pt／ログイン1回につき1pt（24時間に1回まで）
 //          各ポイントは付与日から6ヶ月で失効。1pt＝1円で次回以降のお買い物に利用可。期限の近いポイントから先に使う。
 //          購入ポイントは「発送」時に付与。キャンセル時は利用ポイントを戻し、返金時は付与ポイントも取り消す。
+// クーポン：対象商品（targets）を指定すると、その商品の代金だけに割引をかける。type 'free' は対象商品を value 本無料。
 // クーポン：有効期限（その日の23:59まで）・停止・1会員1回までを判定。割引は商品代金に対して（送料には効かない）。
 // 保存先：Firebase にログイン中は Firestore（pointAccounts / coupons、vq-firebase.js 経由）、それ以外（デモ）はブラウザ内。
 (function () {
@@ -208,12 +209,33 @@
   function saveCps(l) { put(CP_KEY, l); emit(); }
   function endOf(until) { if (!until) return Infinity; var p = String(until).split(/[-\/]/).map(Number); return new Date(p[0], p[1] - 1, p[2], 23, 59, 59, 999).getTime(); }
   function norm(code) { return String(code || '').trim().toUpperCase(); }
-  function discountOf(c, base) { base = Math.max(0, Number(base) || 0);
-    return Math.min(base, c.type === 'pct' ? Math.floor(base * c.value / 100) : Number(c.value) || 0); }
+  // 対象商品（targets：商品IDの配列。空なら全商品）
+  function targetsOf(c) { return Array.isArray(c.targets) ? c.targets.filter(Boolean) : []; }
+  function hits(c, lines) { var t = targetsOf(c); return (lines || []).filter(function (l) { return !t.length || t.indexOf(l.id) >= 0; }); }
+  // base = 商品代金（送料除く）。lines = [{id, price, qty}] があれば対象商品の分だけに割引をかける
+  function discountOf(c, base, lines) {
+    base = Math.max(0, Number(base) || 0);
+    var t = targetsOf(c), h = lines ? hits(c, lines) : null;
+    var tb = t.length && h ? h.reduce(function (a, l) { return a + (Number(l.price) || 0) * (Number(l.qty) || 0); }, 0) : base;
+    tb = Math.min(base, tb);
+    if (c.type === 'free') {
+      // 対象商品のうち安いものから value 本分を無料にする
+      var units = [], n = Math.max(1, Number(c.value) || 1);
+      (h || []).forEach(function (l) { for (var i = 0; i < (Number(l.qty) || 0) && i < n; i++) units.push(Number(l.price) || 0); });
+      units.sort(function (a, b) { return a - b; });
+      return Math.min(tb, units.slice(0, n).reduce(function (a, x) { return a + x; }, 0));
+    }
+    return Math.min(tb, c.type === 'pct' ? Math.floor(tb * c.value / 100) : Number(c.value) || 0);
+  }
 
   var Coupons = {
     list: function () { return live() ? lv.couponList : loadCps(); },
-    label: function (c) { return (c.type === 'pct' ? c.value + '%OFF' : '¥' + Number(c.value).toLocaleString('ja-JP') + ' OFF') + (c.freeShip ? '＋送料無料' : ''); },
+    label: function (c) {
+      var t = (Array.isArray(c.targetNames) && c.targetNames.length ? c.targetNames.join('・') : targetsOf(c).length ? '対象商品' : '');
+      if (c.type === 'free') return (t || '対象商品') + ' ' + c.value + '本無料';
+      return (t ? t + ' ' : '') + (c.type === 'pct' ? c.value + '%OFF' : '¥' + Number(c.value).toLocaleString('ja-JP') + ' OFF');
+    },
+    targets: targetsOf,
     untilLabel: function (c) { return c.until ? String(c.until).replace(/-/g, '/') + ' まで' : '期限なし'; },
     status: function (c) { if (!c.active) return 'stopped'; if (endOf(c.until) < Date.now()) return 'expired'; return 'active'; },
     // 発行。エラー文（成功なら ''）を Promise で返す
@@ -222,10 +244,14 @@
       if (!/^[A-Z0-9_-]{3,20}$/.test(code)) return Promise.resolve('コードは半角英数字3〜20文字で入力してください。');
       if (c.type === 'pct' && (value < 1 || value > 99)) return Promise.resolve('割引率は1〜99％で入力してください。');
       if (c.type === 'yen' && value < 1) return Promise.resolve('割引額を入力してください。');
+      if (c.type === 'free' && (value < 1 || value > 99)) return Promise.resolve('無料にする本数は1〜99本で入力してください。');
+      var targets = (Array.isArray(c.targets) ? c.targets : []).filter(Boolean);
+      if (c.type === 'free' && !targets.length) return Promise.resolve('「1本無料」は対象商品を選んでください。');
       if (!/^\d{4}-\d{2}-\d{2}$/.test(c.until || '')) return Promise.resolve('有効期限を選んでください。');
       if (endOf(c.until) < Date.now()) return Promise.resolve('有効期限が過去の日付になっています。');
       if (Coupons.list().some(function (x) { return x.code === code; })) return Promise.resolve('このコードはすでにあります。');
-      var rec = { code: code, type: c.type, value: value, until: c.until, perMember: c.perMember !== false, freeShip: !!c.freeShip, active: true, uses: 0 };
+      var rec = { code: code, type: c.type, value: value, until: c.until, perMember: c.perMember !== false, active: true, uses: 0,
+        targets: targets, targetNames: (Array.isArray(c.targetNames) ? c.targetNames : []).slice(0, targets.length) };
       if (live()) return F().saveCoupon(code, rec, endOf(c.until)).then(function () { return ''; }, function (e) { warn(e); return '発行できませんでした（' + ((e && e.code) || 'error') + '）'; });
       saveCps([Object.assign({ usedBy: [], createdAt: Date.now() }, rec)].concat(loadCps()));
       return Promise.resolve('');
@@ -241,7 +267,7 @@
         .then(function (r) { lv.cp[code] = { c: r[0], used: !!r[1] }; emit(); });
     },
     // base = 商品代金（送料除く）
-    check: function (code, m, base) {
+    check: function (code, m, base, lines) {
       code = norm(code); if (!code) return { ok: false, error: 'クーポンコードを入力してください。' };
       var c, used;
       if (live()) { var hit = lv.cp[code]; if (!hit) return { ok: false, error: 'クーポンを確認しています…' }; c = hit.c; used = hit.used; }
@@ -251,7 +277,8 @@
       if (st === 'expired') return { ok: false, error: 'このクーポンは有効期限（' + String(c.until).replace(/-/g, '/') + '）を過ぎています。' };
       if (st === 'stopped') return { ok: false, error: 'このクーポンは現在ご利用いただけません。' };
       if (c.perMember && used) return { ok: false, error: 'このクーポンはすでにご利用済みです（お一人様1回まで）。' };
-      return { ok: true, coupon: c, code: c.code, label: Coupons.label(c), until: Coupons.untilLabel(c), discount: discountOf(c, base) };
+      if (targetsOf(c).length && lines && !hits(c, lines).length) return { ok: false, error: 'このクーポンの対象商品（' + ((c.targetNames || []).join('・') || '指定の商品') + '）がカートに入っていません。' };
+      return { ok: true, coupon: c, code: c.code, label: Coupons.label(c), until: Coupons.untilLabel(c), discount: discountOf(c, base, lines) };
     },
     redeem: function (code, m, orderNo) {
       if (live()) { var hit = lv.cp[code]; if (hit) hit.used = true;
@@ -270,8 +297,6 @@
   // 注文の金額計算（ストアの注文画面と同じ式）
   function calc(sub, coupon, wantPts, have, ship) {
     var cd = coupon && coupon.ok ? Math.min(sub, coupon.discount) : 0;
-    // 2026-12-15 送料無料つきのクーポン（インスタ当選など）は送料を0円にする
-    if (coupon && coupon.ok && coupon.coupon && coupon.coupon.freeShip) ship = 0;
     var maxPts = Math.max(0, Math.min(have || 0, sub - cd));
     var pts = Math.max(0, Math.min(maxPts, Math.floor(Number(wantPts) || 0)));
     var goods = sub - cd - pts;
