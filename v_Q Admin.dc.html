@@ -1171,7 +1171,7 @@ class Component extends DCLogic {
           toggle: () => this.setState(st => { const t = (st.cp.targets || []).filter(x => x !== p.id); return { cp: Object.assign({}, st.cp, { targets: sel ? t : t.concat([p.id]) }), cpMsg: '' }; }) }; }),
       cpNoProducts: s.products.length === 0,
       cpTargetHint: s.cp.type === 'free' ? '必須' : '任意',
-      cpTargetNote: (s.cp.targets || []).length ? (s.cp.targets || []).length + '件を選択中。' + (s.cp.type === 'free' ? '選んだ商品のうち1本ぶん（本数ぶん）の代金が無料になります。' : '選んだ商品の代金だけが割引になります。')
+      cpTargetNote: (s.cp.targets || []).length ? (s.cp.targets || []).length + '件を選択中。' + (s.cp.type === 'free' ? '選んだ商品のうち1本ぶん（本数ぶん）の代金と、送料が無料になります。' : '選んだ商品の代金だけが割引になります。')
         : (s.cp.type === 'free' ? '無料にする商品を選んでください。' : '選ばなければ全商品が対象です。'),
       setCpCode: e => set('code', e.target.value.toUpperCase().replace(/\s/g, '')), setCpType: e => set('type', e.target.value),
       setCpValue: e => set('value', e.target.value), setCpUntil: e => set('until', e.target.value), setCpPerMember: e => set('perMember', e.target.checked),
@@ -1183,7 +1183,7 @@ class Component extends DCLogic {
           this.setState({ cp: { code: '', type: c.type, value: '', until: '', perMember: true, targets: c.targets || [] }, cpMsg: c.code + ' を発行しました。', cpOk: true }); }); },
       couponRows: list.map(c => { const stt = L.coupons.status(c), t = ST[stt];
         const tn = Array.isArray(c.targetNames) && c.targetNames.length ? c.targetNames.join('・') : (L.coupons.targets(c).length ? '対象商品あり' : '全商品');
-        return { code: c.code, value: c.type === 'free' ? c.value + '本無料' : c.type === 'pct' ? c.value + '%OFF' : '¥' + YEN(Number(c.value) || 0) + ' OFF', until: c.until ? String(c.until).replace(/-/g, '/') : '期限なし', uses: YEN(c.uses || 0),
+        return { code: c.code, value: c.type === 'free' ? c.value + '本無料＋送料' : c.type === 'pct' ? c.value + '%OFF' : '¥' + YEN(Number(c.value) || 0) + ' OFF', until: c.until ? String(c.until).replace(/-/g, '/') : '期限なし', uses: YEN(c.uses || 0),
           rule: tn + '　' + (c.perMember ? 'お一人様1回' : '回数制限なし'), fg: stt === 'active' ? '#16181c' : '#9ca3af', untilFg: stt === 'expired' ? '#a32222' : '#6b7280',
           state: t[0], stBg: t[1], stFg: t[2], canToggle: stt !== 'expired', action: c.active ? '停止' : '再開',
           toggle: () => L.coupons.update(c.code, { active: !c.active }) }; })

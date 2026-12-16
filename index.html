@@ -516,10 +516,7 @@
             </div>
             <div style="display: flex; flex-direction: column; gap: 10px">
               <sc-if value="{{ coNoAddr }}" hint-placeholder-val="{{ false }}">
-                <div style="border: 1px dashed #3a3a3a; background: #151515; padding: 20px; display: flex; flex-wrap: wrap; gap: 14px; align-items: center">
-                  <span style="font-size: 14px; color: #cfcfcc">配送先が登録されていません。</span>
-                  <button type="button" onClick="{{ coAddAddr }}" style="border-radius: 999px; border: 1px solid #e6e6e3; background: transparent; color: #f2f2f0; padding: 10px 20px; font-family: inherit; font-size: 13px; cursor: pointer">住所を登録する</button>
-                </div>
+                <div style="font-size: 14px; color: #cfcfcc; padding-bottom: 4px">配送先が登録されていません。お届け先の住所を入力してください。</div>
               </sc-if>
               <sc-for list="{{ coAddrs }}" as="a" hint-placeholder-count="2">
                 <button type="button" onClick="{{ a.pick }}" style="border: 1px solid {{ a.bd }}; background: #151515; padding: 18px 20px; text-align: left; font-family: inherit; color: #f2f2f0; cursor: pointer; display: grid; grid-template-columns: 20px minmax(0, 1fr); gap: 14px; align-items: start">
@@ -530,6 +527,24 @@
                   </span>
                 </button>
               </sc-for>
+              <sc-if value="{{ coFormClosed }}" hint-placeholder-val="{{ true }}">
+                <button type="button" onClick="{{ afOpen }}" style="border-radius: 999px; border: 1px dashed #3a3a3a; background: transparent; color: #f2f2f0; padding: 14px; width: 100%; font-family: inherit; font-size: 13px; letter-spacing: 0.04em; cursor: pointer" style-hover="border-color:#e6e6e3">＋ 新しい住所を入力する</button>
+              </sc-if>
+              <sc-if value="{{ afIsOpen }}" hint-placeholder-val="{{ false }}">
+                <div style="border: 1px solid #e6e6e3; background: #151515; padding: 22px; display: flex; flex-direction: column; gap: 14px">
+                  <div style="font-size: 15px; font-weight: 500">新しい配送先</div>
+                  <label style="display: block"><span style="display: block; font-size: 12px; color: #cfcfcc; margin-bottom: 6px">お名前（宛名）</span><input type="text" value="{{ afName }}" onChange="{{ setAfName }}" placeholder="山田 太郎" autocomplete="name" style="width: 100%; box-sizing: border-box; border: 1px solid #3a3a3a; padding: 12px 14px; font-family: inherit; font-size: 14px; background: #151515; color: #f2f2f0" /></label>
+                  <label style="display: block"><span style="display: block; font-size: 12px; color: #cfcfcc; margin-bottom: 6px">郵便番号</span><input type="text" value="{{ afZip }}" onChange="{{ setAfZip }}" placeholder="150-0042" autocomplete="postal-code" inputmode="numeric" style="width: 180px; box-sizing: border-box; border: 1px solid #3a3a3a; padding: 12px 14px; font-family: inherit; font-size: 14px; background: #151515; color: #f2f2f0" /></label>
+                  <label style="display: block"><span style="display: block; font-size: 12px; color: #cfcfcc; margin-bottom: 6px">住所（都道府県から建物名・部屋番号まで）</span><input type="text" value="{{ afAddr }}" onChange="{{ setAfAddr }}" placeholder="東京都渋谷区宇田川町0-0 ○○マンション502" autocomplete="street-address" style="width: 100%; box-sizing: border-box; border: 1px solid #3a3a3a; padding: 12px 14px; font-family: inherit; font-size: 14px; background: #151515; color: #f2f2f0" /></label>
+                  <label style="display: block"><span style="display: block; font-size: 12px; color: #cfcfcc; margin-bottom: 6px">電話番号</span><input type="tel" value="{{ afTel }}" onChange="{{ setAfTel }}" placeholder="090-0000-0000" autocomplete="tel" style="width: 220px; box-sizing: border-box; border: 1px solid #3a3a3a; padding: 12px 14px; font-family: inherit; font-size: 14px; background: #151515; color: #f2f2f0" /></label>
+                  <sc-if value="{{ afHasErr }}" hint-placeholder-val="{{ false }}"><div style="color: #f0a49a; font-size: 13px">{{ afErr }}</div></sc-if>
+                  <div style="display: flex; gap: 10px; flex-wrap: wrap; align-items: center">
+                    <button type="button" onClick="{{ afSave }}" style="border-radius: 999px; border: none; background: #ececea; color: #0b0b0b; padding: 13px 28px; font-family: inherit; font-size: 14px; cursor: pointer" style-hover="background:#ffffff">保存してこの住所に届ける</button>
+                    <button type="button" onClick="{{ afCancel }}" style="border: none; background: transparent; color: #9a9a97; font-family: inherit; font-size: 13px; cursor: pointer; text-decoration: underline">キャンセル</button>
+                  </div>
+                  <p style="margin: 0; font-size: 12px; line-height: 1.8; color: #9a9a97">入力した住所は住所録に保存され、次回から選べます（マイページの「住所録」で変更・削除できます）。</p>
+                </div>
+              </sc-if>
             </div>
           </div>
 
@@ -639,7 +654,7 @@
           <div style="display: flex; justify-content: space-between; font-size: 15px; color: #cfcfcc; padding: 12px 0; border-top: 1px solid #2a2a2a"><span>小計</span><span>¥{{ subtotal }}</span></div>
           <sc-if value="{{ hasCpDisc }}" hint-placeholder-val="{{ false }}"><div style="display: flex; justify-content: space-between; gap: 12px; font-size: 15px; color: #cfcfcc; padding-bottom: 12px"><span>クーポン割引</span><span>−¥{{ cpDisc }}</span></div></sc-if>
           <sc-if value="{{ hasPtUse }}" hint-placeholder-val="{{ false }}"><div style="display: flex; justify-content: space-between; gap: 12px; font-size: 15px; color: #cfcfcc; padding-bottom: 12px"><span>ポイント利用</span><span>−¥{{ ptUse }}</span></div></sc-if>
-          <div style="display: flex; justify-content: space-between; font-size: 15px; color: #cfcfcc; padding-bottom: 16px; border-bottom: 1px solid #2a2a2a"><span>送料</span><span>{{ shipping }}</span></div>
+          <div style="display: flex; justify-content: space-between; font-size: 15px; color: #cfcfcc; padding-bottom: 16px; border-bottom: 1px solid #2a2a2a"><span>送料</span><span>{{ coShipping }}</span></div>
           <div style="display: flex; justify-content: space-between; align-items: baseline; padding: 18px 0 24px"><span style="font-size: 15px; font-weight: 500">合計（税込）</span><span style="font-family: Jost, 'Noto Sans JP', sans-serif; font-size: 30px">¥{{ coTotal }}</span></div>
           <sc-if value="{{ ptOn }}" hint-placeholder-val="{{ true }}"><div style="display: flex; justify-content: space-between; gap: 12px; font-size: 13px; color: #cfcfcc; margin: -8px 0 22px"><span>獲得予定ポイント</span><span>{{ ptEarn }}pt（発送後に付与）</span></div></sc-if>
           <button type="button" onClick="{{ placeOrder }}" style="border: none; background: #ececea; color: #0b0b0b; padding: 18px 40px; border-radius: 999px; font-family: inherit; font-size: 15px; font-weight: 500; letter-spacing: 0.06em; cursor: pointer; width: 100%; transition: background 200ms" style-hover="background:#ffffff">注文を確定する</button>
@@ -1626,6 +1641,7 @@ class Component extends DCLogic {
       cpCode: ok ? c.coupon.code : '', cpLabel: ok ? c.coupon.label : '', cpUntil: ok ? c.coupon.until : '', cpDisc: YEN(c.couponDiscount), hasCpDisc: c.couponDiscount > 0,
       cpErr: s.cpErr || (c.coupon && !c.coupon.ok ? c.coupon.error : ''), hasCpErr: !!(s.cpErr || (c.coupon && !c.coupon.ok)),
       coTotal: YEN(c.total), hasToast: !!s.toast, toast: s.toast,
+      coShipping: c.ship === 0 ? (c.freeShip ? '無料（クーポン）' : '無料') : '¥' + YEN(c.ship),
       noteNo: !!L && !!u ? '04' : '03', orderNote: s.orderNote || '', setOrderNote: e => this.setState({ orderNote: String(e.target.value || '').slice(0, 500) })
     };
   }
@@ -1660,12 +1676,12 @@ class Component extends DCLogic {
     const rec = { name: a.name.trim(), zip: (a.zip.trim().indexOf('〒') === 0 ? '' : '〒') + a.zip.trim(), addr: a.addr.trim(), tel: a.tel.trim() };
     const close = { open: false, name: '', zip: '', addr: '', tel: '', err: '' };
     if (u && u.fire && F) {
-      F.addAddress(rec).then(ref => { this.setState({ af: close }); if (!this.state.defaultAddr) this.setDefaultAddr(ref.id); })
+      F.addAddress(rec).then(ref => { this.setState({ af: close, shipAddr: ref.id }); if (!this.state.defaultAddr) this.setDefaultAddr(ref.id); })
         .catch(e => this.afSet('err', F.msg(e)));
       return;
     }
     const id = Date.now();
-    this.setState(s => ({ addresses: s.addresses.concat([Object.assign({ id: id }, rec)]), defaultAddr: s.defaultAddr || id, af: close }));
+    this.setState(s => ({ addresses: s.addresses.concat([Object.assign({ id: id }, rec)]), defaultAddr: s.defaultAddr || id, shipAddr: id, af: close }));
   }
   setDefaultAddr(id) {
     this.setState({ defaultAddr: id, shipAddr: id });
@@ -1884,7 +1900,7 @@ class Component extends DCLogic {
     const d0 = new Date(); const no = 'VQ-' + String(d0.getFullYear()).slice(2) + String(d0.getMonth() + 1).padStart(2, '0') + String(d0.getDate()).padStart(2, '0') + '-' + String(Date.now()).slice(-4);
     // PayPay: replace with the payment URL returned by the PayPay API (Create a QR Code / Web Payment)
     const addr = s.addresses.find(a => a.id === (s.shipAddr || s.defaultAddr)) || s.addresses[0];
-    if (!addr) { this.setState({ my: 'addr', af: Object.assign({}, s.af, { open: true }) }); return this.go('mypage'); }
+    if (!addr) { this.setState({ af: Object.assign({}, s.af, { open: true, err: '配送先の住所を入力して保存してください。' }) }); return window.scrollTo(0, 0); }
     const rec = { no: no, date: jpDate(), pay: s.pay, payStatus: 'unpaid', shipStatus: 'pending', total: total, subtotal: sub, shippingFee: c.ship,
       couponCode: c.couponDiscount ? c.coupon.code : '', couponDiscount: c.couponDiscount, pointsUsed: c.pointsUsed, pointsEarn: c.earn,
       note: String(s.orderNote || '').trim().slice(0, 500),
@@ -2164,7 +2180,8 @@ class Component extends DCLogic {
       afOpen: () => this.afSet('open', true), afCancel: () => this.setState({ af: { open: false, name: '', zip: '', addr: '', tel: '', err: '' } }),
       afSave: () => this.saveAddress(),
       coNoAddr: s.addresses.length === 0,
-      coAddAddr: () => { this.setState({ my: 'addr', af: Object.assign({}, s.af, { open: true }) }); this.go('mypage'); },
+      coAddAddr: () => this.afSet('open', true),
+      coFormClosed: !s.af.open,
       showDemo: !isProd(),
       pfName: pf.name, pfEmail: pf.email, pfTel: pf.tel, pfMail: !!pf.mail,
       setPfName: e => this.pf('name', e.target.value), setPfEmail: e => this.pf('email', e.target.value),

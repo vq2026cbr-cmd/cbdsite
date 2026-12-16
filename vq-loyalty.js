@@ -2,7 +2,7 @@
 // ポイント：商品代金（クーポン・ポイント利用後、送料除く）100円につき1pt／ログイン1回につき1pt（24時間に1回まで）
 //          各ポイントは付与日から6ヶ月で失効。1pt＝1円で次回以降のお買い物に利用可。期限の近いポイントから先に使う。
 //          購入ポイントは「発送」時に付与。キャンセル時は利用ポイントを戻し、返金時は付与ポイントも取り消す。
-// クーポン：対象商品（targets）を指定すると、その商品の代金だけに割引をかける。type 'free' は対象商品を value 本無料。
+// クーポン：対象商品（targets）を指定すると、その商品の代金だけに割引をかける。type 'free' は対象商品を value 本無料＋送料無料。
 // クーポン：有効期限（その日の23:59まで）・停止・1会員1回までを判定。割引は商品代金に対して（送料には効かない）。
 // 保存先：Firebase にログイン中は Firestore（pointAccounts / coupons、vq-firebase.js 経由）、それ以外（デモ）はブラウザ内。
 (function () {
@@ -232,7 +232,7 @@
     list: function () { return live() ? lv.couponList : loadCps(); },
     label: function (c) {
       var t = (Array.isArray(c.targetNames) && c.targetNames.length ? c.targetNames.join('・') : targetsOf(c).length ? '対象商品' : '');
-      if (c.type === 'free') return (t || '対象商品') + ' ' + c.value + '本無料';
+      if (c.type === 'free') return (t || '対象商品') + ' ' + c.value + '本無料・送料無料';
       return (t ? t + ' ' : '') + (c.type === 'pct' ? c.value + '%OFF' : '¥' + Number(c.value).toLocaleString('ja-JP') + ' OFF');
     },
     targets: targetsOf,
@@ -300,7 +300,10 @@
     var maxPts = Math.max(0, Math.min(have || 0, sub - cd));
     var pts = Math.max(0, Math.min(maxPts, Math.floor(Number(wantPts) || 0)));
     var goods = sub - cd - pts;
-    return { sub: sub, couponDiscount: cd, maxPts: maxPts, pointsUsed: pts, ship: ship, total: goods + ship, earn: Points.earnFor(goods) };
+    // 「◯本無料」クーポンのときだけ送料も無料
+    var freeShip = !!(coupon && coupon.ok && coupon.coupon && coupon.coupon.type === 'free');
+    if (freeShip) ship = 0;
+    return { sub: sub, couponDiscount: cd, maxPts: maxPts, pointsUsed: pts, ship: ship, freeShip: freeShip, total: goods + ship, earn: Points.earnFor(goods) };
   }
 
   // 注文ステータスが変わったときの処理（vq-orders.js から呼ばれる）
