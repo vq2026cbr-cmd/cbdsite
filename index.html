@@ -594,7 +594,7 @@
             <label for="co-coupon" style="display: block; font-size: 13px; color: #cfcfcc; margin-bottom: 10px">クーポンコード</label>
             <sc-if value="{{ cpNone }}" hint-placeholder-val="{{ true }}">
               <div style="display: flex; gap: 10px; flex-wrap: wrap">
-                <input id="co-coupon" type="text" value="{{ cpInput }}" onChange="{{ setCpInput }}" placeholder="例：WELCOME1000" autocomplete="off" style="flex: 1 1 220px; min-width: 0; height: 50px; box-sizing: border-box; background: #151515; border: 1px solid #3a3a3a; color: #f2f2f0; padding: 0 18px; font-family: Jost, 'Noto Sans JP', sans-serif; font-size: 15px; letter-spacing: 0.08em; text-transform: uppercase" style-focus="border-color:#e6e6e3;outline:none" />
+                <input id="co-coupon" type="text" value="{{ cpInput }}" onChange="{{ setCpInput }}" placeholder="例：WELCOME1000" autocomplete="off" autocapitalize="characters" autocorrect="off" spellcheck="false" enterkeyhint="done" style="flex: 1 1 220px; min-width: 0; height: 50px; box-sizing: border-box; background: #151515; border: 1px solid #3a3a3a; color: #f2f2f0; padding: 0 18px; font-family: Jost, 'Noto Sans JP', sans-serif; font-size: 15px; letter-spacing: 0.08em; text-transform: uppercase" style-focus="border-color:#e6e6e3;outline:none" />
                 <button type="button" onClick="{{ applyCoupon }}" style="border: 1px solid #e6e6e3; background: transparent; color: #f2f2f0; height: 50px; padding: 0 26px; border-radius: 999px; font-family: inherit; font-size: 14px; cursor: pointer" style-hover="background:#ececea;color:#0b0b0b">適用する</button>
               </div>
             </sc-if>
@@ -1636,7 +1636,7 @@ class Component extends DCLogic {
       ptHist: hist.map(h => ({ date: h.date, note: h.note, amount: sign(h.amount) + 'pt', fg: h.amount > 0 ? '#f2f2f0' : '#9a9a97',
         sub: [h.orderNo ? '注文 ' + h.orderNo : '', h.until ? '有効期限 ' + h.until : ''].filter(Boolean).join('　') })),
       ptNoHist: !!L && hist.length === 0,
-      cpNone: !ok, cpApplied: !!ok, cpInput: s.cpInput, setCpInput: e => this.setState({ cpInput: e.target.value.toUpperCase(), cpErr: '' }),
+      cpNone: !ok, cpApplied: !!ok, cpInput: s.cpInput, setCpInput: e => this.setState({ cpInput: e.target.value, cpErr: '' }),
       applyCoupon: () => this.applyCoupon(), removeCoupon: () => this.setState({ cpCode: '', cpErr: '' }),
       cpCode: ok ? c.coupon.code : '', cpLabel: ok ? c.coupon.label : '', cpUntil: ok ? c.coupon.until : '', cpDisc: YEN(c.couponDiscount), hasCpDisc: c.couponDiscount > 0,
       cpErr: s.cpErr || (c.coupon && !c.coupon.ok ? c.coupon.error : ''), hasCpErr: !!(s.cpErr || (c.coupon && !c.coupon.ok)),
@@ -1647,7 +1647,7 @@ class Component extends DCLogic {
   }
   applyCoupon() {
     const L = this.loy(), s = this.state; if (!L || s.cpBusy) return;
-    const code = String(s.cpInput || '').trim().toUpperCase(), mid = s.user ? s.user.id : '';
+    const code = L.coupons.norm ? L.coupons.norm(s.cpInput) : String(s.cpInput || '').trim().toUpperCase(), mid = s.user ? s.user.id : '';
     if (!code) return this.setState({ cpErr: 'クーポンコードを入力してください。' });
     this.setState({ cpBusy: true, cpErr: '' });
     L.coupons.load(code, mid).then(() => {

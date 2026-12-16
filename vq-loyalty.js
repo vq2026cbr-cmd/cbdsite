@@ -208,7 +208,11 @@
   function loadCps() { var v = get(CP_KEY); if (Array.isArray(v)) return v; put(CP_KEY, SEED_COUPONS); return SEED_COUPONS.slice(); }
   function saveCps(l) { put(CP_KEY, l); emit(); }
   function endOf(until) { if (!until) return Infinity; var p = String(until).split(/[-\/]/).map(Number); return new Date(p[0], p[1] - 1, p[2], 23, 59, 59, 999).getTime(); }
-  function norm(code) { return String(code || '').trim().toUpperCase(); }
+  // 全角英数字・全角や長音のハイフン・空白も受け付ける（例：ｉｇｄｒ－３ｚａｔａ → IGDR-3ZATA）
+  function norm(code) {
+    var s = String(code || ''); try { s = s.normalize('NFKC'); } catch (e) {}
+    return s.replace(/[\u2010-\u2015\u2212\u30fc\uff70]/g, '-').replace(/\s+/g, '').toUpperCase();
+  }
   // 対象商品（targets：商品IDの配列。空なら全商品）
   function targetsOf(c) { return Array.isArray(c.targets) ? c.targets.filter(Boolean) : []; }
   function hits(c, lines) { var t = targetsOf(c); return (lines || []).filter(function (l) { return !t.length || t.indexOf(l.id) >= 0; }); }
@@ -236,6 +240,7 @@
       return (t ? t + ' ' : '') + (c.type === 'pct' ? c.value + '%OFF' : '¥' + Number(c.value).toLocaleString('ja-JP') + ' OFF');
     },
     targets: targetsOf,
+    norm: norm,
     untilLabel: function (c) { return c.until ? String(c.until).replace(/-/g, '/') + ' まで' : '期限なし'; },
     status: function (c) { if (!c.active) return 'stopped'; if (endOf(c.until) < Date.now()) return 'expired'; return 'active'; },
     // 発行。エラー文（成功なら ''）を Promise で返す
