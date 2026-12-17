@@ -1,3 +1,4 @@
+<script>window.VQ_PROD = true;</script>
 <!DOCTYPE html>
 <html>
 <head>
@@ -180,6 +181,12 @@
                   <span style="display: flex; flex-direction: column; gap: 4px; align-items: flex-start"><span style="background: {{ o.stBg }}; color: {{ o.stFg }}; padding: 4px 9px; font-size: 10.5px; border-radius: 2px; white-space: nowrap">{{ o.status }}</span><span style="font-family: 'Roboto Mono', monospace; font-size: 10px; color: #9ca3af">{{ o.sub }}</span></span>
                   <span style="display: flex; gap: 6px; flex-wrap: wrap; align-items: center"><sc-if value="{{ o.canPrint }}" hint-placeholder-val="{{ false }}"><button type="button" onClick="{{ o.print }}" title="領収書兼納品書を印刷" style="border: 1px solid #d3d6db; background: #ffffff; color: #4b5563; padding: 6px 8px; font-size: 11px; border-radius: 3px; cursor: pointer; white-space: nowrap" style-hover="border-color:#1a6b3c;color:#1a6b3c">納品書</button></sc-if><sc-if value="{{ o.canAct }}" hint-placeholder-val="{{ true }}"><button type="button" onClick="{{ o.advance }}" style="border: 1px solid #d3d6db; background: #ffffff; color: #16181c; padding: 6px 10px; font-size: 11px; border-radius: 3px; cursor: pointer; white-space: nowrap" style-hover="border-color:#1a6b3c;color:#1a6b3c">{{ o.action }}</button></sc-if><sc-if value="{{ o.canCancel }}" hint-placeholder-val="{{ false }}"><button type="button" onClick="{{ o.cancel }}" style="border: none; background: transparent; color: #9ca3af; padding: 6px 4px; font-size: 11px; cursor: pointer; text-decoration: underline" style-hover="color:#a32222">取消</button></sc-if><sc-if value="{{ o.canRefund }}" hint-placeholder-val="{{ false }}"><button type="button" onClick="{{ o.openRefund }}" style="border: none; background: transparent; color: #9ca3af; padding: 6px 4px; font-size: 11px; cursor: pointer; text-decoration: underline; white-space: nowrap" style-hover="color:#a32222">返品・返金</button></sc-if></span>
                 </div>
+                <sc-if value="{{ o.hasAddr }}" hint-placeholder-val="{{ true }}">
+                  <div style="display: flex; gap: 10px; align-items: flex-start; margin: -4px 16px 12px; font-size: 11.5px; line-height: 1.7; color: #4b5563">
+                    <span style="flex: none; font-weight: 700; color: #6b7280">配送先</span>
+                    <span style="min-width: 0; overflow-wrap: anywhere">{{ o.addr }}</span>
+                  </div>
+                </sc-if>
                 <sc-if value="{{ o.hasNote }}" hint-placeholder-val="{{ false }}">
                   <div style="display: flex; gap: 10px; align-items: flex-start; margin: 0 16px 12px; padding: 10px 12px; background: #fff9e8; border: 1px solid #ecd9a0; border-radius: 3px; font-size: 12px; line-height: 1.7; color: #4a3f17">
                     <span style="flex: none; font-weight: 700; color: #6b5a25">備考</span>
@@ -872,16 +879,18 @@ class Component extends DCLogic {
       return { name: l.name || (p ? p.name : f ? f[0] : '商品（' + l.id + '）'), sku: l.sku || (p ? p.sku : f ? f[1] : ''), qty: l.qty,
         price: price, amount: price * l.qty, saved: saved }; });
   }
+  // 領収金額＝お客様のお支払い額（クーポン・ポイント利用後、送料込み）。0円の注文も 0円のまま扱う
   orderMoney(o) {
-    const lines = this.orderLines(o), total = Number(o.total) || 0;
+    const lines = this.orderLines(o), disc = (Number(o.couponDiscount) || 0) + (Number(o.pointsUsed) || 0);
+    const hasTotal = o.total != null && o.total !== '' && !isNaN(Number(o.total)), total = hasTotal ? Number(o.total) : 0;
     const allSaved = lines.length > 0 && lines.every(l => l.saved);
     const st = this.state.storeSettings || {}, th = st.freeShippingThreshold != null ? st.freeShippingThreshold : 8000, fr = st.shippingFee != null ? st.shippingFee : 550;
     const listed = lines.reduce((n, l) => n + l.amount, 0);
     let fee;
     if (o.shippingFee != null) fee = Number(o.shippingFee);
-    else if (allSaved) fee = Math.max(0, total - listed);
+    else if (allSaved) fee = Math.max(0, total - listed + disc);
     else fee = total >= th ? 0 : Math.min(fr, total);
-    const target = Math.max(0, total - fee);
+    const target = Math.max(0, total - fee + disc);
     if (!allSaved && lines.length && listed !== target) {
       let acc = 0;
       lines.forEach((l, i) => {
@@ -890,7 +899,13 @@ class Component extends DCLogic {
       });
     }
     const sub = lines.reduce((n, l) => n + l.amount, 0);
-    return { lines: lines, sub: sub, fee: fee, total: total || sub + fee };
+    return { lines: lines, sub: sub, fee: fee, disc: disc, total: hasTotal ? total : Math.max(0, sub - disc) + fee };
+  }
+  addrText(o) {
+    const sp = this.shipParts(o), zip = String(sp.zip || '').replace(/^〒/, '');
+    const place = [zip ? '〒' + zip : '', sp.addr || ''].filter(Boolean).join(' ');
+    if (!place) return '';
+    return place + (sp.name ? '　' + sp.name + ' 様' : '') + (sp.tel ? '　TEL ' + sp.tel : '');
   }
   shipParts(o) {
     if (o.ship) return o.ship;
@@ -1315,6 +1330,7 @@ class Component extends DCLogic {
         openRefund: () => this.setState({ refundFor: s.refundFor === o.no ? null : o.no, shipFor: null, rf: { amount: String(o.total || 0), reason: '', restock: true } }),
         refundOpen: s.refundFor === o.no,
         canPrint: o.payStatus === 'paid' || o.payStatus === 'refunded', print: () => this.printReceipts([o]),
+        addr: this.addrText(o), hasAddr: !!this.addrText(o),
         shipOpen: s.shipFor === o.no, shipTo: o.shipTo ? '配送先：' + o.shipTo : '',
         hasNote: !!String(o.note || '').trim(), note: String(o.note || '').trim() })),
       prepCount: s.orders.filter(o => o.payStatus === 'paid' && (o.shipStatus === 'preparing' || o.shipStatus === 'pending')).length,
