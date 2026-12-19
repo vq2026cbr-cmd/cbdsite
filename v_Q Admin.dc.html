@@ -214,7 +214,7 @@
                   <span data-l="点数" style="font-family: 'Roboto Mono', monospace; text-align: right">{{ o.qty }}</span>
                   <span data-l="金額" style="font-family: 'Roboto Mono', monospace; text-align: right">¥{{ o.total }}<sc-if value="{{ o.hasDisc }}" hint-placeholder-val="{{ false }}"><span style="display: block; font-size: 10px; color: #9ca3af">{{ o.discNote }}</span></sc-if></span>
                   <span data-l="ステータス" style="display: flex; flex-direction: column; gap: 4px; align-items: flex-start"><span style="background: {{ o.stBg }}; color: {{ o.stFg }}; padding: 4px 9px; font-size: 10.5px; border-radius: 2px; white-space: nowrap">{{ o.status }}</span><span style="font-family: 'Roboto Mono', monospace; font-size: 10px; color: #9ca3af">{{ o.sub }}</span></span>
-                  <span data-l="" class="vqa-full" style="display: flex; gap: 6px; flex-wrap: wrap; align-items: center"><sc-if value="{{ o.canPrint }}" hint-placeholder-val="{{ false }}"><button type="button" onClick="{{ o.print }}" title="領収書兼納品書を印刷" style="border: 1px solid #d3d6db; background: #ffffff; color: #4b5563; padding: 6px 8px; font-size: 11px; border-radius: 3px; cursor: pointer; white-space: nowrap" style-hover="border-color:#1a6b3c;color:#1a6b3c">納品書</button></sc-if><sc-if value="{{ o.canAct }}" hint-placeholder-val="{{ true }}"><button type="button" onClick="{{ o.advance }}" style="border: 1px solid #d3d6db; background: #ffffff; color: #16181c; padding: 6px 10px; font-size: 11px; border-radius: 3px; cursor: pointer; white-space: nowrap" style-hover="border-color:#1a6b3c;color:#1a6b3c">{{ o.action }}</button></sc-if><sc-if value="{{ o.canCancel }}" hint-placeholder-val="{{ false }}"><button type="button" onClick="{{ o.cancel }}" style="border: none; background: transparent; color: #9ca3af; padding: 6px 4px; font-size: 11px; cursor: pointer; text-decoration: underline" style-hover="color:#a32222">取消</button></sc-if><sc-if value="{{ o.canRefund }}" hint-placeholder-val="{{ false }}"><button type="button" onClick="{{ o.openRefund }}" style="border: none; background: transparent; color: #9ca3af; padding: 6px 4px; font-size: 11px; cursor: pointer; text-decoration: underline; white-space: nowrap" style-hover="color:#a32222">返品・返金</button></sc-if></span>
+                  <span data-l="" class="vqa-full" style="display: flex; gap: 6px; flex-wrap: wrap; align-items: center"><sc-if value="{{ o.canPrint }}" hint-placeholder-val="{{ false }}"><button type="button" onClick="{{ o.print }}" title="領収書兼納品書を印刷" style="border: 1px solid #d3d6db; background: #ffffff; color: #4b5563; padding: 6px 8px; font-size: 11px; border-radius: 3px; cursor: pointer; white-space: nowrap" style-hover="border-color:#1a6b3c;color:#1a6b3c">納品書</button></sc-if><sc-if value="{{ o.canAct }}" hint-placeholder-val="{{ true }}"><button type="button" onClick="{{ o.advance }}" style="border: 1px solid #d3d6db; background: #ffffff; color: #16181c; padding: 6px 10px; font-size: 11px; border-radius: 3px; cursor: pointer; white-space: nowrap" style-hover="border-color:#1a6b3c;color:#1a6b3c">{{ o.action }}</button></sc-if><sc-if value="{{ o.canCancel }}" hint-placeholder-val="{{ false }}"><button type="button" onClick="{{ o.cancel }}" style="border: none; background: transparent; color: #9ca3af; padding: 6px 4px; font-size: 11px; cursor: pointer; text-decoration: underline" style-hover="color:#a32222">取消</button></sc-if><sc-if value="{{ o.canEditShip }}" hint-placeholder-val="{{ false }}"><button type="button" onClick="{{ o.openShipEdit }}" style="border: none; background: transparent; color: #4b5563; padding: 6px 4px; font-size: 11px; cursor: pointer; text-decoration: underline; white-space: nowrap" style-hover="color:#1a6b3c">{{ o.shipEditLabel }}</button></sc-if><sc-if value="{{ o.canRefund }}" hint-placeholder-val="{{ false }}"><button type="button" onClick="{{ o.openRefund }}" style="border: none; background: transparent; color: #9ca3af; padding: 6px 4px; font-size: 11px; cursor: pointer; text-decoration: underline; white-space: nowrap" style-hover="color:#a32222">返品・返金</button></sc-if></span>
                 </div>
                 <sc-if value="{{ o.hasAddr }}" hint-placeholder-val="{{ true }}">
                   <div style="display: flex; gap: 10px; align-items: flex-start; margin: -4px 16px 12px; font-size: 11.5px; line-height: 1.7; color: #4b5563">
@@ -242,6 +242,29 @@
                     <button type="button" onClick="{{ confirmRefund }}" style="border: none; background: #a32222; color: #ffffff; padding: 9px 16px; font-size: 12px; font-weight: 700; border-radius: 3px; cursor: pointer">返品・返金を確定</button>
                     <button type="button" onClick="{{ closeRefund }}" style="border: none; background: transparent; color: #6b7280; padding: 9px 6px; font-size: 12px; cursor: pointer; text-decoration: underline">閉じる</button>
                     <span style="font-size: 11px; color: #6b7280">確定すると支払い状況が「返金済み」になり、売上から返金額が差し引かれます。</span>
+                  </div>
+                </sc-if>
+                <sc-if value="{{ o.shipEditOpen }}" hint-placeholder-val="{{ false }}">
+                  <div style="display: flex; flex-wrap: wrap; gap: 10px; align-items: flex-end; padding: 12px 16px 16px; background: #f3f6f9; border-top: 1px dashed #c9d3de">
+                    <span style="flex-basis: 100%; font-size: 12px; font-weight: 700; color: #16181c">発送情報を編集</span>
+                    <label style="display: block">
+                      <span style="display: block; font-size: 11px; font-weight: 500; color: #4b5563; margin-bottom: 6px">運送会社（必須）</span>
+                      <input type="text" list="vqa-carriers-e" value="{{ seCarrier }}" onChange="{{ setSeCarrier }}" placeholder="例：佐川急便" style="width: 160px; box-sizing: border-box; border: 1px solid #d3d6db; border-radius: 3px; padding: 8px 10px; font-size: 12px" />
+                      <datalist id="vqa-carriers-e"><option value="ヤマト運輸"></option><option value="佐川急便"></option><option value="日本郵便"></option><option value="西濃運輸"></option><option value="福山通運"></option></datalist>
+                    </label>
+                    <label style="display: block">
+                      <span style="display: block; font-size: 11px; font-weight: 500; color: #4b5563; margin-bottom: 6px">追跡番号（必須）</span>
+                      <input type="text" value="{{ seTrack }}" onChange="{{ setSeTrack }}" placeholder="伝票に書かれた番号" style="width: 200px; box-sizing: border-box; border: 1px solid #d3d6db; border-radius: 3px; padding: 8px 10px; font-size: 12px; font-family: 'Roboto Mono', monospace" />
+                    </label>
+                    <label style="display: block">
+                      <span style="display: block; font-size: 11px; font-weight: 500; color: #4b5563; margin-bottom: 6px">発送日</span>
+                      <input type="text" value="{{ seDate }}" onChange="{{ setSeDate }}" placeholder="2026年12月19日" style="width: 150px; box-sizing: border-box; border: 1px solid #d3d6db; border-radius: 3px; padding: 8px 10px; font-size: 12px" />
+                    </label>
+                    <label style="display: flex; gap: 6px; align-items: center; font-size: 12px; color: #4b5563; padding-bottom: 8px"><input type="checkbox" checked="{{ seResend }}" onChange="{{ setSeResend }}" />お客様に発送通知メールを送り直す</label>
+                    <button type="button" onClick="{{ saveShipEdit }}" style="border: none; background: #16181c; color: #ffffff; padding: 9px 16px; font-size: 12px; font-weight: 700; border-radius: 3px; cursor: pointer" style-hover="background:#1a6b3c">保存</button>
+                    <button type="button" onClick="{{ closeShipEdit }}" style="border: none; background: transparent; color: #6b7280; padding: 9px 6px; font-size: 12px; cursor: pointer; text-decoration: underline">閉じる</button>
+                    <sc-if value="{{ hasSeErr }}" hint-placeholder-val="{{ false }}"><span style="flex-basis: 100%; font-size: 12px; color: #a32222">{{ seErr }}</span></sc-if>
+                    <span style="flex-basis: 100%; font-size: 11px; color: #6b7280">変更はお客様のマイページの注文履歴にすぐ反映されます。メールは「送り直す」にチェックを入れたときだけ送ります。</span>
                   </div>
                 </sc-if>
                 <sc-if value="{{ o.shipOpen }}" hint-placeholder-val="{{ false }}">
@@ -865,7 +888,7 @@ const safeImg = u => { if (!u || !/^data:/.test(u)) return u; if (__blobCache[u]
     return (__blobCache[u] = URL.createObjectURL(new Blob([a], { type: m[1] || 'image/jpeg' }))); } catch (e) { return u; } };
 class Component extends DCLogic {
   state = { auth: false, email: '', pw: '', err: '', page: 'dash', orderFilter: 'ALL',
-    orders: [], shipFor: null, shipCarrier: '', shipTrack: '', shipErr: '',
+    orders: [], shipFor: null, shipCarrier: '', shipTrack: '', shipErr: '', shipEdit: null, se: { carrier: '', track: '', date: '', resend: false, err: '' },
     mail: { enabled: false, serviceId: 'service_x3zi1c8', templateId: 'template_s1op5rw', publicKey: 'Nx-xtwcYU3kD_5Asi', contactTemplateId: 'template_50xdkqg' }, mailMsg: '', mailOk: true, mailBusy: false,
     shipCfg: Object.assign({}, SHIP_DEFAULT), shipSaved: false, b2Msg: '', b2Ok: true,
     refundFor: null, rf: { amount: '', reason: '', restock: true },
@@ -1283,7 +1306,7 @@ class Component extends DCLogic {
   advance(o) {
     const st = stOf(o), today = VQO().today();
     if (st === '入金待ち') this.patch(o.no, { payStatus: 'paid', paidAt: today, paidAmount: o.total, shipStatus: 'preparing' });
-    else if (st === '発送準備中') this.setState({ shipFor: this.state.shipFor === o.no ? null : o.no, shipCarrier: '', shipTrack: '', shipErr: '' });
+    else if (st === '発送準備中') this.setState({ shipFor: this.state.shipFor === o.no ? null : o.no, shipEdit: null, refundFor: null, shipCarrier: '', shipTrack: '', shipErr: '' });
     else if (st === '発送済み') this.patch(o.no, { shipStatus: 'delivered', deliveredAt: today });
   }
   // 手入力の発送（運送会社・追跡番号とも必須）。一括発送（B2クラウドのCSV取込）は importTracking でヤマト運輸として登録する
@@ -1297,6 +1320,26 @@ class Component extends DCLogic {
     this.setState({ shipFor: null, shipCarrier: '', shipTrack: '', shipErr: '' });
     if (res && res.error) return this.setState({ b2Msg: o.no + ' を発送済みにできませんでした。', b2Ok: false });
     this.sendShipMails([Object.assign({}, o, patch)], o.no + ' を発送済みにしました（' + carrier + ' ' + track + '）。');
+  }
+  // 発送済み・配達完了の注文の発送情報（運送会社・追跡番号・発送日）を直す
+  openShipEdit(o) {
+    if (this.state.shipEdit === o.no) return this.setState({ shipEdit: null });
+    this.setState({ shipEdit: o.no, shipFor: null, refundFor: null, se: { carrier: o.carrier || '', track: o.trackNo || '', date: o.shippedAt || '', resend: false, err: '' } });
+  }
+  seSet(k, v) { this.setState(s => ({ se: Object.assign({}, s.se, { [k]: v, err: '' }) })); }
+  saveShipEdit() {
+    const s = this.state, e = s.se, carrier = e.carrier.trim(), track = e.track.trim(), date = e.date.trim();
+    if (!carrier || !track) return this.seSet('err', !carrier && !track ? '運送会社と追跡番号を入力してください。' : !carrier ? '運送会社を入力してください。' : '追跡番号を入力してください。');
+    const o = s.orders.find(x => x.no === s.shipEdit); if (!o) return this.setState({ shipEdit: null });
+    const patch = { carrier: carrier, trackNo: track }; if (date) patch.shippedAt = date;
+    const changed = patch.carrier !== (o.carrier || '') || patch.trackNo !== (o.trackNo || '') || (date && date !== (o.shippedAt || ''));
+    if (!changed && !e.resend) return this.setState({ shipEdit: null });
+    const res = changed ? this.patch(o.no, patch) : null;
+    if (res && res.error) return this.seSet('err', '保存できませんでした（' + res.error + '）。');
+    this.setState({ shipEdit: null });
+    const head = changed ? o.no + ' の発送情報を更新しました（' + carrier + ' ' + track + '）。' : '';
+    if (e.resend) this.sendShipMails([Object.assign({}, o, patch)], head);
+    else this.setState({ b2Msg: head, b2Ok: true });
   }
   // 発送通知メールをまとめて送る（設定がオフ・未設定なら送らない）
   sendShipMails(list, head) {
@@ -1421,7 +1464,9 @@ class Component extends DCLogic {
         canAct: !!FLOW[o.status], action: s.shipFor === o.no ? '閉じる' : (FLOW[o.status] || '—'), advance: () => this.advance(o),
         canCancel: o.status === '入金待ち', cancel: () => this.patch(o.no, { payStatus: 'cancelled' }),
         canRefund: o.status === '発送準備中' || o.status === '発送済み' || o.status === '配達完了',
-        openRefund: () => this.setState({ refundFor: s.refundFor === o.no ? null : o.no, shipFor: null, rf: { amount: String(o.total || 0), reason: '', restock: true } }),
+        canEditShip: o.status === '発送済み' || o.status === '配達完了', shipEditLabel: s.shipEdit === o.no ? '編集を閉じる' : '発送情報を編集',
+        openShipEdit: () => this.openShipEdit(o), shipEditOpen: s.shipEdit === o.no,
+        openRefund: () => this.setState({ refundFor: s.refundFor === o.no ? null : o.no, shipFor: null, shipEdit: null, rf: { amount: String(o.total || 0), reason: '', restock: true } }),
         refundOpen: s.refundFor === o.no,
         canPrint: o.payStatus === 'paid' || o.payStatus === 'refunded', print: () => this.printReceipts([o]),
         addr: this.addrText(o), hasAddr: !!this.addrText(o),
@@ -1505,6 +1550,9 @@ class Component extends DCLogic {
       cfMsg: s.cf.msg, cfHasMsg: !!s.cf.msg, cfMsgFg: s.cf.ok ? '#1a6b3c' : '#a32222',
       shipCarrier: s.shipCarrier, shipTrack: s.shipTrack,
       setShipCarrier: e => this.setState({ shipCarrier: e.target.value, shipErr: '' }), hasShipErr: !!s.shipErr, shipErr: s.shipErr,
+      seCarrier: s.se.carrier, seTrack: s.se.track, seDate: s.se.date, seResend: !!s.se.resend, hasSeErr: !!s.se.err, seErr: s.se.err,
+      setSeCarrier: e => this.seSet('carrier', e.target.value), setSeTrack: e => this.seSet('track', e.target.value), setSeDate: e => this.seSet('date', e.target.value),
+      setSeResend: e => this.seSet('resend', e.target.checked), saveShipEdit: () => this.saveShipEdit(), closeShipEdit: () => this.setState({ shipEdit: null }),
       setShipTrack: e => this.setState({ shipTrack: e.target.value }),
       confirmShip: () => this.confirmShip(), closeShip: () => this.setState({ shipFor: null }),
       resetOrders: () => { if (window.VQLoyalty) window.VQLoyalty.reset(); if (VQO()) this.setState({ orders: VQO().reset(), shipFor: null }); },
