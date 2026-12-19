@@ -99,6 +99,20 @@
   }
   @media (max-width: 720px) {
     .vq-head a.vq-link { display: none !important; }
+    /* スマホ表示（2026-12-19）：横並びを縦積みに、余白を詰める */
+    .vq-hero { height: 780px; }
+    .vq-obj, .vq-refl { height: 31%; bottom: 430px; }
+    .vq-floor { bottom: 395px; }
+    .vq-copy { bottom: 56px; }
+    [style*="minmax(360px, 1fr)"], [style*="minmax(320px, 1fr)"], [style*="minmax(300px, 1fr)"] { grid-template-columns: minmax(0, 1fr) !important; gap: 28px !important; }
+    [style*="220px) minmax(0, 1fr); gap: 20px"], [style*="220px) minmax(0px, 1fr); gap: 20px"] { grid-template-columns: minmax(0, 1fr) !important; gap: 4px !important; padding: 14px 0 !important; }
+    [style*="position: sticky; top: 100px"] { position: static !important; }
+    [style*="padding: 28px 32px 0"] { padding: 20px 20px 0 !important; }
+    [style*="padding: 120px 32px"] { padding: 56px 20px !important; }
+    .vq-my-grid { grid-template-columns: minmax(0, 1fr) !important; gap: 22px !important; }
+    .vq-my-tabs { flex-direction: row !important; overflow-x: auto; -webkit-overflow-scrolling: touch; scrollbar-width: none; }
+    .vq-my-tabs::-webkit-scrollbar { display: none; }
+    .vq-my-tabs button { flex: none; white-space: nowrap; border-bottom: none !important; border-right: 1px solid #2a2a2a !important; padding: 13px 16px !important; border-radius: 0 !important; }
   }
   @media (prefers-reduced-motion: reduce) {
     .vq-ticker-track, .vq-band-track, .vq-kb, .vq-slash path, .vq-enter, .vq-head::after { animation: none !important; }
@@ -937,8 +951,8 @@
         <div style="margin-left: auto; font-family: Jost, 'Noto Sans JP', sans-serif; font-weight: 500; font-size: 11px; letter-spacing: 0.04em; color: #9a9a97">MEMBER ID {{ userId }}</div>
       </div>
 
-      <div style="display: grid; grid-template-columns: minmax(0, 220px) minmax(0, 1fr); gap: 34px; align-items: start">
-        <div style="display: flex; flex-direction: column; border: 1px solid #2a2a2a; background: #151515">
+      <div class="vq-my-grid" style="display: grid; grid-template-columns: minmax(0, 220px) minmax(0, 1fr); gap: 34px; align-items: start">
+        <div class="vq-my-tabs" style="display: flex; flex-direction: column; border: 1px solid #2a2a2a; background: #151515">
           <sc-for list="{{ myTabs }}" as="t" hint-placeholder-count="8">
             <button type="button" onClick="{{ t.select }}" style="border-radius: 0; border: none; border-bottom: 1px solid #2a2a2a; background: {{ t.bg }}; color: {{ t.fg }}; padding: 15px 16px; text-align: left; font-size: 13px; letter-spacing: 0.06em; cursor: pointer">{{ t.label }}</button>
           </sc-for>
@@ -1285,8 +1299,8 @@ const homeItems = () => PRODUCTS.slice().sort((a, b) => (a.sort ?? 999) - (b.sor
 // トップ（最初のスライド）用の切り抜き画像。2026-11-22 撮影の新デザイン写真から切り抜き（2026-12-12）
 const HERO_CUTS = { VANQUISH: 'assets/vq-s/vanquish-cut2.png', RISE: 'assets/vq-s/rise-cut2.png', DRIFT: 'assets/vq-s/drift-cut2.png', AURORA: 'assets/vq-s/aurora-cut2.png' };
 const homeSlides = () => { const list = homeItems().slice(0, 6).map(p => { const sl = SLIDES.find(x => x.key === p.lineupKey);
-    // トップのスライドは切り抜き画像（HERO_CUTS）を優先。無い商品だけ商品写真を使う
-    const obj = HERO_CUTS[p.lineupKey] || p.img || '';
+    // トップのスライド：管理画面で登録した「トップ画像」→ 既存4商品の切り抜き画像（HERO_CUTS）→ 商品画像 の順に使う
+    const obj = p.heroImg || HERO_CUTS[p.lineupKey] || p.img || '';
     return { key: shortName(p), pid: p.id, name: p.name, h1: sl ? sl.h1 : shortName(p), h2: sl ? sl.h2 : (subName(p) || 'v_Q.'), jp: firstLine(p.body) || (sl ? sl.jp : ''), price: p.preview ? 0 : p.price, was: p.was, off: saleTag(p), obj: obj, soon: obj ? '' : 'IMAGE COMING SOON', shadow: false, base: sl ? sl.base : '#0d0d0c' }; });
   return list.length ? list : [{ key: 'v_Q', pid: '', name: 'v_Q', h1: 'COMING', h2: 'SOON.', jp: '新しい v_Q を準備しています。', obj: '', soon: '', base: '#0d0d0c' }]; };
 const lineupImg = key => { const p = MASTER.find(x => x.lineupKey === key && !x.hidden && x.fireImg); return p ? p.img : ''; };
@@ -1470,6 +1484,9 @@ const syncProducts = list => {
     if (fimg && /^(https?:|data:|blob:|\.?\/?assets\/)/.test(fimg)) {
       if (fimg !== p.fireImg) { p.fireImg = fimg; const si = safeImg(fimg); p.img = si; p.main = si; p.thumbs = [si].concat(p.origThumbs.filter(u => u !== si)).slice(0, 4); }
     } else if (p.fireImg) { p.fireImg = ''; p.img = p.origImg; p.main = p.origMain; p.thumbs = p.origThumbs.slice(); }
+    // トップの大きな画像（管理画面の「トップ画像」）
+    const himg = typeof d.heroImg === 'string' ? d.heroImg.trim() : '';
+    p.heroImg = himg && /^(https?:|data:|blob:|\.?\/?assets\/)/.test(himg) ? safeImg(himg) : '';
     if (d.name && p.isNew && p.rank === 99) p.name = d.name; if (typeof d.body === 'string' && d.body.trim()) p.body = d.body;
     if (typeof d.specs === 'string' && d.specs.trim()) p.specs = d.specs.split('\n').map(l => l.trim()).filter(Boolean).map(l => { const i = l.search(/[：:]/); return i > 0 ? [l.slice(0, i).trim(), l.slice(i + 1).trim()] : ['', l]; });
     if (typeof d.specs === 'string' && d.specs.trim()) { const mix = (p.specs || []).find(r => r[0] === '配合'); if (mix) p.spec = mix[1]; }

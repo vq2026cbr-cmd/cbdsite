@@ -21,6 +21,39 @@
   a { color: #1a6b3c; text-decoration: none; }
   a:hover { color: #0f4a28; text-decoration: underline; }
   input, select, textarea { font-family: inherit; }
+  /* スマホ表示（2026-12-19） */
+  @media (max-width: 760px) {
+    .vqa-shell { grid-template-columns: minmax(0, 1fr) !important; }
+    .vqa-side { position: static !important; height: auto !important; padding: 0 !important; overflow: visible !important; display: grid !important; grid-template-columns: minmax(0, 1fr) auto; align-items: center; }
+    .vqa-brand { grid-column: 1; grid-row: 1; border-bottom: none !important; padding: 12px 16px !important; }
+    .vqa-ver { display: none; }
+    .vqa-acts { grid-column: 2; grid-row: 1; flex-direction: row !important; align-items: center !important; margin: 0 !important; border-top: none !important; padding: 10px 14px !important; gap: 8px !important; }
+    .vqa-nav { grid-column: 1 / -1; grid-row: 2; display: flex; overflow-x: auto; -webkit-overflow-scrolling: touch; scrollbar-width: none; border-top: 1px solid #262a30; }
+    .vqa-nav::-webkit-scrollbar { display: none; }
+    .vqa-nav button { width: auto !important; flex: none; white-space: nowrap; border-left: none !important; padding: 13px 14px !important; }
+    .vqa-head { padding: 12px 14px !important; flex-wrap: wrap; gap: 4px 12px !important; }
+    .vqa-sub { order: 3; flex-basis: 100%; }
+    .vqa-date { display: none; }
+    .vqa-body { padding: 16px 12px 48px !important; }
+    [style*="margin: 16px 26px 0"] { margin: 12px 12px 0 !important; }
+    [style*="minmax(300px, 1fr)"], [style*="minmax(320px, 1fr)"], [style*="minmax(340px, 1fr)"] { grid-template-columns: minmax(0, 1fr) !important; }
+    [style*="minmax(190px, 1fr)"] { grid-template-columns: repeat(2, minmax(0, 1fr)) !important; gap: 10px !important; }
+    .vqa-tw { min-width: 0 !important; }
+    .vqa-th { display: none !important; }
+    .vqa-tr { grid-template-columns: repeat(2, minmax(0, 1fr)) !important; gap: 12px 14px !important; padding: 14px !important; align-items: start !important; }
+    .vqa-tr > * { text-align: left !important; min-width: 0; }
+    .vqa-tr > [data-l]::before { content: attr(data-l); display: block; font-family: "Zen Kaku Gothic New", sans-serif; font-size: 10px; font-weight: 700; letter-spacing: 0.02em; color: #9ca3af; margin-bottom: 4px; white-space: nowrap; }
+    .vqa-tr > [data-l=""]::before, .vqa-tr > button[data-l]::before { display: none; }
+    .vqa-tr > [style*="display: flex"] { flex-wrap: wrap; }
+    .vqa-tr > [style*="display: flex"]::before { flex-basis: 100%; }
+    .vqa-tr > .vqa-full { grid-column: 1 / -1; }
+    .vqa-tr > .vqa-mhide { display: none !important; }
+    .vqa-tr > button[data-l] { justify-self: start; align-self: end; }
+    .vqa-tr input, .vqa-tr select { font-size: 16px !important; }
+    .vqa-body [style*="display: flex"][style*="border-radius: 4px"] { flex-wrap: wrap; }
+    .vqa-body [style*="230px) minmax(0"][style*="1fr) 92px 62px"] { grid-template-columns: minmax(0, 1fr) 70px 52px !important; gap: 10px !important; }
+    .vqa-body [style*="230px) minmax(0"][style*="1fr) 92px 62px"] > :nth-child(1) { grid-column: 1 / -1; }
+  }
 </style>
 </helmet>
 
@@ -49,28 +82,30 @@
 </sc-if>
 
 <sc-if value="{{ unlocked }}" hint-placeholder-val="{{ false }}">
-<div style="min-height: 100vh; display: grid; grid-template-columns: minmax(0, 218px) minmax(0, 1fr)">
-  <div style="background: #16181c; color: #d7dade; padding: 0 0 30px; position: sticky; top: 0; align-self: start; height: 100vh; overflow-y: auto; box-sizing: border-box">
-    <div style="padding: 22px 20px; border-bottom: 1px solid #262a30">
+<div class="vqa-shell" style="min-height: 100vh; display: grid; grid-template-columns: minmax(0, 218px) minmax(0, 1fr)">
+  <div class="vqa-side" style="background: #16181c; color: #d7dade; padding: 0 0 30px; position: sticky; top: 0; align-self: start; height: 100vh; overflow-y: auto; box-sizing: border-box">
+    <div class="vqa-brand" style="padding: 22px 20px; border-bottom: 1px solid #262a30">
       <div style="font-family: 'Roboto Mono', monospace; font-size: 11px; letter-spacing: 0.22em; color: #8fd694">V_Q ADMIN</div>
       <div style="font-size: 11px; color: #7b828c; margin-top: 7px">{{ staffName }}／{{ staffRole }}</div>
-      <div style="font-family: 'Roboto Mono', monospace; font-size: 10px; color: #5b616b; margin-top: 6px">ver 2026.10.07-ref</div>
+      <div class="vqa-ver" style="font-family: 'Roboto Mono', monospace; font-size: 10px; color: #5b616b; margin-top: 6px">ver 2026.10.07-ref</div>
     </div>
+    <div class="vqa-nav">
     <sc-for list="{{ nav }}" as="n" hint-placeholder-count="9">
       <button type="button" onClick="{{ n.select }}" style="display: block; width: 100%; border: none; border-left: 3px solid {{ n.mark }}; background: {{ n.bg }}; color: {{ n.fg }}; padding: 12px 18px; text-align: left; font-size: 12.5px; cursor: pointer" style-hover="color:#ffffff">{{ n.label }}</button>
     </sc-for>
-    <div style="padding: 18px 20px; margin-top: 14px; border-top: 1px solid #262a30; display: flex; flex-direction: column; gap: 10px; align-items: flex-start">
+    </div>
+    <div class="vqa-acts" style="padding: 18px 20px; margin-top: 14px; border-top: 1px solid #262a30; display: flex; flex-direction: column; gap: 10px; align-items: flex-start">
       <sc-if value="{{ embedded }}" hint-placeholder-val="{{ false }}"><button type="button" onClick="{{ viewStore }}" style="border: 1px solid #1a6b3c; background: transparent; color: #8fd1a8; padding: 8px 14px; font-size: 11px; border-radius: 3px; cursor: pointer" style-hover="background:#1a6b3c;color:#ffffff">ストアを表示 →</button></sc-if>
       <button type="button" onClick="{{ doLogout }}" style="border: 1px solid #3a4048; background: transparent; color: #9ca3af; padding: 8px 14px; font-size: 11px; border-radius: 3px; cursor: pointer" style-hover="color:#ffffff;border-color:#6b7280">ログアウト</button>
     </div>
   </div>
 
   <div style="min-width: 0">
-    <div style="background: #ffffff; border-bottom: 1px solid #e0e2e6; padding: 15px 26px; display: flex; align-items: center; gap: 18px; position: sticky; top: 0; z-index: 10">
+    <div class="vqa-head" style="background: #ffffff; border-bottom: 1px solid #e0e2e6; padding: 15px 26px; display: flex; align-items: center; gap: 18px; position: sticky; top: 0; z-index: 10">
       <div style="font-size: 16px; font-weight: 700; letter-spacing: 0.02em">{{ pageTitle }}</div>
-      <div style="font-size: 11.5px; color: #6b7280">{{ pageSub }}</div>
+      <div class="vqa-sub" style="font-size: 11.5px; color: #6b7280">{{ pageSub }}</div>
       <div style="margin-left: auto; display: flex; align-items: center; gap: 8px; font-size: 11px; color: {{ connFg }}; background: {{ connBg }}; border: 1px solid {{ connBd }}; padding: 5px 10px; border-radius: 999px; white-space: nowrap"><span style="width: 7px; height: 7px; border-radius: 50%; background: {{ connFg }}"></span>{{ connLabel }}</div>
-      <div style="font-family: 'Roboto Mono', monospace; font-size: 11px; color: #9ca3af">{{ today }}</div>
+      <div class="vqa-date" style="font-family: 'Roboto Mono', monospace; font-size: 11px; color: #9ca3af">{{ today }}</div>
     </div>
     <sc-if value="{{ connWarn }}" hint-placeholder-val="{{ false }}">
       <div style="margin: 16px 26px 0; background: #fdeeee; border: 1px solid #f0c2c2; color: #a32222; padding: 12px 14px; border-radius: 4px; font-size: 12px; line-height: 1.8">{{ connWarnText }}</div>
@@ -82,7 +117,7 @@
       </div>
     </sc-if>
 
-    <div style="padding: 24px 26px 60px">
+    <div class="vqa-body" style="padding: 24px 26px 60px">
 
       <sc-if value="{{ isDash }}" hint-placeholder-val="{{ true }}">
         <div>
@@ -165,21 +200,21 @@
             <sc-if value="{{ hasB2Msg }}" hint-placeholder-val="{{ false }}"><span style="font-size: 11.5px; color: {{ b2Fg }}">{{ b2Msg }}</span></sc-if>
           </div>
           <div style="background: #ffffff; border: 1px solid #e0e2e6; border-radius: 4px; overflow-x: auto">
-            <div style="min-width: 1080px">
-              <div style="display: grid; grid-template-columns: 138px 104px minmax(0, 1fr) 72px 48px 92px 116px 172px; gap: 12px; padding: 11px 16px; border-bottom: 1px solid #e0e2e6; background: #f7f8f9; font-size: 11px; font-weight: 700; color: #4b5563">
+            <div class="vqa-tw" style="min-width: 1080px">
+              <div class="vqa-th" style="display: grid; grid-template-columns: 138px 104px minmax(0, 1fr) 72px 48px 92px 116px 172px; gap: 12px; padding: 11px 16px; border-bottom: 1px solid #e0e2e6; background: #f7f8f9; font-size: 11px; font-weight: 700; color: #4b5563">
                 <span>注文番号</span><span>受注日</span><span>顧客</span><span>支払</span><span>点数</span><span>金額</span><span>ステータス</span><span>操作</span>
               </div>
               <sc-for list="{{ orderRows }}" as="o" hint-placeholder-count="8">
                 <div style="border-bottom: 1px solid #eceef1">
-                <div style="display: grid; grid-template-columns: 138px 104px minmax(0, 1fr) 72px 48px 92px 116px 172px; gap: 12px; padding: 12px 16px; font-size: 12px; align-items: center">
-                  <span style="font-family: 'Roboto Mono', monospace; font-size: 11.5px">{{ o.no }}</span>
-                  <span style="font-size: 11px; color: #6b7280">{{ o.date }}</span>
-                  <span style="overflow: hidden; text-overflow: ellipsis; white-space: nowrap">{{ o.customer }}<span style="color: #9ca3af; margin-left: 8px; font-size: 11px">{{ o.memberId }}</span></span>
-                  <span style="font-size: 11px; color: #4b5563">{{ o.payLabel }}</span>
-                  <span style="font-family: 'Roboto Mono', monospace; text-align: right">{{ o.qty }}</span>
-                  <span style="font-family: 'Roboto Mono', monospace; text-align: right">¥{{ o.total }}<sc-if value="{{ o.hasDisc }}" hint-placeholder-val="{{ false }}"><span style="display: block; font-size: 10px; color: #9ca3af">{{ o.discNote }}</span></sc-if></span>
-                  <span style="display: flex; flex-direction: column; gap: 4px; align-items: flex-start"><span style="background: {{ o.stBg }}; color: {{ o.stFg }}; padding: 4px 9px; font-size: 10.5px; border-radius: 2px; white-space: nowrap">{{ o.status }}</span><span style="font-family: 'Roboto Mono', monospace; font-size: 10px; color: #9ca3af">{{ o.sub }}</span></span>
-                  <span style="display: flex; gap: 6px; flex-wrap: wrap; align-items: center"><sc-if value="{{ o.canPrint }}" hint-placeholder-val="{{ false }}"><button type="button" onClick="{{ o.print }}" title="領収書兼納品書を印刷" style="border: 1px solid #d3d6db; background: #ffffff; color: #4b5563; padding: 6px 8px; font-size: 11px; border-radius: 3px; cursor: pointer; white-space: nowrap" style-hover="border-color:#1a6b3c;color:#1a6b3c">納品書</button></sc-if><sc-if value="{{ o.canAct }}" hint-placeholder-val="{{ true }}"><button type="button" onClick="{{ o.advance }}" style="border: 1px solid #d3d6db; background: #ffffff; color: #16181c; padding: 6px 10px; font-size: 11px; border-radius: 3px; cursor: pointer; white-space: nowrap" style-hover="border-color:#1a6b3c;color:#1a6b3c">{{ o.action }}</button></sc-if><sc-if value="{{ o.canCancel }}" hint-placeholder-val="{{ false }}"><button type="button" onClick="{{ o.cancel }}" style="border: none; background: transparent; color: #9ca3af; padding: 6px 4px; font-size: 11px; cursor: pointer; text-decoration: underline" style-hover="color:#a32222">取消</button></sc-if><sc-if value="{{ o.canRefund }}" hint-placeholder-val="{{ false }}"><button type="button" onClick="{{ o.openRefund }}" style="border: none; background: transparent; color: #9ca3af; padding: 6px 4px; font-size: 11px; cursor: pointer; text-decoration: underline; white-space: nowrap" style-hover="color:#a32222">返品・返金</button></sc-if></span>
+                <div class="vqa-tr vqa-orders" style="display: grid; grid-template-columns: 138px 104px minmax(0, 1fr) 72px 48px 92px 116px 172px; gap: 12px; padding: 12px 16px; font-size: 12px; align-items: center">
+                  <span data-l="注文番号" style="font-family: 'Roboto Mono', monospace; font-size: 11.5px">{{ o.no }}</span>
+                  <span data-l="受注日" style="font-size: 11px; color: #6b7280">{{ o.date }}</span>
+                  <span data-l="顧客" class="vqa-full" style="overflow: hidden; text-overflow: ellipsis; white-space: nowrap">{{ o.customer }}<span style="color: #9ca3af; margin-left: 8px; font-size: 11px">{{ o.memberId }}</span></span>
+                  <span data-l="支払" style="font-size: 11px; color: #4b5563">{{ o.payLabel }}</span>
+                  <span data-l="点数" style="font-family: 'Roboto Mono', monospace; text-align: right">{{ o.qty }}</span>
+                  <span data-l="金額" style="font-family: 'Roboto Mono', monospace; text-align: right">¥{{ o.total }}<sc-if value="{{ o.hasDisc }}" hint-placeholder-val="{{ false }}"><span style="display: block; font-size: 10px; color: #9ca3af">{{ o.discNote }}</span></sc-if></span>
+                  <span data-l="ステータス" style="display: flex; flex-direction: column; gap: 4px; align-items: flex-start"><span style="background: {{ o.stBg }}; color: {{ o.stFg }}; padding: 4px 9px; font-size: 10.5px; border-radius: 2px; white-space: nowrap">{{ o.status }}</span><span style="font-family: 'Roboto Mono', monospace; font-size: 10px; color: #9ca3af">{{ o.sub }}</span></span>
+                  <span data-l="" class="vqa-full" style="display: flex; gap: 6px; flex-wrap: wrap; align-items: center"><sc-if value="{{ o.canPrint }}" hint-placeholder-val="{{ false }}"><button type="button" onClick="{{ o.print }}" title="領収書兼納品書を印刷" style="border: 1px solid #d3d6db; background: #ffffff; color: #4b5563; padding: 6px 8px; font-size: 11px; border-radius: 3px; cursor: pointer; white-space: nowrap" style-hover="border-color:#1a6b3c;color:#1a6b3c">納品書</button></sc-if><sc-if value="{{ o.canAct }}" hint-placeholder-val="{{ true }}"><button type="button" onClick="{{ o.advance }}" style="border: 1px solid #d3d6db; background: #ffffff; color: #16181c; padding: 6px 10px; font-size: 11px; border-radius: 3px; cursor: pointer; white-space: nowrap" style-hover="border-color:#1a6b3c;color:#1a6b3c">{{ o.action }}</button></sc-if><sc-if value="{{ o.canCancel }}" hint-placeholder-val="{{ false }}"><button type="button" onClick="{{ o.cancel }}" style="border: none; background: transparent; color: #9ca3af; padding: 6px 4px; font-size: 11px; cursor: pointer; text-decoration: underline" style-hover="color:#a32222">取消</button></sc-if><sc-if value="{{ o.canRefund }}" hint-placeholder-val="{{ false }}"><button type="button" onClick="{{ o.openRefund }}" style="border: none; background: transparent; color: #9ca3af; padding: 6px 4px; font-size: 11px; cursor: pointer; text-decoration: underline; white-space: nowrap" style-hover="color:#a32222">返品・返金</button></sc-if></span>
                 </div>
                 <sc-if value="{{ o.hasAddr }}" hint-placeholder-val="{{ true }}">
                   <div style="display: flex; gap: 10px; align-items: flex-start; margin: -4px 16px 12px; font-size: 11.5px; line-height: 1.7; color: #4b5563">
@@ -251,22 +286,22 @@
             </div>
           </sc-if>
           <div style="background: #ffffff; border: 1px solid #e0e2e6; border-radius: 4px; overflow-x: auto; margin-bottom: 14px">
-            <div style="min-width: 1080px">
-              <div style="display: grid; grid-template-columns: 52px minmax(0, 1fr) 140px 130px 108px 88px 84px 220px; gap: 12px; padding: 11px 16px; border-bottom: 1px solid #e0e2e6; background: #f7f8f9; font-size: 11px; font-weight: 700; color: #4b5563">
+            <div class="vqa-tw" style="min-width: 1080px">
+              <div class="vqa-th" style="display: grid; grid-template-columns: 52px minmax(0, 1fr) 140px 130px 108px 88px 84px 220px; gap: 12px; padding: 11px 16px; border-bottom: 1px solid #e0e2e6; background: #f7f8f9; font-size: 11px; font-weight: 700; color: #4b5563">
                 <span></span><span>商品名</span><span>SKU</span><span>カテゴリ</span><span>価格（税込）</span><span>在庫</span><span>公開</span><span>操作</span>
               </div>
               <sc-for list="{{ productRows }}" as="p" hint-placeholder-count="5">
-                <div style="display: grid; grid-template-columns: 52px minmax(0, 1fr) 140px 130px 108px 88px 84px 220px; gap: 12px; padding: 11px 16px; border-bottom: 1px solid #eceef1; background: {{ p.rowBg }}; font-size: 12px; align-items: center">
-                  <span style="width: 40px; height: 40px; background: #eceef1 url({{ p.imgUrl }}) center/cover no-repeat; border-radius: 2px; display: block"></span>
-                  <input type="text" value="{{ p.name }}" onChange="{{ p.setName }}" style="width: 100%; box-sizing: border-box; border: 1px solid #d3d6db; border-radius: 3px; padding: 7px 9px; font-size: 12px" />
-                  <input type="text" value="{{ p.sku }}" onChange="{{ p.setSku }}" style="width: 100%; box-sizing: border-box; border: 1px solid #d3d6db; border-radius: 3px; padding: 7px 9px; font-family: 'Roboto Mono', monospace; font-size: 11px; color: #4b5563" />
-                  <select value="{{ p.cat }}" onChange="{{ p.setCat }}" aria-label="{{ p.catAria }}" style="width: 100%; box-sizing: border-box; border: 1px solid #d3d6db; border-radius: 3px; padding: 7px 6px; font-size: 12px; background: #ffffff">
+                <div class="vqa-tr vqa-prod" style="display: grid; grid-template-columns: 52px minmax(0, 1fr) 140px 130px 108px 88px 84px 220px; gap: 12px; padding: 11px 16px; border-bottom: 1px solid #eceef1; background: {{ p.rowBg }}; font-size: 12px; align-items: center">
+                  <span data-l="" class="vqa-mhide" style="width: 40px; height: 40px; background: #eceef1 url({{ p.imgUrl }}) center/cover no-repeat; border-radius: 2px; display: block"></span>
+                  <span data-l="商品名" class="vqa-full" style="display: block; min-width: 0"><input type="text" value="{{ p.name }}" onChange="{{ p.setName }}" style="width: 100%; box-sizing: border-box; border: 1px solid #d3d6db; border-radius: 3px; padding: 7px 9px; font-size: 12px" /></span>
+                  <span data-l="SKU" style="display: block; min-width: 0"><input type="text" value="{{ p.sku }}" onChange="{{ p.setSku }}" style="width: 100%; box-sizing: border-box; border: 1px solid #d3d6db; border-radius: 3px; padding: 7px 9px; font-family: 'Roboto Mono', monospace; font-size: 11px; color: #4b5563" /></span>
+                  <span data-l="カテゴリ" style="display: block; min-width: 0"><select value="{{ p.cat }}" onChange="{{ p.setCat }}" aria-label="{{ p.catAria }}" style="width: 100%; box-sizing: border-box; border: 1px solid #d3d6db; border-radius: 3px; padding: 7px 6px; font-size: 12px; background: #ffffff">
                     <sc-for list="{{ p.catOpts }}" as="o" hint-placeholder-count="3"><option value="{{ o.key }}">{{ o.label }}</option></sc-for>
-                  </select>
-                  <span style="display: flex; flex-direction: column; gap: 3px"><input type="text" value="{{ p.price }}" onChange="{{ p.setPrice }}" style="width: 100%; box-sizing: border-box; border: 1px solid #d3d6db; border-radius: 3px; padding: 7px 9px; font-family: 'Roboto Mono', monospace; font-size: 12px; text-align: right" /><sc-if value="{{ p.hasDisc }}" hint-placeholder-val="{{ false }}"><span style="font-size: 10px; font-weight: 700; color: #b42318; text-align: right; white-space: nowrap">{{ p.discNote }}</span></sc-if></span>
-                  <input type="text" value="{{ p.stock }}" onChange="{{ p.setStock }}" style="width: 100%; box-sizing: border-box; border: 1px solid {{ p.stockBd }}; border-radius: 3px; padding: 7px 9px; font-family: 'Roboto Mono', monospace; font-size: 12px; text-align: right; color: {{ p.stockFg }}" />
-                  <button type="button" onClick="{{ p.toggle }}" style="border: 1px solid {{ p.pubBd }}; background: {{ p.pubBg }}; color: {{ p.pubFg }}; padding: 6px 9px; font-size: 11px; border-radius: 3px; cursor: pointer">{{ p.pubLabel }}</button>
-                  <span style="display: flex; gap: 6px">
+                  </select></span>
+                  <span data-l="価格（税込）" style="display: flex; flex-direction: column; gap: 3px"><input type="text" value="{{ p.price }}" onChange="{{ p.setPrice }}" style="width: 100%; box-sizing: border-box; border: 1px solid #d3d6db; border-radius: 3px; padding: 7px 9px; font-family: 'Roboto Mono', monospace; font-size: 12px; text-align: right" /><sc-if value="{{ p.hasDisc }}" hint-placeholder-val="{{ false }}"><span style="font-size: 10px; font-weight: 700; color: #b42318; text-align: right; white-space: nowrap">{{ p.discNote }}</span></sc-if></span>
+                  <span data-l="在庫" style="display: block; min-width: 0"><input type="text" value="{{ p.stock }}" onChange="{{ p.setStock }}" style="width: 100%; box-sizing: border-box; border: 1px solid {{ p.stockBd }}; border-radius: 3px; padding: 7px 9px; font-family: 'Roboto Mono', monospace; font-size: 12px; text-align: right; color: {{ p.stockFg }}" /></span>
+                  <button data-l="公開" type="button" onClick="{{ p.toggle }}" style="border: 1px solid {{ p.pubBd }}; background: {{ p.pubBg }}; color: {{ p.pubFg }}; padding: 6px 9px; font-size: 11px; border-radius: 3px; cursor: pointer">{{ p.pubLabel }}</button>
+                  <span data-l="" class="vqa-full" style="display: flex; gap: 6px">
                     <button type="button" onClick="{{ p.save }}" style="border: none; background: #16181c; color: #ffffff; padding: 7px 10px; font-size: 11px; border-radius: 3px; cursor: pointer; white-space: nowrap" style-hover="background:#1a6b3c">{{ p.saveLabel }}</button>
                     <button type="button" onClick="{{ p.edit }}" style="border: 1px solid #16181c; background: #ffffff; color: #16181c; padding: 6px 10px; font-size: 11px; border-radius: 3px; cursor: pointer; white-space: nowrap" style-hover="background:#f3f4f6">編集</button>
                     <button type="button" onClick="{{ p.remove }}" style="border: 1px solid #f0c2c2; background: #ffffff; color: #a32222; padding: 6px 10px; font-size: 11px; border-radius: 3px; cursor: pointer; white-space: nowrap">{{ p.removeLabel }}</button>
@@ -318,6 +353,7 @@
                 </div>
               </sc-if>
               <div style="display: block"><span style="display: block; font-size: 11px; font-weight: 500; color: #4b5563; margin-bottom: 6px">画像（任意）</span><div style="display: flex; align-items: center; gap: 8px"><span style="width: 36px; height: 36px; flex: none; background: #eceef1 url({{ npImgPreview }}) center/cover no-repeat; border: 1px solid #d3d6db; border-radius: 3px; display: block"></span><label style="border: 1px solid #16181c; background: #ffffff; color: #16181c; padding: 8px 12px; font-size: 12px; font-weight: 600; border-radius: 3px; cursor: pointer; white-space: nowrap" style-hover="background:#f3f4f6">{{ npImgBtn }}<input type="file" accept="image/*" onChange="{{ pickNpImg }}" style="display: none" /></label><input type="text" value="{{ npImgUrlField }}" onChange="{{ setNpImg }}" placeholder="またはURL https://…" style="width: 170px; box-sizing: border-box; border: 1px solid #d3d6db; border-radius: 3px; padding: 8px 10px; font-size: 12px" /></div></div>
+              <div style="display: block"><span style="display: block; font-size: 11px; font-weight: 500; color: #4b5563; margin-bottom: 6px">トップ画像（任意）</span><div style="display: flex; align-items: center; gap: 8px; flex-wrap: wrap"><span style="width: 36px; height: 36px; flex: none; background: #2a2d33 url({{ npHeroPreview }}) center/contain no-repeat; border: 1px solid #d3d6db; border-radius: 3px; display: block"></span><label style="border: 1px solid #16181c; background: #ffffff; color: #16181c; padding: 8px 12px; font-size: 12px; font-weight: 600; border-radius: 3px; cursor: pointer; white-space: nowrap" style-hover="background:#f3f4f6">{{ npHeroBtn }}<input type="file" accept="image/png,image/webp,image/*" onChange="{{ pickNpHero }}" style="display: none" /></label><input type="text" value="{{ npHeroUrlField }}" onChange="{{ setNpHero }}" placeholder="またはURL https://…" style="width: 170px; box-sizing: border-box; border: 1px solid #d3d6db; border-radius: 3px; padding: 8px 10px; font-size: 12px" /><sc-if value="{{ npHasHero }}" hint-placeholder-val="{{ false }}"><button type="button" onClick="{{ clearNpHero }}" style="border: none; background: none; padding: 8px 4px; font-size: 12px; color: #6b7280; text-decoration: underline; cursor: pointer">外す</button></sc-if></div><span style="display: block; max-width: 300px; font-size: 11px; line-height: 1.6; color: #6b7280; margin-top: 6px">ストアのトップで大きく出る画像です。背景を透過したPNGがおすすめ。未設定なら商品画像を使います。</span></div>
               <div style="flex-basis: 100%; display: flex; flex-wrap: wrap; gap: 12px">
                 <label style="display: block; flex: 1 1 280px; min-width: 0"><span style="display: block; font-size: 11px; font-weight: 500; color: #4b5563; margin-bottom: 6px">商品説明</span><textarea value="{{ npBodyVal }}" onChange="{{ setNpBody }}" rows="5" placeholder="商品詳細ページに表示する説明文" style="width: 100%; box-sizing: border-box; border: 1px solid #d3d6db; border-radius: 3px; padding: 8px 10px; font-size: 12px; line-height: 1.7; font-family: inherit; resize: vertical"></textarea></label>
                 <label style="display: block; flex: 1 1 280px; min-width: 0"><span style="display: block; font-size: 11px; font-weight: 500; color: #4b5563; margin-bottom: 6px">成分・仕様（1行に「項目：内容」）</span><textarea value="{{ npSpecsVal }}" onChange="{{ setNpSpecs }}" rows="5" placeholder="配合：CBD 60% / CBG 20%&#10;内容量：1.0 mL" style="width: 100%; box-sizing: border-box; border: 1px solid #d3d6db; border-radius: 3px; padding: 8px 10px; font-size: 12px; line-height: 1.7; font-family: inherit; resize: vertical"></textarea></label>
@@ -336,19 +372,19 @@
       <sc-if value="{{ isCustomers }}" hint-placeholder-val="{{ false }}">
         <div>
           <div style="background: #ffffff; border: 1px solid #e0e2e6; border-radius: 4px; overflow-x: auto">
-            <div style="min-width: 840px">
-              <div style="display: grid; grid-template-columns: 104px minmax(0, 1fr) 220px 64px 100px 76px 80px; gap: 12px; padding: 11px 16px; border-bottom: 1px solid #e0e2e6; background: #f7f8f9; font-size: 11px; font-weight: 700; color: #4b5563">
+            <div class="vqa-tw" style="min-width: 840px">
+              <div class="vqa-th" style="display: grid; grid-template-columns: 104px minmax(0, 1fr) 220px 64px 100px 76px 80px; gap: 12px; padding: 11px 16px; border-bottom: 1px solid #e0e2e6; background: #f7f8f9; font-size: 11px; font-weight: 700; color: #4b5563">
                 <span>会員ID</span><span>氏名</span><span>メール</span><span>注文数</span><span>累計購入額</span><span>ポイント</span><span>状態</span>
               </div>
               <sc-for list="{{ customerRows }}" as="c" hint-placeholder-count="6">
-                <div style="display: grid; grid-template-columns: 104px minmax(0, 1fr) 220px 64px 100px 76px 80px; gap: 12px; padding: 12px 16px; border-bottom: 1px solid #eceef1; font-size: 12px; align-items: center">
-                  <span title="{{ c.fullId }}" style="font-family: 'Roboto Mono', monospace; font-size: 11px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; min-width: 0">{{ c.shortId }}</span>
-                  <span style="overflow: hidden; text-overflow: ellipsis; white-space: nowrap">{{ c.name }}</span>
-                  <span style="font-size: 11.5px; color: #6b7280; overflow: hidden; text-overflow: ellipsis; white-space: nowrap">{{ c.email }}</span>
-                  <span style="font-family: 'Roboto Mono', monospace; text-align: right">{{ c.orders }}</span>
-                  <span style="font-family: 'Roboto Mono', monospace; text-align: right">¥{{ c.ltv }}</span>
-                  <span style="font-family: 'Roboto Mono', monospace; text-align: right">{{ c.points }}</span>
-                  <span><button type="button" onClick="{{ c.toggle }}" style="border: 1px solid {{ c.bd }}; background: {{ c.bg }}; color: {{ c.fg }}; padding: 5px 9px; font-size: 10.5px; border-radius: 2px; cursor: pointer; white-space: nowrap">{{ c.state }}</button></span>
+                <div class="vqa-tr vqa-cust" style="display: grid; grid-template-columns: 104px minmax(0, 1fr) 220px 64px 100px 76px 80px; gap: 12px; padding: 12px 16px; border-bottom: 1px solid #eceef1; font-size: 12px; align-items: center">
+                  <span data-l="会員ID" title="{{ c.fullId }}" style="font-family: 'Roboto Mono', monospace; font-size: 11px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; min-width: 0">{{ c.shortId }}</span>
+                  <span data-l="氏名" style="overflow: hidden; text-overflow: ellipsis; white-space: nowrap">{{ c.name }}</span>
+                  <span data-l="メール" class="vqa-full" style="font-size: 11.5px; color: #6b7280; overflow: hidden; text-overflow: ellipsis; white-space: nowrap">{{ c.email }}</span>
+                  <span data-l="注文数" style="font-family: 'Roboto Mono', monospace; text-align: right">{{ c.orders }}</span>
+                  <span data-l="累計購入額" style="font-family: 'Roboto Mono', monospace; text-align: right">¥{{ c.ltv }}</span>
+                  <span data-l="ポイント" style="font-family: 'Roboto Mono', monospace; text-align: right">{{ c.points }}</span>
+                  <span data-l="状態"><button type="button" onClick="{{ c.toggle }}" style="border: 1px solid {{ c.bd }}; background: {{ c.bg }}; color: {{ c.fg }}; padding: 5px 9px; font-size: 10.5px; border-radius: 2px; cursor: pointer; white-space: nowrap">{{ c.state }}</button></span>
                 </div>
               </sc-for>
             </div>
@@ -377,19 +413,19 @@
             <sc-if value="{{ cfHasMsg }}" hint-placeholder-val="{{ false }}"><div style="margin-top: 12px; font-size: 12px; color: {{ cfMsgFg }}">{{ cfMsg }}</div></sc-if>
           </div>
           <div style="background: #ffffff; border: 1px solid #e0e2e6; border-radius: 4px; overflow-x: auto">
-            <div style="min-width: 960px">
-              <div style="display: grid; grid-template-columns: minmax(0, 1fr) 132px 130px 110px 100px minmax(0, 180px) 132px; gap: 12px; padding: 11px 16px; border-bottom: 1px solid #e0e2e6; background: #f7f8f9; font-size: 11px; font-weight: 700; color: #4b5563">
+            <div class="vqa-tw" style="min-width: 960px">
+              <div class="vqa-th" style="display: grid; grid-template-columns: minmax(0, 1fr) 132px 130px 110px 100px minmax(0, 180px) 132px; gap: 12px; padding: 11px 16px; border-bottom: 1px solid #e0e2e6; background: #f7f8f9; font-size: 11px; font-weight: 700; color: #4b5563">
                 <span>商品</span><span>ロット番号</span><span>検査機関</span><span>THC</span><span>分析日</span><span>ファイル</span><span>操作</span>
               </div>
               <sc-for list="{{ coaRows }}" as="c" hint-placeholder-count="3">
-                <div style="display: grid; grid-template-columns: minmax(0, 1fr) 132px 130px 110px 100px minmax(0, 180px) 132px; gap: 12px; padding: 12px 16px; border-bottom: 1px solid #eceef1; font-size: 12px; align-items: center">
-                  <span style="overflow: hidden; text-overflow: ellipsis; white-space: nowrap">{{ c.name }}</span>
-                  <span style="font-family: 'Roboto Mono', monospace; font-size: 11.5px">{{ c.lot }}</span>
-                  <span style="font-size: 11.5px; color: #6b7280">{{ c.lab }}</span>
-                  <span style="font-size: 11.5px; color: #1a6b3c">{{ c.thc }}</span>
-                  <span style="font-family: 'Roboto Mono', monospace; font-size: 11px; color: #6b7280">{{ c.date }}</span>
-                  <span style="font-size: 11px; color: {{ c.fFg }}; overflow: hidden; text-overflow: ellipsis; white-space: nowrap">{{ c.file }}</span>
-                  <span style="display: flex; gap: 6px">
+                <div class="vqa-tr vqa-coa" style="display: grid; grid-template-columns: minmax(0, 1fr) 132px 130px 110px 100px minmax(0, 180px) 132px; gap: 12px; padding: 12px 16px; border-bottom: 1px solid #eceef1; font-size: 12px; align-items: center">
+                  <span data-l="商品" class="vqa-full" style="overflow: hidden; text-overflow: ellipsis; white-space: nowrap">{{ c.name }}</span>
+                  <span data-l="ロット番号" style="font-family: 'Roboto Mono', monospace; font-size: 11.5px">{{ c.lot }}</span>
+                  <span data-l="検査機関" style="font-size: 11.5px; color: #6b7280">{{ c.lab }}</span>
+                  <span data-l="THC" style="font-size: 11.5px; color: #1a6b3c">{{ c.thc }}</span>
+                  <span data-l="分析日" style="font-family: 'Roboto Mono', monospace; font-size: 11px; color: #6b7280">{{ c.date }}</span>
+                  <span data-l="ファイル" class="vqa-full" style="font-size: 11px; color: {{ c.fFg }}; overflow: hidden; text-overflow: ellipsis; white-space: nowrap">{{ c.file }}</span>
+                  <span data-l="" class="vqa-full" style="display: flex; gap: 6px">
                     <sc-if value="{{ c.hasFile }}" hint-placeholder-val="{{ true }}"><button type="button" onClick="{{ c.view }}" style="border: 1px solid #d3d6db; background: #ffffff; color: #16181c; padding: 6px 10px; font-size: 11px; border-radius: 3px; cursor: pointer" style-hover="border-color:#1a6b3c;color:#1a6b3c">表示</button></sc-if>
                     <button type="button" onClick="{{ c.remove }}" style="border: 1px solid #f0c2c2; background: #ffffff; color: #a32222; padding: 6px 10px; font-size: 11px; border-radius: 3px; cursor: pointer">{{ c.removeLabel }}</button>
                   </span>
@@ -449,18 +485,18 @@
             </div>
           </div>
           <div style="background: #ffffff; border: 1px solid #e0e2e6; border-radius: 4px; overflow-x: auto">
-            <div style="min-width: 600px">
-              <div style="display: grid; grid-template-columns: minmax(0, 1fr) 84px 96px 56px 64px 66px; gap: 10px; padding: 11px 16px; border-bottom: 1px solid #e0e2e6; background: #f7f8f9; font-size: 11px; font-weight: 700; color: #4b5563">
+            <div class="vqa-tw" style="min-width: 600px">
+              <div class="vqa-th" style="display: grid; grid-template-columns: minmax(0, 1fr) 84px 96px 56px 64px 66px; gap: 10px; padding: 11px 16px; border-bottom: 1px solid #e0e2e6; background: #f7f8f9; font-size: 11px; font-weight: 700; color: #4b5563">
                 <span>コード</span><span>割引</span><span>有効期限</span><span>利用</span><span>状態</span><span>操作</span>
               </div>
               <sc-for list="{{ couponRows }}" as="c" hint-placeholder-count="4">
-                <div style="display: grid; grid-template-columns: minmax(0, 1fr) 84px 96px 56px 64px 66px; gap: 10px; padding: 12px 16px; border-bottom: 1px solid #eceef1; font-size: 12px; align-items: center">
-                  <span style="min-width: 0"><span style="display: block; font-family: 'Roboto Mono', monospace; font-size: 11.5px; color: {{ c.fg }}; overflow: hidden; text-overflow: ellipsis; white-space: nowrap">{{ c.code }}</span><span style="display: block; font-size: 10.5px; color: #9ca3af">{{ c.rule }}</span></span>
-                  <span>{{ c.value }}</span>
-                  <span style="font-family: 'Roboto Mono', monospace; font-size: 11px; color: {{ c.untilFg }}">{{ c.until }}</span>
-                  <span style="font-family: 'Roboto Mono', monospace; text-align: right">{{ c.uses }}</span>
-                  <span><span style="background: {{ c.stBg }}; color: {{ c.stFg }}; padding: 3px 7px; font-size: 10.5px; border-radius: 2px; white-space: nowrap">{{ c.state }}</span></span>
-                  <span><sc-if value="{{ c.canToggle }}" hint-placeholder-val="{{ true }}"><button type="button" onClick="{{ c.toggle }}" style="border: 1px solid #d3d6db; background: #ffffff; padding: 5px 9px; font-size: 11px; border-radius: 3px; cursor: pointer" style-hover="border-color:#1a6b3c;color:#1a6b3c">{{ c.action }}</button></sc-if></span>
+                <div class="vqa-tr vqa-coupon" style="display: grid; grid-template-columns: minmax(0, 1fr) 84px 96px 56px 64px 66px; gap: 10px; padding: 12px 16px; border-bottom: 1px solid #eceef1; font-size: 12px; align-items: center">
+                  <span data-l="コード" class="vqa-full" style="min-width: 0"><span style="display: block; font-family: 'Roboto Mono', monospace; font-size: 11.5px; color: {{ c.fg }}; overflow: hidden; text-overflow: ellipsis; white-space: nowrap">{{ c.code }}</span><span style="display: block; font-size: 10.5px; color: #9ca3af">{{ c.rule }}</span></span>
+                  <span data-l="割引">{{ c.value }}</span>
+                  <span data-l="有効期限" style="font-family: 'Roboto Mono', monospace; font-size: 11px; color: {{ c.untilFg }}">{{ c.until }}</span>
+                  <span data-l="利用" style="font-family: 'Roboto Mono', monospace; text-align: right">{{ c.uses }}</span>
+                  <span data-l="状態"><span style="background: {{ c.stBg }}; color: {{ c.stFg }}; padding: 3px 7px; font-size: 10.5px; border-radius: 2px; white-space: nowrap">{{ c.state }}</span></span>
+                  <span data-l=""><sc-if value="{{ c.canToggle }}" hint-placeholder-val="{{ true }}"><button type="button" onClick="{{ c.toggle }}" style="border: 1px solid #d3d6db; background: #ffffff; padding: 5px 9px; font-size: 11px; border-radius: 3px; cursor: pointer" style-hover="border-color:#1a6b3c;color:#1a6b3c">{{ c.action }}</button></sc-if></span>
                 </div>
               </sc-for>
             </div>
@@ -498,15 +534,15 @@
             </div>
           </div>
           <div style="background: #ffffff; border: 1px solid #e0e2e6; border-radius: 4px; overflow: hidden">
-            <div style="display: grid; grid-template-columns: minmax(0, 1fr) 92px 78px 72px; gap: 10px; padding: 11px 16px; border-bottom: 1px solid #e0e2e6; background: #f7f8f9; font-size: 11px; font-weight: 700; color: #4b5563">
+            <div class="vqa-th" style="display: grid; grid-template-columns: minmax(0, 1fr) 92px 78px 72px; gap: 10px; padding: 11px 16px; border-bottom: 1px solid #e0e2e6; background: #f7f8f9; font-size: 11px; font-weight: 700; color: #4b5563">
               <span>件名</span><span>配信日</span><span>配信数</span><span>開封率</span>
             </div>
             <sc-for list="{{ mailLog }}" as="m" hint-placeholder-count="4">
-              <div style="display: grid; grid-template-columns: minmax(0, 1fr) 92px 78px 72px; gap: 10px; padding: 12px 16px; border-bottom: 1px solid #eceef1; font-size: 12px; align-items: center">
-                <span style="overflow: hidden; text-overflow: ellipsis; white-space: nowrap">{{ m.subject }}</span>
-                <span style="font-family: 'Roboto Mono', monospace; font-size: 11px; color: #6b7280">{{ m.date }}</span>
-                <span style="font-family: 'Roboto Mono', monospace; text-align: right">{{ m.sent }}</span>
-                <span style="font-family: 'Roboto Mono', monospace; text-align: right; color: #1a6b3c">{{ m.open }}</span>
+              <div class="vqa-tr vqa-mail" style="display: grid; grid-template-columns: minmax(0, 1fr) 92px 78px 72px; gap: 10px; padding: 12px 16px; border-bottom: 1px solid #eceef1; font-size: 12px; align-items: center">
+                <span data-l="件名" class="vqa-full" style="overflow: hidden; text-overflow: ellipsis; white-space: nowrap">{{ m.subject }}</span>
+                <span data-l="配信日" style="font-family: 'Roboto Mono', monospace; font-size: 11px; color: #6b7280">{{ m.date }}</span>
+                <span data-l="配信数" style="font-family: 'Roboto Mono', monospace; text-align: right">{{ m.sent }}</span>
+                <span data-l="開封率" style="font-family: 'Roboto Mono', monospace; text-align: right; color: #1a6b3c">{{ m.open }}</span>
               </div>
             </sc-for>
           </div>
@@ -587,17 +623,17 @@
             </sc-for>
           </div>
           <div style="background: #ffffff; border: 1px solid #e0e2e6; border-radius: 4px; overflow-x: auto">
-            <div style="min-width: 820px">
-              <div style="display: grid; grid-template-columns: 96px repeat(4, minmax(0, 1fr)); gap: 12px; padding: 11px 16px; border-bottom: 1px solid #e0e2e6; background: #f7f8f9; font-size: 11px; font-weight: 700; color: #4b5563">
+            <div class="vqa-tw" style="min-width: 820px">
+              <div class="vqa-th" style="display: grid; grid-template-columns: 96px repeat(4, minmax(0, 1fr)); gap: 12px; padding: 11px 16px; border-bottom: 1px solid #e0e2e6; background: #f7f8f9; font-size: 11px; font-weight: 700; color: #4b5563">
                 <span>月</span><span>売上</span><span>注文数</span><span>客単価</span><span>新規会員</span>
               </div>
               <sc-for list="{{ reportRows }}" as="r" hint-placeholder-count="6">
-                <div style="display: grid; grid-template-columns: 96px repeat(4, minmax(0, 1fr)); gap: 12px; padding: 12px 16px; border-bottom: 1px solid #eceef1; font-size: 12px; align-items: center">
-                  <span style="font-family: 'Roboto Mono', monospace; font-size: 11.5px">{{ r.month }}</span>
-                  <span style="font-family: 'Roboto Mono', monospace; text-align: right">¥{{ r.sales }}</span>
-                  <span style="font-family: 'Roboto Mono', monospace; text-align: right">{{ r.orders }}</span>
-                  <span style="font-family: 'Roboto Mono', monospace; text-align: right">¥{{ r.aov }}</span>
-                  <span style="font-family: 'Roboto Mono', monospace; text-align: right">{{ r.newMembers }}</span>
+                <div class="vqa-tr vqa-report" style="display: grid; grid-template-columns: 96px repeat(4, minmax(0, 1fr)); gap: 12px; padding: 12px 16px; border-bottom: 1px solid #eceef1; font-size: 12px; align-items: center">
+                  <span data-l="月" class="vqa-full" style="font-family: 'Roboto Mono', monospace; font-size: 11.5px">{{ r.month }}</span>
+                  <span data-l="売上" style="font-family: 'Roboto Mono', monospace; text-align: right">¥{{ r.sales }}</span>
+                  <span data-l="注文数" style="font-family: 'Roboto Mono', monospace; text-align: right">{{ r.orders }}</span>
+                  <span data-l="客単価" style="font-family: 'Roboto Mono', monospace; text-align: right">¥{{ r.aov }}</span>
+                  <span data-l="新規会員" style="font-family: 'Roboto Mono', monospace; text-align: right">{{ r.newMembers }}</span>
                 </div>
               </sc-for>
             </div>
@@ -608,16 +644,16 @@
       <sc-if value="{{ isStock }}" hint-placeholder-val="{{ false }}">
         <div>
           <div style="background: #ffffff; border: 1px solid #e0e2e6; border-radius: 4px; overflow: hidden">
-            <div style="display: grid; grid-template-columns: minmax(0, 1fr) 92px 92px 108px 132px; gap: 12px; padding: 11px 16px; border-bottom: 1px solid #e0e2e6; background: #f7f8f9; font-size: 11px; font-weight: 700; color: #4b5563">
+            <div class="vqa-th" style="display: grid; grid-template-columns: minmax(0, 1fr) 92px 92px 108px 132px; gap: 12px; padding: 11px 16px; border-bottom: 1px solid #e0e2e6; background: #f7f8f9; font-size: 11px; font-weight: 700; color: #4b5563">
               <span>商品</span><span>在庫</span><span>閾値</span><span>状態</span><span>操作</span>
             </div>
             <sc-for list="{{ alertRows }}" as="a" hint-placeholder-count="3">
-              <div style="display: grid; grid-template-columns: minmax(0, 1fr) 92px 92px 108px 132px; gap: 12px; padding: 12px 16px; border-bottom: 1px solid #eceef1; font-size: 12px; align-items: center">
-                <span style="overflow: hidden; text-overflow: ellipsis; white-space: nowrap">{{ a.name }}</span>
-                <span style="font-family: 'Roboto Mono', monospace; text-align: right; color: {{ a.fg }}; font-weight: 700">{{ a.stock }}</span>
-                <span style="font-family: 'Roboto Mono', monospace; text-align: right; color: #6b7280">{{ a.threshold }}</span>
-                <span><span style="background: {{ a.bg }}; color: {{ a.fg }}; padding: 4px 9px; font-size: 10.5px; border-radius: 2px">{{ a.state }}</span></span>
-                <span><button type="button" onClick="{{ a.go }}" style="border: 1px solid #d3d6db; background: #ffffff; padding: 6px 11px; font-size: 11px; border-radius: 3px; cursor: pointer" style-hover="border-color:#1a6b3c;color:#1a6b3c">商品管理へ</button></span>
+              <div class="vqa-tr vqa-stock" style="display: grid; grid-template-columns: minmax(0, 1fr) 92px 92px 108px 132px; gap: 12px; padding: 12px 16px; border-bottom: 1px solid #eceef1; font-size: 12px; align-items: center">
+                <span data-l="商品" class="vqa-full" style="overflow: hidden; text-overflow: ellipsis; white-space: nowrap">{{ a.name }}</span>
+                <span data-l="在庫" style="font-family: 'Roboto Mono', monospace; text-align: right; color: {{ a.fg }}; font-weight: 700">{{ a.stock }}</span>
+                <span data-l="閾値" style="font-family: 'Roboto Mono', monospace; text-align: right; color: #6b7280">{{ a.threshold }}</span>
+                <span data-l="状態"><span style="background: {{ a.bg }}; color: {{ a.fg }}; padding: 4px 9px; font-size: 10.5px; border-radius: 2px">{{ a.state }}</span></span>
+                <span data-l=""><button type="button" onClick="{{ a.go }}" style="border: 1px solid #d3d6db; background: #ffffff; padding: 6px 11px; font-size: 11px; border-radius: 3px; cursor: pointer" style-hover="border-color:#1a6b3c;color:#1a6b3c">商品管理へ</button></span>
               </div>
             </sc-for>
           </div>
@@ -807,7 +843,7 @@ class Component extends DCLogic {
     shipCfg: Object.assign({}, SHIP_DEFAULT), shipSaved: false, b2Msg: '', b2Ok: true,
     refundFor: null, rf: { amount: '', reason: '', restock: true },
     nc: { open: false, label: '', note: '', msg: '', ok: false, busy: false }, localCats: [],
-    np: { name: '', sku: '', price: '', stock: '', cat: 'cbd', img: '', body: '', specs: '', notes: '', discType: '', discVal: '', msg: '', ok: false, editId: null }, delFor: null,
+    np: { name: '', sku: '', price: '', stock: '', cat: 'cbd', img: '', heroImg: '', body: '', specs: '', notes: '', discType: '', discVal: '', msg: '', ok: false, editId: null }, delFor: null,
     coaList: (isProd() ? [] : COA).map((c, i) => ({ id: 'demo-' + i, productId: c.id, lot: c.lot, lab: c.lab, thc: c.thc, date: c.date, fileName: c.file === '未添付' ? '' : 'sample.pdf', url: null })),
     cf: { productId: '', lot: '', lab: '', thc: '0.00%（不検出）', date: '', fileName: '', msg: '', ok: false, busy: false }, coaDelFor: null, products: isProd() ? [] : PRODUCTS, customers: isProd() ? [] : CUSTOMERS, codes: isProd() ? [] : CODES, staff: STAFF,
     savedId: null, issueTo: '', segment: 'all',
@@ -854,7 +890,7 @@ class Component extends DCLogic {
     const ymd = d => d.getFullYear() + '/' + String(d.getMonth() + 1).padStart(2, '0') + '/' + String(d.getDate()).padStart(2, '0');
     this.unP = F.subscribeProducts(list => {
       this.setState({ fireEmpty: list.length === 0, fireLoaded: true });
-      this.setState({ products: list.sort((x, y) => (x.sort || 0) - (y.sort || 0)).map(p => ({ id: p.id, name: p.name, sku: p.sku, price: p.price, stock: p.stock, pub: p.published !== false, img: p.img || '', category: p.category || 'cbd', body: p.body || '', specs: p.specs || '', notes: p.notes || '', discountType: p.discountType || '', discountValue: Number(p.discountValue) || 0 })) });
+      this.setState({ products: list.sort((x, y) => (x.sort || 0) - (y.sort || 0)).map(p => ({ id: p.id, name: p.name, sku: p.sku, price: p.price, stock: p.stock, pub: p.published !== false, img: p.img || '', heroImg: p.heroImg || '', category: p.category || 'cbd', body: p.body || '', specs: p.specs || '', notes: p.notes || '', discountType: p.discountType || '', discountValue: Number(p.discountValue) || 0 })) });
     }, e => this.setState({ fireErr: e.code || String(e) }));
     if (this.unSet) this.unSet();
     this.unSet = F.subscribeSettings(st => { if (st) this.setState({ storeSettings: st }); if (st && st.mail && !this.mailDirty) this.setState({ mail: Object.assign({ enabled: false, serviceId: '', templateId: '', publicKey: '' }, st.mail, { serviceId: (st.mail && st.mail.serviceId) || 'service_x3zi1c8', publicKey: (st.mail && st.mail.publicKey) || 'Nx-xtwcYU3kD_5Asi', templateId: (st.mail && st.mail.templateId) || 'template_s1op5rw', contactTemplateId: (st.mail && st.mail.contactTemplateId) || 'template_50xdkqg' }) }); if (st && st.shipping) this.setState({ shipCfg: Object.assign({}, SHIP_DEFAULT, st.shipping) }); }, e => this.setState({ fireErr: e.code || String(e) }));
@@ -1070,15 +1106,15 @@ class Component extends DCLogic {
   }
   npSet(k, v) { this.setState(s => ({ np: Object.assign({}, s.np, { [k]: v, msg: '' }) })); }
   startEdit(p) {
-    this.setState({ np: { name: p.name || '', sku: p.sku || '', price: String(p.price || ''), stock: String(p.stock || ''), cat: p.category || 'cbd', img: p.img || '', body: p.body || (DEFAULT_COPY[p.id] || {}).body || '', specs: p.specs || (DEFAULT_COPY[p.id] || {}).specs || '', notes: p.notes || (DEFAULT_COPY[p.id] || {}).notes || '', discType: p.discountType || '', discVal: p.discountType ? String(p.discountValue || '') : '', msg: '', ok: false, editId: p.id } });
+    this.setState({ np: { name: p.name || '', sku: p.sku || '', price: String(p.price || ''), stock: String(p.stock || ''), cat: p.category || 'cbd', img: p.img || '', heroImg: p.heroImg || '', body: p.body || (DEFAULT_COPY[p.id] || {}).body || '', specs: p.specs || (DEFAULT_COPY[p.id] || {}).specs || '', notes: p.notes || (DEFAULT_COPY[p.id] || {}).notes || '', discType: p.discountType || '', discVal: p.discountType ? String(p.discountValue || '') : '', msg: '', ok: false, editId: p.id } });
     const el = this.npFormEl; if (el) { const sc = el.closest('[data-scroll]') || document.scrollingElement; const top = el.getBoundingClientRect().top - (sc === document.scrollingElement ? 0 : sc.getBoundingClientRect().top) + sc.scrollTop - 80; sc.scrollTo({ top: top, behavior: 'smooth' }); }
   }
-  cancelEdit() { this.setState(s => ({ np: { name: '', sku: '', price: '', stock: '', cat: s.np.cat, img: '', body: '', specs: '', notes: '', discType: '', discVal: '', msg: '', ok: false, editId: null } })); }
+  cancelEdit() { this.setState(s => ({ np: { name: '', sku: '', price: '', stock: '', cat: s.np.cat, img: '', heroImg: '', body: '', specs: '', notes: '', discType: '', discVal: '', msg: '', ok: false, editId: null } })); }
   updateProduct() {
     const n = this.state.np, F = window.VQFire, id = n.editId;
     if (!n.name.trim() || !n.sku.trim() || !n.price) return this.npSet('msg', '商品名・SKU・価格を入力してください。'); const dErr = this.discError(n); if (dErr) return this.npSet('msg', dErr);
-    const data = { name: n.name.trim(), sku: n.sku.trim().toUpperCase(), price: Number(n.price) || 0, stock: Number(n.stock) || 0, category: n.cat, requiresCode: false, img: n.img.trim(), body: n.body.trim(), specs: n.specs.trim(), notes: n.notes.trim(), discountType: n.discType && Number(n.discVal) ? n.discType : '', discountValue: n.discType && Number(n.discVal) ? Number(n.discVal) : 0 };
-    const done = () => this.setState({ savedId: id, np: { name: '', sku: '', price: '', stock: '', cat: n.cat, img: '', body: '', specs: '', notes: '', discType: '', discVal: '', msg: '「' + data.name + '」を更新しました。', ok: true, editId: null } });
+    const data = { name: n.name.trim(), sku: n.sku.trim().toUpperCase(), price: Number(n.price) || 0, stock: Number(n.stock) || 0, category: n.cat, requiresCode: false, img: n.img.trim(), heroImg: (n.heroImg || '').trim(), body: n.body.trim(), specs: n.specs.trim(), notes: n.notes.trim(), discountType: n.discType && Number(n.discVal) ? n.discType : '', discountValue: n.discType && Number(n.discVal) ? Number(n.discVal) : 0 };
+    const done = () => this.setState({ savedId: id, np: { name: '', sku: '', price: '', stock: '', cat: n.cat, img: '', heroImg: '', body: '', specs: '', notes: '', discType: '', discVal: '', msg: '「' + data.name + '」を更新しました。', ok: true, editId: null } });
     if (this.state.fireOn) return F.saveProduct(id, data).then(done).catch(e => this.npSet('msg', F.msg(e)));
     this.setState(s => ({ products: s.products.map(p => p.id === id ? Object.assign({}, p, data) : p) })); done();
   }
@@ -1097,16 +1133,20 @@ class Component extends DCLogic {
     const id = n.sku.trim().toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '') || ('p-' + Date.now());
     if (this.state.products.some(p => p.id === id)) return this.npSet('msg', '同じSKUの商品がすでにあります。');
     const data = { name: n.name.trim(), sku: n.sku.trim().toUpperCase(), price: Number(n.price) || 0, stock: Number(n.stock) || 0, category: n.cat,
-      requiresCode: false, img: n.img.trim(), body: n.body.trim(), specs: n.specs.trim(), notes: n.notes.trim(), discountType: n.discType && Number(n.discVal) ? n.discType : '', discountValue: n.discType && Number(n.discVal) ? Number(n.discVal) : 0, published: true, sort: this.state.products.length };
-    const done = () => this.setState({ np: { name: '', sku: '', price: '', stock: '', cat: n.cat, img: '', body: '', specs: '', notes: '', discType: '', discVal: '', msg: '「' + data.name + '」を追加しました。', ok: true, editId: null } });
+      requiresCode: false, img: n.img.trim(), heroImg: (n.heroImg || '').trim(), body: n.body.trim(), specs: n.specs.trim(), notes: n.notes.trim(), discountType: n.discType && Number(n.discVal) ? n.discType : '', discountValue: n.discType && Number(n.discVal) ? Number(n.discVal) : 0, published: true, sort: this.state.products.length };
+    const done = () => this.setState({ np: { name: '', sku: '', price: '', stock: '', cat: n.cat, img: '', heroImg: '', body: '', specs: '', notes: '', discType: '', discVal: '', msg: '「' + data.name + '」を追加しました。', ok: true, editId: null } });
     if (this.state.fireOn) return F.createProduct(id, data).then(done).catch(e => this.npSet('msg', F.msg(e)));
-    this.setState(s => ({ products: s.products.concat([{ id: id, name: data.name, sku: data.sku, price: data.price, stock: data.stock, pub: true, img: data.img, category: data.category, body: data.body, specs: data.specs, notes: data.notes, discountType: data.discountType, discountValue: data.discountValue }]) })); done();
+    this.setState(s => ({ products: s.products.concat([{ id: id, name: data.name, sku: data.sku, price: data.price, stock: data.stock, pub: true, img: data.img, heroImg: data.heroImg, category: data.category, body: data.body, specs: data.specs, notes: data.notes, discountType: data.discountType, discountValue: data.discountValue }]) })); done();
   }
-  loadImgFile(f) {
+  // field = 'img'（商品画像）か 'heroImg'（トップの大きな画像）。1つの商品データは約1MBまでなので、2つの画像の合計がそれを超えないように圧縮する
+  loadImgFile(f, field) {
+    field = field || 'img';
     if (!/^image\//.test(f.type)) return this.npSet('msg', '画像ファイルを選択してください。');
+    const other = String((field === 'img' ? this.state.np.heroImg : this.state.np.img) || '');
+    const LIMIT = Math.max(150000, Math.min(field === 'img' ? 700000 : 500000, 960000 - (other.startsWith('data:') ? other.length : 0)));
     const url = URL.createObjectURL(f), im = new Image();
     im.onload = () => {
-      const max = 800, k = Math.min(1, max / Math.max(im.width, im.height));
+      const max = field === 'img' ? 800 : 900, k = Math.min(1, max / Math.max(im.width, im.height));
       const c = document.createElement('canvas'); c.width = Math.round(im.width * k); c.height = Math.round(im.height * k);
       const ctx = c.getContext('2d');
       const alpha = /png|webp|gif/.test(f.type);
@@ -1114,10 +1154,10 @@ class Component extends DCLogic {
       ctx.drawImage(im, 0, 0, c.width, c.height);
       URL.revokeObjectURL(url);
       let q = 0.85, d = alpha ? c.toDataURL('image/png') : c.toDataURL('image/jpeg', q);
-      if (alpha && d.length > 700000) { q = 0.9; d = c.toDataURL('image/webp', q); if (!/^data:image\/webp/.test(d)) d = ''; while (d && d.length > 700000 && q > 0.4) { q -= 0.1; d = c.toDataURL('image/webp', q); } }
-      if (!d || d.length > 700000) { ctx.globalCompositeOperation = 'destination-over'; ctx.fillStyle = '#ffffff'; ctx.fillRect(0, 0, c.width, c.height); q = 0.85; d = c.toDataURL('image/jpeg', q);
-        while (d.length > 700000 && q > 0.4) { q -= 0.1; d = c.toDataURL('image/jpeg', q); } }
-      this.setState(s => ({ np: Object.assign({}, s.np, { img: d, msg: '画像を読み込みました（' + Math.round(d.length * 0.75 / 1024) + 'KB）', ok: true }) }));
+      if (alpha && d.length > LIMIT) { q = 0.9; d = c.toDataURL('image/webp', q); if (!/^data:image\/webp/.test(d)) d = ''; while (d && d.length > LIMIT && q > 0.4) { q -= 0.1; d = c.toDataURL('image/webp', q); } }
+      if (!d || d.length > LIMIT) { ctx.globalCompositeOperation = 'destination-over'; ctx.fillStyle = '#ffffff'; ctx.fillRect(0, 0, c.width, c.height); q = 0.85; d = c.toDataURL('image/jpeg', q);
+        while (d.length > LIMIT && q > 0.4) { q -= 0.1; d = c.toDataURL('image/jpeg', q); } }
+      this.setState(s => ({ np: Object.assign({}, s.np, { [field]: d, msg: (field === 'img' ? '商品画像' : 'トップ画像') + 'を読み込みました（' + Math.round(d.length * 0.75 / 1024) + 'KB）', ok: true }) }));
     };
     im.onerror = () => { URL.revokeObjectURL(url); this.npSet('msg', '画像を読み込めませんでした。'); };
     im.src = url;
@@ -1388,7 +1428,14 @@ class Component extends DCLogic {
       npImgPreview: s.np.img ? "'" + safeImg(s.np.img) + "'" : 'none',
       npImgUrlField: s.np.img.startsWith('data:') ? '' : s.np.img,
       npImgBtn: s.np.img.startsWith('data:') ? '画像を変更' : 'ファイルを選択',
-      pickNpImg: e => { const f = e.target.files && e.target.files[0]; e.target.value = ''; if (f) this.loadImgFile(f); },
+      npHeroPreview: s.np.heroImg ? "'" + safeImg(s.np.heroImg) + "'" : 'none',
+      npHeroUrlField: (s.np.heroImg || '').startsWith('data:') ? '' : (s.np.heroImg || ''),
+      npHeroBtn: (s.np.heroImg || '').startsWith('data:') ? '画像を変更' : 'ファイルを選択',
+      npHasHero: !!s.np.heroImg,
+      pickNpHero: e => { const f = e.target.files && e.target.files[0]; e.target.value = ''; if (f) this.loadImgFile(f, 'heroImg'); },
+      setNpHero: e => this.npSet('heroImg', e.target.value),
+      clearNpHero: () => this.npSet('heroImg', ''),
+      pickNpImg: e => { const f = e.target.files && e.target.files[0]; e.target.value = ''; if (f) this.loadImgFile(f, 'img'); },
       addProduct: () => this.addProduct(), cancelEdit: () => this.cancelEdit(),
       npEditing: !!s.np.editId, npTitle: s.np.editId ? '商品を編集' : '商品を追加', npBtn: s.np.editId ? '更新' : '追加',
       npFormBd: s.np.editId ? '#16181c' : '#e0e2e6', npFormRef: el => { this.npFormEl = el; },
