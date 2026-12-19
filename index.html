@@ -1534,8 +1534,16 @@ const orderMailParams = (o, st, shop) => {
   return { to_email: o.email, to_name: o.customer || 'お客様', order_no: o.no, order_date: o.date, items: items,
     subtotal: '¥' + Number(o.subtotal || 0).toLocaleString('ja-JP'), shipping: o.shippingFee ? '¥' + Number(o.shippingFee).toLocaleString('ja-JP') : '無料',
     total: '¥' + Number(o.total || 0).toLocaleString('ja-JP'), pay_info: payInfo, ship_to: o.shipTo || '',
-    mypage_url: shop.url, shop_name: shop.name };
+    order_summary: orderSummary(o), history_url: shop.url + '#orders', mypage_url: shop.url, shop_name: shop.name };
 };
+const yenJ = v => '¥' + Number(v || 0).toLocaleString('ja-JP');
+// 注文内容のまとめ（メールの {{order_summary}}。管理画面の発送通知メールと同じ書式）
+const orderSummary = o => ['ご注文番号：' + o.no, 'ご注文日：' + (o.date || '')]
+  .concat(['', '【ご注文内容】'], (o.lines || []).map(l => '・' + (l.name || l.id || '') + ' × ' + l.qty + (l.price ? '　' + yenJ(l.price * l.qty) : '')))
+  .concat(o.couponDiscount ? ['クーポン割引（' + (o.couponCode || '') + '）　−' + yenJ(o.couponDiscount)] : [])
+  .concat(o.pointsUsed ? ['ポイント利用（' + Number(o.pointsUsed).toLocaleString('ja-JP') + 'pt）　−' + yenJ(o.pointsUsed)] : [])
+  .concat(['送料　' + (o.shippingFee ? yenJ(o.shippingFee) : '無料'), 'お支払い合計　' + yenJ(o.total)])
+  .concat(o.shipTo ? ['', '【お届け先】', o.shipTo] : []).join('\n');
 
 // 領収書兼納品書（お客様がマイページから印刷・PDF保存）— 管理画面と同じ書式
 const rcEsc = v => String(v == null ? '' : v).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
@@ -1739,6 +1747,8 @@ class Component extends DCLogic {
       this.unS = F.subscribeSettings(st => { setCustomGroups(st); this.setState({ settings: st }); }, e => console.warn('[VQFire settings]', e.code || e));
       if (F.user) this.fireAuth(F.user); };
     if (window.VQFire) fireStart(); else window.addEventListener('vqfire-ready', fireStart, { once: true });
+    // メールの「注文履歴」リンク（…/#orders）：ログイン中なら注文履歴、未ログインならログイン画面（ログイン後に注文履歴が開く）
+    if (/^#(orders|mypage)$/.test(location.hash)) { this.wantOrders = true; setTimeout(() => { if (this.wantOrders) { this.wantOrders = false; this.goAccount(); } }, 2500); }
   }
   componentWillUnmount() { if (this.unL) this.unL(); clearTimeout(this.toastT); clearInterval(this.timer); clearInterval(this.sessTimer); if (this.unsub) this.unsub(); if (this.unP) this.unP(); if (this.unS) this.unS(); window.removeEventListener('vqfire-auth', this.onFire); }
   shipRule() { const st = this.state.settings || {}; return { th: st.freeShippingThreshold ?? this.props.freeShipThreshold ?? 8000, fee: st.shippingFee ?? 550 }; }
@@ -1749,6 +1759,7 @@ class Component extends DCLogic {
     if (!ss || ss.kind !== 'fire') { if (window.VQFire) window.VQFire.signOut().catch(() => {}); return; }
     if ((this.state.user && this.state.user.fire) || (this.state.admin && this.state.admin.fire)) return;
     this.applyFireUser(u, false);
+    if (this.wantOrders) { this.wantOrders = false; setTimeout(() => this.goAccount(), 0); }
   }
   applyFireUser(u, nav) {
     if (u.role === 'admin') {
