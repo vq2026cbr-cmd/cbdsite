@@ -28,7 +28,7 @@
   /* v_Q motion layer 2026-11-17 */
   .vq-ticker { overflow: hidden; border-bottom: 1px solid rgba(232,232,232,0.14); height: 30px; display: flex; align-items: center; }
   .vq-ticker-track { display: flex; width: max-content; animation: vq-marquee 38s linear infinite; }
-  .vq-ticker-track span { font-family: Jost, 'Noto Sans JP', sans-serif; font-size: 11px; letter-spacing: 0.28em; color: #a3a3a3; white-space: nowrap; padding: 0 28px; position: relative; }
+  .vq-ticker-track span { font-family: Jost, 'Noto Sans JP', sans-serif; font-size: 11px; letter-spacing: 0.28em; color: #e8e8e8; white-space: nowrap; padding: 0 28px; position: relative; }
   .vq-ticker-track span::after { content: ""; position: absolute; right: -2px; top: 50%; width: 4px; height: 1px; background: #5a5a58; }
   .vq-head:hover .vq-ticker-track { animation-play-state: paused; }
   .vq-link { position: relative; }
@@ -63,17 +63,17 @@
   .vq-soon { position: absolute; left: 0; right: 0; top: 46%; text-align: center; font-family: Jost, 'Noto Sans JP', sans-serif; font-size: 11px; letter-spacing: 0.5em; color: #e8e8e8; opacity: 0; }
   .vq-grain { position: absolute; inset: -50%; opacity: 0.045; pointer-events: none; background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E"); }
   .vq-copy { position: absolute; left: max(32px, calc((100% - 1400px) / 2 + 32px)); bottom: 210px; width: min(340px, 30%); color: #e8e8e8; opacity: 0; }
-  .vq-eyebrow { font-family: Jost, sans-serif; font-size: 11px; font-weight: 400; letter-spacing: 0.42em; color: rgba(232,232,232,0.55); margin-bottom: 22px; }
+  .vq-eyebrow { font-family: Jost, sans-serif; font-size: 11px; font-weight: 400; letter-spacing: 0.42em; color: #e8e8e8; margin-bottom: 22px; }
   .vq-h { font-family: Jost, sans-serif; font-size: clamp(28px, 2.6vw, 40px); font-weight: 200; letter-spacing: 0.14em; line-height: 1.25; }
   .vq-h em { font-style: normal; font-weight: 400; }
-  .vq-jp { margin-top: 18px; font-size: 13px; font-weight: 400; letter-spacing: 0.12em; line-height: 2; color: rgba(232,232,232,0.7); }
+  .vq-jp { margin-top: 18px; font-size: 13px; font-weight: 400; letter-spacing: 0.12em; line-height: 2; color: #e8e8e8; }
   .vq-cta { margin-top: 30px; display: inline-flex; align-items: center; gap: 16px; background: none; border: none; padding: 0; color: #e8e8e8; font-family: Jost, 'Noto Sans JP', sans-serif; font-size: 12px; letter-spacing: 0.32em; cursor: pointer; }
   .vq-cta i { display: block; width: 56px; height: 1px; background: currentColor; transition: width 500ms cubic-bezier(.2,.7,.2,1); }
   .vq-cta:hover i { width: 96px; }
   .vq-price { margin-top: 22px; display: flex; align-items: baseline; flex-wrap: wrap; gap: 6px 12px; font-family: Jost, 'Noto Sans JP', sans-serif; }
   .vq-yen { font-size: 26px; font-weight: 300; letter-spacing: 0.06em; color: #e8e8e8; }
-  .vq-was { font-size: 14px; color: rgba(232,232,232,0.6); text-decoration: line-through; }
-  .vq-tax { font-size: 11px; letter-spacing: 0.1em; color: rgba(232,232,232,0.6); }
+  .vq-was { font-size: 14px; color: #e8e8e8; text-decoration: line-through; }
+  .vq-tax { font-size: 11px; letter-spacing: 0.1em; color: #e8e8e8; }
   .vq-off { align-self: center; background: #d92d20; color: #e8e8e8; font-size: 12px; font-weight: 600; letter-spacing: 0.08em; padding: 4px 10px; border-radius: 2px; }
   .vq-pager { position: absolute; right: max(32px, calc((100% - 1400px) / 2 + 32px)); bottom: 216px; z-index: 5; display: flex; flex-direction: column; gap: 14px; align-items: flex-end; }
   .vq-pager button { display: flex; align-items: center; gap: 12px; background: none; border: none; padding: 0; cursor: pointer; font-family: Jost, sans-serif; font-size: 11px; letter-spacing: 0.2em; }
@@ -138,7 +138,7 @@
 <sc-if value="{{ adminPreview }}" hint-placeholder-val="{{ false }}">
   <div style="position: sticky; top: 0; z-index: 200; background: #16181c; color: #e8e8e8; display: flex; align-items: center; gap: 14px; padding: 10px 24px; font-size: 13px; flex-wrap: wrap">
     <span style="font-family: Jost, 'Noto Sans JP', sans-serif; font-size: 11px; letter-spacing: 0.2em; color: #8fd1a8">ADMIN</span>
-    <span style="color: rgba(232,232,232,0.75)">管理者としてストアを表示しています</span>
+    <span style="color: #e8e8e8">管理者としてストアを表示しています</span>
     <button type="button" onClick="{{ backToAdmin }}" style="margin-left: auto; border: 1px solid rgba(232,232,232,0.4); background: transparent; color: #e8e8e8; padding: 7px 16px; border-radius: 999px; font-family: inherit; font-size: 12px; cursor: pointer" style-hover="background:#e8e8e8;color:#16181c">管理画面に戻る</button>
   </div>
 </sc-if>
@@ -150,9 +150,9 @@
         <img src="assets/vq-s/logo-light2.png" alt="v_Q" style="height: 110px; width: auto; display: block" />
         <div style="font-family: Jost, 'Noto Sans JP', sans-serif; font-size: 18px; font-weight: 300; letter-spacing: 0.34em; color: #e8e8e8; line-height: 1.8">CHOOSE<br />YOUR VIBE.</div>
         <div style="font-size: 24px; font-weight: 500; line-height: 1.6; color: #e8e8e8; margin-top: 12px">あなたは20歳以上ですか？</div>
-        <p style="font-size: 15px; line-height: 2; color: #c4c4c4; margin: 0">当サイトは20歳以上の方を対象とした製品を取り扱っています。</p>
+        <p style="font-size: 15px; line-height: 2; color: #e8e8e8; margin: 0">当サイトは20歳以上の方を対象とした製品を取り扱っています。</p>
         <div style="display: flex; gap: 12px; flex-wrap: wrap"><button type="button" onClick="{{ acceptAge }}" style="border: none; background: #e8e8e8; color: #1c1c1c; padding: 18px 40px; border-radius: 999px; font-family: inherit; font-size: 15px; font-weight: 500; letter-spacing: 0.06em; cursor: pointer; display: inline-flex; align-items: center; justify-content: center; gap: 12px; transition: background 200ms; min-width: 240px" style-hover="background:#e8e8e8">はい、20歳以上です</button><button type="button" onClick="{{ declineAge }}" style="border: none; background: transparent; color: #e8e8e8; box-shadow: inset 0 0 0 1px #e8e8e8; padding: 18px 40px; border-radius: 999px; font-family: inherit; font-size: 15px; font-weight: 500; letter-spacing: 0.06em; cursor: pointer; display: inline-flex; align-items: center; justify-content: center; gap: 12px; transition: background 200ms; min-width: 140px" style-hover="background:#e8e8e8;color:#1c1c1c">いいえ</button></div>
-        <div style="font-size: 12px; color: #a3a3a3">20歳未満の方への販売は行っておりません。</div>
+        <div style="font-size: 12px; color: #e8e8e8">20歳未満の方への販売は行っておりません。</div>
       </div>
     </div>
   </sc-if>
@@ -162,7 +162,7 @@
       <div style="max-width: 420px; display: flex; flex-direction: column; align-items: center; gap: 22px">
         <img src="assets/vq-s/logo-light2.png" alt="v_Q" style="height: 72px; width: auto; display: block" />
         <div style="font-size: 22px; font-weight: 500">ご利用いただけません</div>
-        <p style="font-size: 15px; line-height: 2; color: #c4c4c4; margin: 0">20歳未満の方への販売は行っておりません。ご理解のほどよろしくお願いいたします。</p>
+        <p style="font-size: 15px; line-height: 2; color: #e8e8e8; margin: 0">20歳未満の方への販売は行っておりません。ご理解のほどよろしくお願いいたします。</p>
         <button type="button" onClick="{{ retryAge }}" style="border: 1px solid #e8e8e8; background: transparent; color: #e8e8e8; padding: 12px 28px; border-radius: 999px; font-family: inherit; font-size: 14px; cursor: pointer">年齢確認に戻る</button>
       </div>
     </div>
@@ -172,9 +172,9 @@
   <div style="position: sticky; top: 0; z-index: 40; background: rgba(28,28,28,0.92); backdrop-filter: blur(16px); border-bottom: 1px solid rgba(232,232,232,0.14)" class="vq-head">
     <div class="vq-ticker" aria-hidden="true"><div class="vq-ticker-track"><sc-for list="{{ tickerItems }}" as="t" hint-placeholder-count="8"><span>{{ t }}</span></sc-for></div></div>
     <div style="max-width: 1400px; margin: 0 auto; padding: 0 32px; min-height: 84px; display: grid; grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr); align-items: center; gap: 24px">
-      <nav style="display: flex; gap: 28px; align-items: center; flex-wrap: wrap"><a href="#" onClick="{{ goList }}" style="font-size: 15px; font-weight: 400; color: #e8e8e8; display: flex; align-items: center; gap: 6px; white-space: nowrap" style-hover="color:#e8e8e8" class="vq-link">v_Q POD<span style="font-size: 9px; opacity: 0.5">▼</span></a><a href="#" onClick="{{ goList }}" style="font-size: 15px; font-weight: 400; color: #e8e8e8; display: flex; align-items: center; gap: 6px; white-space: nowrap" style-hover="color:#e8e8e8" class="vq-link">PRODUCTS</a><a href="#" onClick="{{ goHome }}" style="font-size: 15px; font-weight: 400; color: #e8e8e8; display: flex; align-items: center; gap: 6px; white-space: nowrap" style-hover="color:#e8e8e8" class="vq-link">v_Qを知る<span style="font-size: 9px; opacity: 0.5">▼</span></a></nav>
+      <nav style="display: flex; gap: 28px; align-items: center; flex-wrap: wrap"><a href="#" onClick="{{ goList }}" style="font-size: 15px; font-weight: 400; color: #e8e8e8; display: flex; align-items: center; gap: 6px; white-space: nowrap" style-hover="color:#e8e8e8" class="vq-link">v_Q POD<span style="font-size: 9px">▼</span></a><a href="#" onClick="{{ goList }}" style="font-size: 15px; font-weight: 400; color: #e8e8e8; display: flex; align-items: center; gap: 6px; white-space: nowrap" style-hover="color:#e8e8e8" class="vq-link">PRODUCTS</a><a href="#" onClick="{{ goHome }}" style="font-size: 15px; font-weight: 400; color: #e8e8e8; display: flex; align-items: center; gap: 6px; white-space: nowrap" style-hover="color:#e8e8e8" class="vq-link">v_Qを知る<span style="font-size: 9px">▼</span></a></nav>
       <a href="#" onClick="{{ goHome }}" style="display: flex; align-items: center; justify-content: center" aria-label="v_Q"><img src="assets/vq-s/logo-light2.png" alt="v_Q" style="height: 44px; width: auto; display: block" /></a>
-      <div style="display: flex; gap: 24px; align-items: center; justify-content: flex-end; flex-wrap: wrap"><a href="#" onClick="{{ goAccount }}" style="font-size: 15px; font-weight: 400; color: #e8e8e8; display: flex; align-items: center; gap: 6px; white-space: nowrap" style-hover="color:#e8e8e8" class="vq-link">会員サービス<span style="font-size: 9px; opacity: 0.5">▼</span></a><a href="#" onClick="{{ noop }}" style="font-size: 15px; font-weight: 400; color: #e8e8e8; display: flex; align-items: center; gap: 6px; white-space: nowrap" style-hover="color:#e8e8e8" class="vq-link">お知らせ</a><div style="display: flex; gap: 4px"><a href="#" onClick="{{ goAccount }}" style="position: relative; width: 40px; height: 40px; display: flex; align-items: center; justify-content: center; color: #e8e8e8; border-radius: 50%" style-hover="background:#272727"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4"><circle cx="12" cy="8" r="4"></circle><path d="M4 21c1.5-4 4.5-6 8-6s6.5 2 8 6"></path></svg></a><a href="#" onClick="{{ goCart }}" style="position: relative; width: 40px; height: 40px; display: flex; align-items: center; justify-content: center; color: #e8e8e8; border-radius: 50%" style-hover="background:#272727"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4"><path d="M5 8h14l-1 13H6L5 8z"></path><path d="M9 8V6a3 3 0 0 1 6 0v2"></path></svg><span style="position: absolute; bottom: 2px; right: 0; min-width: 18px; height: 18px; border-radius: 999px; background: rgba(232,232,232,0.24); color: #e8e8e8; font-size: 11px; display: flex; align-items: center; justify-content: center">{{ cartCount }}</span></a></div></div>
+      <div style="display: flex; gap: 24px; align-items: center; justify-content: flex-end; flex-wrap: wrap"><a href="#" onClick="{{ goAccount }}" style="font-size: 15px; font-weight: 400; color: #e8e8e8; display: flex; align-items: center; gap: 6px; white-space: nowrap" style-hover="color:#e8e8e8" class="vq-link">会員サービス<span style="font-size: 9px">▼</span></a><a href="#" onClick="{{ noop }}" style="font-size: 15px; font-weight: 400; color: #e8e8e8; display: flex; align-items: center; gap: 6px; white-space: nowrap" style-hover="color:#e8e8e8" class="vq-link">お知らせ</a><div style="display: flex; gap: 4px"><a href="#" onClick="{{ goAccount }}" style="position: relative; width: 40px; height: 40px; display: flex; align-items: center; justify-content: center; color: #e8e8e8; border-radius: 50%" style-hover="background:#272727"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4"><circle cx="12" cy="8" r="4"></circle><path d="M4 21c1.5-4 4.5-6 8-6s6.5 2 8 6"></path></svg></a><a href="#" onClick="{{ goCart }}" style="position: relative; width: 40px; height: 40px; display: flex; align-items: center; justify-content: center; color: #e8e8e8; border-radius: 50%" style-hover="background:#272727"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4"><path d="M5 8h14l-1 13H6L5 8z"></path><path d="M9 8V6a3 3 0 0 1 6 0v2"></path></svg><span style="position: absolute; bottom: 2px; right: 0; min-width: 18px; height: 18px; border-radius: 999px; background: rgba(232,232,232,0.24); color: #e8e8e8; font-size: 11px; display: flex; align-items: center; justify-content: center">{{ cartCount }}</span></a></div></div>
     </div>
   </div>
 
@@ -210,9 +210,9 @@
 
       <div style="max-width: 1400px; margin: 0 auto; padding: 120px 32px 0">
         <div style="display: flex; flex-direction: column; gap: 24px; margin-bottom: 48px">
-          <span style="font-family: Jost, 'Noto Sans JP', sans-serif; font-size: 13px; font-weight: 400; letter-spacing: 0.32em; color: #a3a3a3">CHOOSE YOUR VIBE.</span>
+          <span style="font-family: Jost, 'Noto Sans JP', sans-serif; font-size: 13px; font-weight: 400; letter-spacing: 0.32em; color: #e8e8e8">CHOOSE YOUR VIBE.</span>
           <h2 style="font-size: clamp(36px, 5.4vw, 76px); font-weight: 500; line-height: 1.2; margin: 0">その日の気分で、選ぶ。</h2>
-          <p style="font-size: 17px; line-height: 1.9; color: #c4c4c4; margin: 0">{{ vibeLine }}</p>
+          <p style="font-size: 17px; line-height: 1.9; color: #e8e8e8; margin: 0">{{ vibeLine }}</p>
         </div>
         <div class="vq-swipe vq-swipe-s" style="display: grid; grid-template-columns: repeat(auto-fit, minmax(170px, 1fr)); gap: 16px">
           <sc-for list="{{ vibes }}" as="c" hint-placeholder-count="4">
@@ -220,8 +220,8 @@
               <span style="display: block; aspect-ratio: 4 / 5; overflow: hidden"><span class="vq-zoom" style="display: block; width: 100%; height: 100%; background-image: url('{{ c.img }}'); background-size: cover; background-position: center 40%"></span></span>
               <span style="padding: 26px 26px 28px; display: flex; flex-direction: column; gap: 8px">
                 <span style="font-family: Jost, 'Noto Sans JP', sans-serif; font-size: 26px; font-weight: 300; letter-spacing: 0.3em">{{ c.en }}</span>
-                <span style="font-family: Jost, 'Noto Sans JP', sans-serif; font-size: 13px; letter-spacing: 0.2em; opacity: 0.8">{{ c.sub }}</span>
-                <sc-if value="{{ c.hasPrice }}" hint-placeholder-val="{{ true }}"><span style="display: flex; align-items: baseline; flex-wrap: wrap; gap: 4px 10px; margin-top: 6px; font-family: Jost, 'Noto Sans JP', sans-serif"><sc-if value="{{ c.hasOff }}" hint-placeholder-val="{{ false }}"><span style="font-size: 13px; opacity: 0.65; text-decoration: line-through">{{ c.was }}</span></sc-if><span style="font-size: 20px; font-weight: 400; letter-spacing: 0.04em">{{ c.price }}</span><span style="font-size: 11px; opacity: 0.75">税込</span><sc-if value="{{ c.hasOff }}" hint-placeholder-val="{{ false }}"><span style="align-self: center; background: #d92d20; color: #e8e8e8; font-size: 11px; font-weight: 600; letter-spacing: 0.08em; padding: 3px 8px; border-radius: 2px">{{ c.off }}</span></sc-if></span></sc-if>
+                <span style="font-family: Jost, 'Noto Sans JP', sans-serif; font-size: 13px; letter-spacing: 0.2em">{{ c.sub }}</span>
+                <sc-if value="{{ c.hasPrice }}" hint-placeholder-val="{{ true }}"><span style="display: flex; align-items: baseline; flex-wrap: wrap; gap: 4px 10px; margin-top: 6px; font-family: Jost, 'Noto Sans JP', sans-serif"><sc-if value="{{ c.hasOff }}" hint-placeholder-val="{{ false }}"><span style="font-size: 13px; text-decoration: line-through">{{ c.was }}</span></sc-if><span style="font-size: 20px; font-weight: 400; letter-spacing: 0.04em">{{ c.price }}</span><span style="font-size: 11px">税込</span><sc-if value="{{ c.hasOff }}" hint-placeholder-val="{{ false }}"><span style="align-self: center; background: #d92d20; color: #e8e8e8; font-size: 11px; font-weight: 600; letter-spacing: 0.08em; padding: 3px 8px; border-radius: 2px">{{ c.off }}</span></sc-if></span></sc-if>
                 <span style="font-size: 14px; margin-top: 10px; text-decoration: underline; text-underline-offset: 4px">詳しく見る →</span>
               </span>
             </button>
@@ -240,9 +240,9 @@
                 <span style="position: absolute; inset: 0; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 12px; padding: 24px; text-align: center">
                   <sc-if value="{{ g.isRef }}" hint-placeholder-val="{{ false }}"><svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><rect x="5" y="11" width="14" height="10" rx="1"></rect><path d="M8 11V8a4 4 0 0 1 8 0v3"></path></svg></sc-if>
                   <span style="font-size: clamp(30px, 3.4vw, 48px); font-weight: 700; line-height: 1.2; text-shadow: 0 2px 16px rgba(0,0,0,0.35)">{{ g.label }}</span>
-                  <span style="font-family: Jost, 'Noto Sans JP', sans-serif; font-size: 13px; letter-spacing: 0.3em; opacity: 0.9">{{ g.count }}</span>
+                  <span style="font-family: Jost, 'Noto Sans JP', sans-serif; font-size: 13px; letter-spacing: 0.3em">{{ g.count }}</span>
                 </span>
-                <span style="position: absolute; left: 20px; bottom: 16px; font-size: 13px; color: rgba(232,232,232,0.85)">※画像はイメージです。</span>
+                <span style="position: absolute; left: 20px; bottom: 16px; font-size: 13px; color: #e8e8e8">※画像はイメージです。</span>
               </button>
             </sc-for>
           </div>
@@ -253,49 +253,48 @@
         <div class="vq-swipe" style="display: grid; grid-template-columns: repeat(auto-fit, minmax(320px, 1fr)); gap: 16px">
           <sc-for list="{{ features }}" as="f" hint-placeholder-count="2">
           <div style="position: relative; min-height: 520px; background-color: #272727; background-image: linear-gradient(180deg, rgba(28,28,28,0) 40%, rgba(28,28,28,0.85) 100%), url('{{ f.img }}'); background-size: cover; background-position: center; color: #e8e8e8; display: flex; flex-direction: column; justify-content: flex-end; padding: 40px; gap: 14px">
-            <span style="font-family: Jost, 'Noto Sans JP', sans-serif; font-size: 13px; font-weight: 400; letter-spacing: 0.32em; color: rgba(232,232,232,0.75)">{{ f.label }}</span>
+            <span style="font-family: Jost, 'Noto Sans JP', sans-serif; font-size: 13px; font-weight: 400; letter-spacing: 0.32em; color: #e8e8e8">{{ f.label }}</span>
             <div style="font-size: clamp(24px, 2.6vw, 32px); font-weight: 500; line-height: 1.5">{{ f.jp }}</div>
             <div><button type="button" onClick="{{ f.open }}" style="border: none; background: transparent; color: #e8e8e8; box-shadow: inset 0 0 0 1px rgba(232,232,232,0.7); padding: 18px 40px; border-radius: 999px; font-family: inherit; font-size: 15px; font-weight: 500; letter-spacing: 0.06em; cursor: pointer; display: inline-flex; align-items: center; justify-content: center; gap: 12px; transition: background 200ms" style-hover="background:#e8e8e8;color:#1c1c1c">詳しく見る</button></div>
           </div>
           </sc-for>
         </div>
-        <div style="font-size: 12px; color: #a3a3a3; margin-top: 14px">※画像はイメージです。実際の商品とは異なる場合があります。</div>
+        <div style="font-size: 12px; color: #e8e8e8; margin-top: 14px">※画像はイメージです。実際の商品とは異なる場合があります。</div>
       </div>
 
       <div style="margin-top: 120px; background: #1c1c1c; color: #e8e8e8">
         <div style="max-width: 1400px; margin: 0 auto; padding: 110px 32px; display: grid; grid-template-columns: repeat(auto-fit, minmax(320px, 1fr)); gap: 56px; align-items: center">
           <div style="display: flex; flex-direction: column; gap: 26px">
-            <div style="display: flex; flex-direction: column; gap: 14px"><span style="font-family: Jost, 'Noto Sans JP', sans-serif; font-size: 13px; font-weight: 400; letter-spacing: 0.32em; color: rgba(232,232,232,0.7)">QUALITY</span><h2 style="font-size: clamp(28px, 3.4vw, 42px); font-weight: 500; line-height: 1.4; margin: 0; color: #e8e8e8">品質を、数字で見せる。</h2></div>
+            <div style="display: flex; flex-direction: column; gap: 14px"><span style="font-family: Jost, 'Noto Sans JP', sans-serif; font-size: 13px; font-weight: 400; letter-spacing: 0.32em; color: #e8e8e8">QUALITY</span><h2 style="font-size: clamp(28px, 3.4vw, 42px); font-weight: 500; line-height: 1.4; margin: 0; color: #e8e8e8">品質を、数字で見せる。</h2></div>
             <div style="font-family: Jost, 'Noto Sans JP', sans-serif; font-weight: 200; font-size: clamp(64px, 9vw, 128px); line-height: 0.9; letter-spacing: 0.02em">THC 0.00%</div>
-            <p style="font-size: 16px; line-height: 1.95; color: rgba(232,232,232,0.75); margin: 0; max-width: 480px">全ロットで第三者機関の分析を実施。成分分析書（COA）はロット番号から製品ページで確認できます。</p>
+            <p style="font-size: 16px; line-height: 1.95; color: #e8e8e8; margin: 0; max-width: 480px">全ロットで第三者機関の分析を実施。成分分析書（COA）はロット番号から製品ページで確認できます。</p>
           </div>
           <div style="display: flex; flex-direction: column; border-top: 1px solid rgba(232,232,232,0.16)">
-            <div style="padding: 28px 0; border-bottom: 1px solid rgba(232,232,232,0.16); display: flex; gap: 28px; align-items: baseline"><span style="font-family: Jost, 'Noto Sans JP', sans-serif; font-size: 14px; font-weight: 300; letter-spacing: 0.2em; color: rgba(232,232,232,0.55)">01</span><div><div style="font-size: 18px; font-weight: 500">第三者機関で全ロット検査</div><div style="font-size: 14px; color: rgba(232,232,232,0.6); margin-top: 6px">COAを製品ページで公開</div></div></div>
-            <div style="padding: 28px 0; border-bottom: 1px solid rgba(232,232,232,0.16); display: flex; gap: 28px; align-items: baseline"><span style="font-family: Jost, 'Noto Sans JP', sans-serif; font-size: 14px; font-weight: 300; letter-spacing: 0.2em; color: rgba(232,232,232,0.55)">02</span><div><div style="font-size: 18px; font-weight: 500">510規格・国内製造</div><div style="font-size: 14px; color: rgba(232,232,232,0.6); margin-top: 6px">すべて1.0 mL</div></div></div>
-            <div style="padding: 28px 0; border-bottom: 1px solid rgba(232,232,232,0.16); display: flex; gap: 28px; align-items: baseline"><span style="font-family: Jost, 'Noto Sans JP', sans-serif; font-size: 14px; font-weight: 300; letter-spacing: 0.2em; color: rgba(232,232,232,0.55)">03</span><div><div style="font-size: 18px; font-weight: 500">ご注文から3営業日以内に発送</div><div style="font-size: 14px; color: rgba(232,232,232,0.6); margin-top: 6px">¥{{ freeShipLabel }}以上で送料無料</div></div></div>
+            <div style="padding: 28px 0; border-bottom: 1px solid rgba(232,232,232,0.16); display: flex; gap: 28px; align-items: baseline"><span style="font-family: Jost, 'Noto Sans JP', sans-serif; font-size: 14px; font-weight: 300; letter-spacing: 0.2em; color: #e8e8e8">01</span><div><div style="font-size: 18px; font-weight: 500">第三者機関で全ロット検査</div><div style="font-size: 14px; color: #e8e8e8; margin-top: 6px">COAを製品ページで公開</div></div></div>
+            <div style="padding: 28px 0; border-bottom: 1px solid rgba(232,232,232,0.16); display: flex; gap: 28px; align-items: baseline"><span style="font-family: Jost, 'Noto Sans JP', sans-serif; font-size: 14px; font-weight: 300; letter-spacing: 0.2em; color: #e8e8e8">02</span><div><div style="font-size: 18px; font-weight: 500">510規格・国内製造</div><div style="font-size: 14px; color: #e8e8e8; margin-top: 6px">すべて1.0 mL</div></div></div>
+            <div style="padding: 28px 0; border-bottom: 1px solid rgba(232,232,232,0.16); display: flex; gap: 28px; align-items: baseline"><span style="font-family: Jost, 'Noto Sans JP', sans-serif; font-size: 14px; font-weight: 300; letter-spacing: 0.2em; color: #e8e8e8">03</span><div><div style="font-size: 18px; font-weight: 500">ご注文から3営業日以内に発送</div><div style="font-size: 14px; color: #e8e8e8; margin-top: 6px">¥{{ freeShipLabel }}以上で送料無料</div></div></div>
           </div>
         </div>
       </div>
 
       <div style="max-width: 1400px; margin: 0 auto; padding: 120px 32px 0">
-        <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(320px, 1fr)); gap: 64px; align-items: center">
-          <div style="aspect-ratio: 5 / 4; background-color: #272727; background-image: url('assets/vq-s/vanquish-flat.jpg'); background-size: cover; background-position: center"></div>
+        <div style="display: grid; grid-template-columns: minmax(0, 1fr); max-width: 760px; gap: 64px; align-items: center">
           <div style="display: flex; flex-direction: column; gap: 24px; align-items: flex-start">
-            <span style="font-family: Jost, 'Noto Sans JP', sans-serif; font-size: 13px; font-weight: 400; letter-spacing: 0.32em; color: #a3a3a3">MEMBERSHIP</span>
+            <span style="font-family: Jost, 'Noto Sans JP', sans-serif; font-size: 13px; font-weight: 400; letter-spacing: 0.32em; color: #e8e8e8">MEMBERSHIP</span>
             <h2 style="font-size: clamp(28px, 3.2vw, 40px); font-weight: 500; line-height: 1.5; margin: 0">v_Q は会員制の<br />メンバーズストアです。</h2>
-            <p style="font-size: 16px; line-height: 2; color: #c4c4c4; margin: 0">ご購入には会員登録が必要です（20歳以上の方に限ります）。</p>
+            <p style="font-size: 16px; line-height: 2; color: #e8e8e8; margin: 0">ご購入には会員登録が必要です（20歳以上の方に限ります）。</p>
             <button type="button" onClick="{{ goAccount }}" style="border: none; background: #e8e8e8; color: #1c1c1c; padding: 18px 40px; border-radius: 999px; font-family: inherit; font-size: 15px; font-weight: 500; letter-spacing: 0.06em; cursor: pointer; display: inline-flex; align-items: center; justify-content: center; gap: 12px; transition: background 200ms" style-hover="background:#e8e8e8">会員登録・ログイン</button>
           </div>
         </div>
       </div>
 
       <div style="max-width: 920px; margin: 0 auto; padding: 120px 32px 0">
-        <div style="margin-bottom: 40px"><div style="display: flex; flex-direction: column; gap: 14px; align-items: center; text-align: center"><span style="font-family: Jost, 'Noto Sans JP', sans-serif; font-size: 13px; font-weight: 400; letter-spacing: 0.32em; color: #a3a3a3">FAQ</span><h2 style="font-size: clamp(28px, 3.4vw, 42px); font-weight: 500; line-height: 1.4; margin: 0; color: #e8e8e8">よくある質問</h2></div></div>
+        <div style="margin-bottom: 40px"><div style="display: flex; flex-direction: column; gap: 14px; align-items: center; text-align: center"><span style="font-family: Jost, 'Noto Sans JP', sans-serif; font-size: 13px; font-weight: 400; letter-spacing: 0.32em; color: #e8e8e8">FAQ</span><h2 style="font-size: clamp(28px, 3.4vw, 42px); font-weight: 500; line-height: 1.4; margin: 0; color: #e8e8e8">よくある質問</h2></div></div>
         <div style="border-top: 1px solid #e8e8e8">
           <sc-for list="{{ faqs }}" as="q" hint-placeholder-count="4">
             <div style="border-bottom: 1px solid rgba(232,232,232,0.14)">
               <button type="button" onClick="{{ q.toggle }}" style="width: 100%; border: none; background: transparent; padding: 26px 4px; display: flex; gap: 16px; align-items: center; cursor: pointer; font-family: inherit; font-size: 17px; font-weight: 500; color: #e8e8e8; text-align: left"><span style="flex: 1">{{ q.q }}</span><span style="font-family: Jost, 'Noto Sans JP', sans-serif; font-size: 24px; font-weight: 300; width: 28px; text-align: center">{{ q.icon }}</span></button>
-              <sc-if value="{{ q.open }}" hint-placeholder-val="{{ false }}"><p style="margin: 0; padding: 0 60px 28px 4px; font-size: 15px; line-height: 1.95; color: #c4c4c4">{{ q.a }}</p></sc-if>
+              <sc-if value="{{ q.open }}" hint-placeholder-val="{{ false }}"><p style="margin: 0; padding: 0 60px 28px 4px; font-size: 15px; line-height: 1.95; color: #e8e8e8">{{ q.a }}</p></sc-if>
             </div>
           </sc-for>
         </div>
@@ -307,9 +306,9 @@
     <div style="background: #1c1c1c; padding-bottom: 20px">
       <div style="background-color: #272727; background-image: none">
         <div style="max-width: 1400px; margin: 0 auto; padding: 80px 32px 56px">
-          <div style="font-size: 13px; color: #a3a3a3; margin-bottom: 22px"><a href="#" onClick="{{ goHome }}" style="color: #a3a3a3">ホーム</a> / 製品 / {{ activeCat }}</div>
+          <div style="font-size: 13px; color: #e8e8e8; margin-bottom: 22px"><a href="#" onClick="{{ goHome }}" style="color: #e8e8e8">ホーム</a> / 製品 / {{ activeCat }}</div>
           <div style="font-family: Jost, 'Noto Sans JP', sans-serif; font-size: clamp(40px, 5.4vw, 72px); font-weight: 300; letter-spacing: 0.2em; line-height: 1">PRODUCTS</div>
-          <div style="font-size: 15px; color: #c4c4c4; margin-top: 16px">製品一覧・{{ resultCount }}件</div>
+          <div style="font-size: 15px; color: #e8e8e8; margin-top: 16px">製品一覧・{{ resultCount }}件</div>
           <div style="display: flex; gap: 8px; flex-wrap: wrap; margin-top: 36px">
             <sc-for list="{{ filters }}" as="f" hint-placeholder-count="6">
               <button type="button" onClick="{{ f.select }}" style="border: none; border-radius: 999px; padding: 12px 24px; font-family: Jost, 'Noto Sans JP', sans-serif; font-size: 13px; font-weight: 500; letter-spacing: 0.16em; cursor: pointer; color: {{ f.color }}; background: {{ f.bg }}">{{ f.label }}</button>
@@ -324,22 +323,22 @@
               <div style="display: flex; align-items: flex-end; gap: 16px 32px; flex-wrap: wrap; border-bottom: 1px solid {{ g.lineColor }}; padding-bottom: 20px">
                 <div style="display: flex; flex-direction: column; gap: 10px">
                   <span style="font-family: Jost, 'Noto Sans JP', sans-serif; font-size: 13px; letter-spacing: 0.32em; color: {{ g.accent }}">{{ g.en }}</span>
-                  <h2 style="font-size: clamp(24px, 2.6vw, 34px); font-weight: 500; margin: 0; display: flex; align-items: center; gap: 12px">{{ g.label }}<span style="font-family: Jost, 'Noto Sans JP', sans-serif; font-size: 15px; font-weight: 400; color: #a3a3a3">{{ g.count }}</span></h2>
+                  <h2 style="font-size: clamp(24px, 2.6vw, 34px); font-weight: 500; margin: 0; display: flex; align-items: center; gap: 12px">{{ g.label }}<span style="font-family: Jost, 'Noto Sans JP', sans-serif; font-size: 15px; font-weight: 400; color: #e8e8e8">{{ g.count }}</span></h2>
                 </div>
-                <p style="font-size: 14px; line-height: 1.8; color: #c4c4c4; margin: 0 0 4px; flex: 1 1 280px">{{ g.note }}</p>
+                <p style="font-size: 14px; line-height: 1.8; color: #e8e8e8; margin: 0 0 4px; flex: 1 1 280px">{{ g.note }}</p>
               </div>
               <div class="vq-swipe" style="display: grid; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); gap: 20px">
                 <sc-for list="{{ g.items }}" as="p" hint-placeholder-count="3">
             <button type="button" onClick="{{ p.open }}" style="border: none; background: #1c1c1c; color: #e8e8e8; padding: 0; cursor: pointer; text-align: left; display: flex; flex-direction: column; border-radius: 4px; overflow: hidden; font-family: inherit; transition: box-shadow 250ms" style-hover="box-shadow:0 16px 40px rgba(0,0,0,0.6)">
               <div style="position: relative; width: 100%; aspect-ratio: 3 / 4; background-color: #272727; background-image: url('{{ p.img }}'); background-size: cover; background-position: center 45%">
                 
-                <sc-if value="{{ p.soldOut }}" hint-placeholder-val="{{ false }}"><span style="position: absolute; inset: 0; background: rgba(232,232,232,0.62); display: flex; align-items: center; justify-content: center; text-align: center; pointer-events: none; z-index: 1"><span style="font-family: Jost, 'Noto Sans JP', sans-serif; font-size: clamp(18px, 2.2vw, 26px); font-weight: 400; letter-spacing: 0.3em; padding-left: 0.3em; text-align: center; white-space: nowrap; color: #c4c4c4">COMING SOON</span></span></sc-if>
+                <sc-if value="{{ p.soldOut }}" hint-placeholder-val="{{ false }}"><span style="position: absolute; inset: 0; background: rgba(232,232,232,0.62); display: flex; align-items: center; justify-content: center; text-align: center; pointer-events: none; z-index: 1"><span style="font-family: Jost, 'Noto Sans JP', sans-serif; font-size: clamp(18px, 2.2vw, 26px); font-weight: 400; letter-spacing: 0.3em; padding-left: 0.3em; text-align: center; white-space: nowrap; color: #e8e8e8">COMING SOON</span></span></sc-if>
                 <sc-if value="{{ p.hasOff }}" hint-placeholder-val="{{ false }}"><span style="position: absolute; top: 14px; left: 14px; z-index: 2; background: #d92d20; color: #e8e8e8; font-family: Jost, 'Noto Sans JP', sans-serif; font-weight: 600; font-size: 13px; letter-spacing: 0.08em; padding: 7px 12px; border-radius: 2px">{{ p.off }}</span></sc-if>
               </div>
               <div style="display: flex; flex-direction: column; gap: 8px; padding: 22px 22px 24px; flex: 1">
-                <div style="font-family: Jost, 'Noto Sans JP', sans-serif; font-size: 12px; font-weight: 400; letter-spacing: 0.24em; color: #a3a3a3">{{ p.cat }}</div>
+                <div style="font-family: Jost, 'Noto Sans JP', sans-serif; font-size: 12px; font-weight: 400; letter-spacing: 0.24em; color: #e8e8e8">{{ p.cat }}</div>
                 <div style="font-size: 16px; font-weight: 500; line-height: 1.55; text-wrap: pretty">{{ p.name }}</div>
-                <div style="display: flex; align-items: baseline; gap: 4px 10px; flex-wrap: wrap; margin-top: auto; padding-top: 6px"><sc-if value="{{ p.hasOff }}" hint-placeholder-val="{{ false }}"><span style="font-size: 13px; color: #a3a3a3; text-decoration: line-through">{{ p.was }}</span></sc-if><span style="font-family: Jost, 'Noto Sans JP', sans-serif; font-size: 22px; font-weight: 400; color: {{ p.priceColor }}">¥{{ p.price }}</span><span style="font-size: 12px; color: #a3a3a3">税込</span><sc-if value="{{ p.hasOff }}" hint-placeholder-val="{{ false }}"><span style="flex-basis: 100%; font-size: 12px; font-weight: 600; color: #ff6b5e">{{ p.save }}</span></sc-if></div>
+                <div style="display: flex; align-items: baseline; gap: 4px 10px; flex-wrap: wrap; margin-top: auto; padding-top: 6px"><sc-if value="{{ p.hasOff }}" hint-placeholder-val="{{ false }}"><span style="font-size: 13px; color: #e8e8e8; text-decoration: line-through">{{ p.was }}</span></sc-if><span style="font-family: Jost, 'Noto Sans JP', sans-serif; font-size: 22px; font-weight: 400; color: {{ p.priceColor }}">¥{{ p.price }}</span><span style="font-size: 12px; color: #e8e8e8">税込</span><sc-if value="{{ p.hasOff }}" hint-placeholder-val="{{ false }}"><span style="flex-basis: 100%; font-size: 12px; font-weight: 600; color: #ff6b5e">{{ p.save }}</span></sc-if></div>
                 <div style="margin-top: 10px; font-size: 14px; text-decoration: underline; text-underline-offset: 4px">詳しく見る →</div>
               </div>
             </button>
@@ -358,7 +357,7 @@
       <div style="font-size: 13px; color: {{ th.sub }}; margin-bottom: 24px"><a href="#" onClick="{{ goHome }}" style="color: {{ th.sub }}">ホーム</a> / <a href="#" onClick="{{ goList }}" style="color: {{ th.sub }}">製品</a> / {{ detailCat }}</div>
       <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(360px, 1fr)); gap: 48px; align-items: start">
         <div style="display: flex; flex-direction: column; gap: 12px">
-          <div style="position: relative; aspect-ratio: 4 / 5; background-color: {{ th.panel }}; background-image: url('{{ detailImg }}'); background-size: cover; background-position: center; transition: background-image .2s"><sc-if value="{{ detailSoldOut }}" hint-placeholder-val="{{ false }}"><span style="position: absolute; inset: 0; background: rgba(232,232,232,0.62); display: flex; align-items: center; justify-content: center; text-align: center; pointer-events: none; z-index: 1"><span style="font-family: Jost, 'Noto Sans JP', sans-serif; font-size: clamp(24px, 3.4vw, 40px); font-weight: 400; letter-spacing: 0.3em; padding-left: 0.3em; text-align: center; white-space: nowrap; color: #c4c4c4">COMING SOON</span></span></sc-if></div>
+          <div style="position: relative; aspect-ratio: 4 / 5; background-color: {{ th.panel }}; background-image: url('{{ detailImg }}'); background-size: cover; background-position: center; transition: background-image .2s"><sc-if value="{{ detailSoldOut }}" hint-placeholder-val="{{ false }}"><span style="position: absolute; inset: 0; background: rgba(232,232,232,0.62); display: flex; align-items: center; justify-content: center; text-align: center; pointer-events: none; z-index: 1"><span style="font-family: Jost, 'Noto Sans JP', sans-serif; font-size: clamp(24px, 3.4vw, 40px); font-weight: 400; letter-spacing: 0.3em; padding-left: 0.3em; text-align: center; white-space: nowrap; color: #e8e8e8">COMING SOON</span></span></sc-if></div>
           <div style="font-size: 12px; color: {{ th.sub }}">※画像はイメージです。実際の商品とは異なる場合があります。</div>
           <div style="display: grid; grid-template-columns: repeat(4, 1fr); gap: 12px">
             <sc-for list="{{ detailThumbs }}" as="t" hint-placeholder-count="4">
@@ -391,7 +390,7 @@
               <span style="font-size: 13px; color: {{ th.sub }}; margin-left: auto">{{ detailStock }}</span>
             </div>
           </div>
-          <p style="font-size: 15px; line-height: 2; color: {{ th.fg }}; opacity: 0.88; margin: 0">{{ detailBody }}</p>
+          <p style="font-size: 15px; line-height: 2; color: {{ th.fg }}; margin: 0">{{ detailBody }}</p>
           <div style="display: flex; gap: 12px; flex-wrap: wrap">
             <div style="display: flex; align-items: center; border: 1px solid {{ th.line }}; border-radius: 999px; padding: 4px">
               <button type="button" onClick="{{ decQty }}" style="border: none; background: transparent; color: {{ th.fg }}; width: 48px; height: 48px; border-radius: 50%; font-size: 20px; cursor: pointer">−</button>
@@ -451,13 +450,13 @@
             <button type="button" onClick="{{ p.open }}" style="border: none; background: #1c1c1c; color: #e8e8e8; padding: 0; cursor: pointer; text-align: left; display: flex; flex-direction: column; border-radius: 4px; overflow: hidden; font-family: inherit; transition: box-shadow 250ms" style-hover="box-shadow:0 16px 40px rgba(0,0,0,0.6)">
               <div style="position: relative; width: 100%; aspect-ratio: 3 / 4; background-color: #272727; background-image: url('{{ p.img }}'); background-size: cover; background-position: center 45%">
                 
-                <sc-if value="{{ p.soldOut }}" hint-placeholder-val="{{ false }}"><span style="position: absolute; inset: 0; background: rgba(232,232,232,0.62); display: flex; align-items: center; justify-content: center; text-align: center; pointer-events: none; z-index: 1"><span style="font-family: Jost, 'Noto Sans JP', sans-serif; font-size: clamp(18px, 2.2vw, 26px); font-weight: 400; letter-spacing: 0.3em; padding-left: 0.3em; text-align: center; white-space: nowrap; color: #c4c4c4">COMING SOON</span></span></sc-if>
+                <sc-if value="{{ p.soldOut }}" hint-placeholder-val="{{ false }}"><span style="position: absolute; inset: 0; background: rgba(232,232,232,0.62); display: flex; align-items: center; justify-content: center; text-align: center; pointer-events: none; z-index: 1"><span style="font-family: Jost, 'Noto Sans JP', sans-serif; font-size: clamp(18px, 2.2vw, 26px); font-weight: 400; letter-spacing: 0.3em; padding-left: 0.3em; text-align: center; white-space: nowrap; color: #e8e8e8">COMING SOON</span></span></sc-if>
                 <sc-if value="{{ p.hasOff }}" hint-placeholder-val="{{ false }}"><span style="position: absolute; top: 14px; left: 14px; z-index: 2; background: #d92d20; color: #e8e8e8; font-family: Jost, 'Noto Sans JP', sans-serif; font-weight: 600; font-size: 13px; letter-spacing: 0.08em; padding: 7px 12px; border-radius: 2px">{{ p.off }}</span></sc-if>
               </div>
               <div style="display: flex; flex-direction: column; gap: 8px; padding: 22px 22px 24px; flex: 1">
-                <div style="font-family: Jost, 'Noto Sans JP', sans-serif; font-size: 12px; font-weight: 400; letter-spacing: 0.24em; color: #a3a3a3">{{ p.cat }}</div>
+                <div style="font-family: Jost, 'Noto Sans JP', sans-serif; font-size: 12px; font-weight: 400; letter-spacing: 0.24em; color: #e8e8e8">{{ p.cat }}</div>
                 <div style="font-size: 16px; font-weight: 500; line-height: 1.55; text-wrap: pretty">{{ p.name }}</div>
-                <div style="display: flex; align-items: baseline; gap: 4px 10px; flex-wrap: wrap; margin-top: auto; padding-top: 6px"><sc-if value="{{ p.hasOff }}" hint-placeholder-val="{{ false }}"><span style="font-size: 13px; color: #a3a3a3; text-decoration: line-through">{{ p.was }}</span></sc-if><span style="font-family: Jost, 'Noto Sans JP', sans-serif; font-size: 22px; font-weight: 400; color: {{ p.priceColor }}">¥{{ p.price }}</span><span style="font-size: 12px; color: #a3a3a3">税込</span><sc-if value="{{ p.hasOff }}" hint-placeholder-val="{{ false }}"><span style="flex-basis: 100%; font-size: 12px; font-weight: 600; color: #ff6b5e">{{ p.save }}</span></sc-if></div>
+                <div style="display: flex; align-items: baseline; gap: 4px 10px; flex-wrap: wrap; margin-top: auto; padding-top: 6px"><sc-if value="{{ p.hasOff }}" hint-placeholder-val="{{ false }}"><span style="font-size: 13px; color: #e8e8e8; text-decoration: line-through">{{ p.was }}</span></sc-if><span style="font-family: Jost, 'Noto Sans JP', sans-serif; font-size: 22px; font-weight: 400; color: {{ p.priceColor }}">¥{{ p.price }}</span><span style="font-size: 12px; color: #e8e8e8">税込</span><sc-if value="{{ p.hasOff }}" hint-placeholder-val="{{ false }}"><span style="flex-basis: 100%; font-size: 12px; font-weight: 600; color: #ff6b5e">{{ p.save }}</span></sc-if></div>
                 <div style="margin-top: 10px; font-size: 14px; text-decoration: underline; text-underline-offset: 4px">詳しく見る →</div>
               </div>
             </button>
@@ -474,11 +473,11 @@
     <div style="max-width: 1120px; margin: 0 auto; padding: 64px 32px 0">
       <div style="display: flex; align-items: baseline; gap: 18px; margin-bottom: 36px; flex-wrap: wrap">
         <h1 style="font-family: Jost, 'Noto Sans JP', sans-serif; font-weight: 300; font-size: clamp(40px, 5vw, 64px); letter-spacing: 0.2em; line-height: 1; margin: 0">CART</h1>
-        <span style="font-size: 15px; color: #c4c4c4">カート・{{ cartCount }}点</span>
+        <span style="font-size: 15px; color: #e8e8e8">カート・{{ cartCount }}点</span>
       </div>
       <sc-if value="{{ cartEmpty }}" hint-placeholder-val="{{ false }}">
         <div style="background: #1c1c1c; padding: 72px 24px; text-align: center; display: flex; flex-direction: column; align-items: center; gap: 24px">
-          <p style="font-size: 16px; color: #c4c4c4; margin: 0">カートに商品がありません。</p>
+          <p style="font-size: 16px; color: #e8e8e8; margin: 0">カートに商品がありません。</p>
           <button type="button" onClick="{{ goList }}" style="border: none; background: #e8e8e8; color: #1c1c1c; padding: 18px 40px; border-radius: 999px; font-family: inherit; font-size: 15px; font-weight: 500; letter-spacing: 0.06em; cursor: pointer; display: inline-flex; align-items: center; justify-content: center; gap: 12px; transition: background 200ms" style-hover="background:#e8e8e8">製品を見る</button>
         </div>
       </sc-if>
@@ -489,9 +488,9 @@
               <div style="display: flex; gap: 20px; align-items: center; padding: 22px 0; border-bottom: 1px solid rgba(232,232,232,0.14); flex-wrap: wrap">
                 <div style="width: 80px; height: 104px; flex-shrink: 0; background-color: #272727; background-image: url('{{ l.img }}'); background-size: cover; background-position: center 40%"></div>
                 <div style="flex: 1; min-width: 160px">
-                  <div style="font-family: Jost, 'Noto Sans JP', sans-serif; font-size: 12px; font-weight: 400; letter-spacing: 0.2em; color: #a3a3a3; margin-bottom: 6px">{{ l.cat }}</div>
+                  <div style="font-family: Jost, 'Noto Sans JP', sans-serif; font-size: 12px; font-weight: 400; letter-spacing: 0.2em; color: #e8e8e8; margin-bottom: 6px">{{ l.cat }}</div>
                   <div style="font-size: 15px; font-weight: 500; line-height: 1.6">{{ l.name }}</div>
-                  <div style="font-size: 13px; color: #a3a3a3; margin-top: 4px">{{ l.spec }}</div>
+                  <div style="font-size: 13px; color: #e8e8e8; margin-top: 4px">{{ l.spec }}</div>
                 </div>
                 <div style="display: flex; align-items: center; border: 1px solid rgba(232,232,232,0.14); border-radius: 999px; padding: 3px; background: #272727">
                   <button type="button" onClick="{{ l.dec }}" style="border: none; background: transparent; color: #e8e8e8; width: 40px; height: 40px; border-radius: 50%; cursor: pointer; font-size: 16px">−</button>
@@ -499,18 +498,18 @@
                   <button type="button" onClick="{{ l.inc }}" style="border: none; background: transparent; color: #e8e8e8; width: 40px; height: 40px; border-radius: 50%; cursor: pointer; font-size: 16px">＋</button>
                 </div>
                 <div style="font-family: Jost, 'Noto Sans JP', sans-serif; font-size: 20px; width: 110px; text-align: right">¥{{ l.total }}</div>
-                <button type="button" onClick="{{ l.remove }}" style="border: none; background: transparent; color: #a3a3a3; font-family: inherit; font-size: 13px; cursor: pointer; text-decoration: underline" style-hover="color:#e8e8e8">削除</button>
+                <button type="button" onClick="{{ l.remove }}" style="border: none; background: transparent; color: #e8e8e8; font-family: inherit; font-size: 13px; cursor: pointer; text-decoration: underline" style-hover="color:#e8e8e8">削除</button>
               </div>
             </sc-for>
-            <p style="font-size: 13px; line-height: 2; color: #a3a3a3; margin: 0; padding: 20px 0">20歳未満の方はご購入いただけません。ご注文時に年齢確認を行います。本製品は効果効能を保証するものではありません。</p>
+            <p style="font-size: 13px; line-height: 2; color: #e8e8e8; margin: 0; padding: 20px 0">20歳未満の方はご購入いただけません。ご注文時に年齢確認を行います。本製品は効果効能を保証するものではありません。</p>
           </div>
           <div style="background: #1c1c1c; padding: 32px; position: sticky; top: 100px; flex: 1 1 320px">
             <div style="font-size: 18px; font-weight: 500; margin-bottom: 20px">ご注文内容</div>
-            <div style="display: flex; justify-content: space-between; font-size: 15px; color: #c4c4c4; padding-bottom: 12px"><span>小計</span><span>¥{{ subtotal }}</span></div>
-            <div style="display: flex; justify-content: space-between; font-size: 15px; color: #c4c4c4; padding-bottom: 16px; border-bottom: 1px solid rgba(232,232,232,0.14)"><span>送料</span><span>{{ shipping }}</span></div>
+            <div style="display: flex; justify-content: space-between; font-size: 15px; color: #e8e8e8; padding-bottom: 12px"><span>小計</span><span>¥{{ subtotal }}</span></div>
+            <div style="display: flex; justify-content: space-between; font-size: 15px; color: #e8e8e8; padding-bottom: 16px; border-bottom: 1px solid rgba(232,232,232,0.14)"><span>送料</span><span>{{ shipping }}</span></div>
             <div style="display: flex; justify-content: space-between; align-items: baseline; padding: 18px 0 24px"><span style="font-size: 15px; font-weight: 500">合計（税込）</span><span style="font-family: Jost, 'Noto Sans JP', sans-serif; font-size: 30px">¥{{ grandTotal }}</span></div>
             <button type="button" onClick="{{ goCheckout }}" style="border: none; background: #e8e8e8; color: #1c1c1c; padding: 18px 40px; border-radius: 999px; font-family: inherit; font-size: 15px; font-weight: 500; letter-spacing: 0.06em; cursor: pointer; display: inline-flex; align-items: center; justify-content: center; gap: 12px; transition: background 200ms; width: 100%" style-hover="background:#e8e8e8">レジに進む</button>
-            <div style="font-size: 13px; color: #a3a3a3; text-align: center; margin-top: 14px">{{ freeShipNote }}</div>
+            <div style="font-size: 13px; color: #e8e8e8; text-align: center; margin-top: 14px">{{ freeShipNote }}</div>
             <sc-if value="{{ hasStockMsg }}" hint-placeholder-val="{{ false }}"><div style="margin-top: 14px; border: 1px solid #e8b4ae; background: #2a1414; color: #c62f2a; padding: 12px 14px; font-size: 13px; line-height: 1.8">{{ stockMsg }}</div></sc-if>
           </div>
         </div>
@@ -524,25 +523,25 @@
     <div style="max-width: 1120px; margin: 0 auto; padding: 64px 32px 0">
       <div style="display: flex; align-items: baseline; gap: 18px; margin-bottom: 36px; flex-wrap: wrap">
         <h1 style="font-family: Jost, 'Noto Sans JP', sans-serif; font-weight: 300; font-size: clamp(40px, 5vw, 64px); letter-spacing: 0.2em; line-height: 1; margin: 0">CHECKOUT</h1>
-        <span style="font-size: 15px; color: #c4c4c4">お支払い・配送</span>
+        <span style="font-size: 15px; color: #e8e8e8">お支払い・配送</span>
       </div>
       <div style="display: flex; flex-wrap: wrap; gap: 20px; align-items: flex-start">
         <div style="flex: 2 1 560px; min-width: 0; display: flex; flex-direction: column; gap: 20px">
           <div style="background: #1c1c1c; padding: 32px">
             <div style="display: flex; align-items: baseline; gap: 14px; margin-bottom: 20px">
-              <span style="font-family: Jost, 'Noto Sans JP', sans-serif; font-size: 12px; letter-spacing: 0.2em; color: #a3a3a3">01</span>
+              <span style="font-family: Jost, 'Noto Sans JP', sans-serif; font-size: 12px; letter-spacing: 0.2em; color: #e8e8e8">01</span>
               <span style="font-size: 18px; font-weight: 500">配送先</span>
             </div>
             <div style="display: flex; flex-direction: column; gap: 10px">
               <sc-if value="{{ coNoAddr }}" hint-placeholder-val="{{ false }}">
-                <div style="font-size: 14px; color: #c4c4c4; padding-bottom: 4px">配送先が登録されていません。お届け先の住所を入力してください。</div>
+                <div style="font-size: 14px; color: #e8e8e8; padding-bottom: 4px">配送先が登録されていません。お届け先の住所を入力してください。</div>
               </sc-if>
               <sc-for list="{{ coAddrs }}" as="a" hint-placeholder-count="2">
                 <button type="button" onClick="{{ a.pick }}" style="border: 1px solid {{ a.bd }}; background: #272727; padding: 18px 20px; text-align: left; font-family: inherit; color: #e8e8e8; cursor: pointer; display: grid; grid-template-columns: 20px minmax(0, 1fr); gap: 14px; align-items: start">
                   <span style="width: 18px; height: 18px; border-radius: 50%; border: 1px solid #e8e8e8; display: flex; align-items: center; justify-content: center; margin-top: 2px"><span style="width: 10px; height: 10px; border-radius: 50%; background: {{ a.dot }}"></span></span>
                   <span>
                     <span style="display: block; font-size: 15px; font-weight: 500; margin-bottom: 4px">{{ a.name }}</span>
-                    <span style="display: block; font-size: 13px; line-height: 1.9; color: #c4c4c4">{{ a.zip }} {{ a.addr }}<br />TEL {{ a.tel }}</span>
+                    <span style="display: block; font-size: 13px; line-height: 1.9; color: #e8e8e8">{{ a.zip }} {{ a.addr }}<br />TEL {{ a.tel }}</span>
                   </span>
                 </button>
               </sc-for>
@@ -552,16 +551,16 @@
               <sc-if value="{{ afIsOpen }}" hint-placeholder-val="{{ false }}">
                 <div style="border: 1px solid #e8e8e8; background: #272727; padding: 22px; display: flex; flex-direction: column; gap: 14px">
                   <div style="font-size: 15px; font-weight: 500">新しい配送先</div>
-                  <label style="display: block"><span style="display: block; font-size: 12px; color: #c4c4c4; margin-bottom: 6px">お名前（宛名）</span><input type="text" value="{{ afName }}" onChange="{{ setAfName }}" placeholder="山田 太郎" autocomplete="name" style="width: 100%; box-sizing: border-box; border: 1px solid rgba(232,232,232,0.24); padding: 12px 14px; font-family: inherit; font-size: 14px; background: #272727; color: #e8e8e8" /></label>
-                  <label style="display: block"><span style="display: block; font-size: 12px; color: #c4c4c4; margin-bottom: 6px">郵便番号</span><input type="text" value="{{ afZip }}" onChange="{{ setAfZip }}" placeholder="150-0042" autocomplete="postal-code" inputmode="numeric" style="width: 180px; box-sizing: border-box; border: 1px solid rgba(232,232,232,0.24); padding: 12px 14px; font-family: inherit; font-size: 14px; background: #272727; color: #e8e8e8" /></label>
-                  <label style="display: block"><span style="display: block; font-size: 12px; color: #c4c4c4; margin-bottom: 6px">住所（都道府県から建物名・部屋番号まで）</span><input type="text" value="{{ afAddr }}" onChange="{{ setAfAddr }}" placeholder="東京都渋谷区宇田川町0-0 ○○マンション502" autocomplete="street-address" style="width: 100%; box-sizing: border-box; border: 1px solid rgba(232,232,232,0.24); padding: 12px 14px; font-family: inherit; font-size: 14px; background: #272727; color: #e8e8e8" /></label>
-                  <label style="display: block"><span style="display: block; font-size: 12px; color: #c4c4c4; margin-bottom: 6px">電話番号</span><input type="tel" value="{{ afTel }}" onChange="{{ setAfTel }}" placeholder="090-0000-0000" autocomplete="tel" style="width: 220px; box-sizing: border-box; border: 1px solid rgba(232,232,232,0.24); padding: 12px 14px; font-family: inherit; font-size: 14px; background: #272727; color: #e8e8e8" /></label>
+                  <label style="display: block"><span style="display: block; font-size: 12px; color: #e8e8e8; margin-bottom: 6px">お名前（宛名）</span><input type="text" value="{{ afName }}" onChange="{{ setAfName }}" placeholder="山田 太郎" autocomplete="name" style="width: 100%; box-sizing: border-box; border: 1px solid rgba(232,232,232,0.24); padding: 12px 14px; font-family: inherit; font-size: 14px; background: #272727; color: #e8e8e8" /></label>
+                  <label style="display: block"><span style="display: block; font-size: 12px; color: #e8e8e8; margin-bottom: 6px">郵便番号</span><input type="text" value="{{ afZip }}" onChange="{{ setAfZip }}" placeholder="150-0042" autocomplete="postal-code" inputmode="numeric" style="width: 180px; box-sizing: border-box; border: 1px solid rgba(232,232,232,0.24); padding: 12px 14px; font-family: inherit; font-size: 14px; background: #272727; color: #e8e8e8" /></label>
+                  <label style="display: block"><span style="display: block; font-size: 12px; color: #e8e8e8; margin-bottom: 6px">住所（都道府県から建物名・部屋番号まで）</span><input type="text" value="{{ afAddr }}" onChange="{{ setAfAddr }}" placeholder="東京都渋谷区宇田川町0-0 ○○マンション502" autocomplete="street-address" style="width: 100%; box-sizing: border-box; border: 1px solid rgba(232,232,232,0.24); padding: 12px 14px; font-family: inherit; font-size: 14px; background: #272727; color: #e8e8e8" /></label>
+                  <label style="display: block"><span style="display: block; font-size: 12px; color: #e8e8e8; margin-bottom: 6px">電話番号</span><input type="tel" value="{{ afTel }}" onChange="{{ setAfTel }}" placeholder="090-0000-0000" autocomplete="tel" style="width: 220px; box-sizing: border-box; border: 1px solid rgba(232,232,232,0.24); padding: 12px 14px; font-family: inherit; font-size: 14px; background: #272727; color: #e8e8e8" /></label>
                   <sc-if value="{{ afHasErr }}" hint-placeholder-val="{{ false }}"><div style="color: #f0a49a; font-size: 13px">{{ afErr }}</div></sc-if>
                   <div style="display: flex; gap: 10px; flex-wrap: wrap; align-items: center">
                     <button type="button" onClick="{{ afSave }}" style="border-radius: 999px; border: none; background: #e8e8e8; color: #1c1c1c; padding: 13px 28px; font-family: inherit; font-size: 14px; cursor: pointer" style-hover="background:#e8e8e8">保存してこの住所に届ける</button>
-                    <button type="button" onClick="{{ afCancel }}" style="border: none; background: transparent; color: #a3a3a3; font-family: inherit; font-size: 13px; cursor: pointer; text-decoration: underline">キャンセル</button>
+                    <button type="button" onClick="{{ afCancel }}" style="border: none; background: transparent; color: #e8e8e8; font-family: inherit; font-size: 13px; cursor: pointer; text-decoration: underline">キャンセル</button>
                   </div>
-                  <p style="margin: 0; font-size: 12px; line-height: 1.8; color: #a3a3a3">入力した住所は住所録に保存され、次回から選べます（マイページの「住所録」で変更・削除できます）。</p>
+                  <p style="margin: 0; font-size: 12px; line-height: 1.8; color: #e8e8e8">入力した住所は住所録に保存され、次回から選べます（マイページの「住所録」で変更・削除できます）。</p>
                 </div>
               </sc-if>
             </div>
@@ -569,7 +568,7 @@
 
           <div style="background: #1c1c1c; padding: 32px">
             <div style="display: flex; align-items: baseline; gap: 14px; margin-bottom: 20px">
-              <span style="font-family: Jost, 'Noto Sans JP', sans-serif; font-size: 12px; letter-spacing: 0.2em; color: #a3a3a3">02</span>
+              <span style="font-family: Jost, 'Noto Sans JP', sans-serif; font-size: 12px; letter-spacing: 0.2em; color: #e8e8e8">02</span>
               <span style="font-size: 18px; font-weight: 500">お支払い方法</span>
             </div>
             <div style="display: flex; flex-direction: column; gap: 10px">
@@ -577,7 +576,7 @@
                 <span style="width: 18px; height: 18px; border-radius: 50%; border: 1px solid #e8e8e8; display: flex; align-items: center; justify-content: center; margin-top: 2px"><span style="width: 10px; height: 10px; border-radius: 50%; background: {{ bankDot }}"></span></span>
                 <span>
                   <span style="display: block; font-size: 15px; font-weight: 500; margin-bottom: 4px">銀行振込</span>
-                  <span style="display: block; font-size: 13px; line-height: 1.9; color: #c4c4c4">ご注文確定後に振込先をご案内します。ご入金確認後の発送となります。振込手数料はお客様のご負担となります。</span>
+                  <span style="display: block; font-size: 13px; line-height: 1.9; color: #e8e8e8">ご注文確定後に振込先をご案内します。ご入金確認後の発送となります。振込手数料はお客様のご負担となります。</span>
                 </span>
               </button>
               <sc-if value="{{ showPaypay }}" hint-placeholder-val="{{ false }}">
@@ -585,21 +584,21 @@
                 <span style="width: 18px; height: 18px; border-radius: 50%; border: 1px solid #e8e8e8; display: flex; align-items: center; justify-content: center; margin-top: 2px"><span style="width: 10px; height: 10px; border-radius: 50%; background: {{ ppDot }}"></span></span>
                 <span>
                   <span style="display: block; font-size: 15px; font-weight: 500; margin-bottom: 4px">PayPay</span>
-                  <span style="display: block; font-size: 13px; line-height: 1.9; color: #c4c4c4">{{ ppDesc }}</span>
+                  <span style="display: block; font-size: 13px; line-height: 1.9; color: #e8e8e8">{{ ppDesc }}</span>
                 </span>
               </button>
               </sc-if>
             </div>
             <sc-if value="{{ isBank }}" hint-placeholder-val="{{ true }}">
               <div style="margin-top: 16px; border: 1px solid rgba(232,232,232,0.14); background: #272727; padding: 20px 22px">
-                <div style="font-family: Jost, 'Noto Sans JP', sans-serif; font-size: 11px; letter-spacing: 0.2em; color: #a3a3a3; margin-bottom: 12px">TRANSFER ACCOUNT</div>
+                <div style="font-family: Jost, 'Noto Sans JP', sans-serif; font-size: 11px; letter-spacing: 0.2em; color: #e8e8e8; margin-bottom: 12px">TRANSFER ACCOUNT</div>
                 <div style="display: grid; grid-template-columns: 110px minmax(0, 1fr); row-gap: 8px; font-size: 14px; line-height: 1.7">
-                  <span style="color: #a3a3a3">銀行名</span><span>{{ bankName }}</span>
-                  <span style="color: #a3a3a3">支店名</span><span>{{ bankBranch }}</span>
-                  <span style="color: #a3a3a3">口座種別</span><span>{{ bankType }}</span>
-                  <span style="color: #a3a3a3">店番号</span><span style="font-family: Jost, 'Noto Sans JP', sans-serif">{{ bankBranchNo }}</span>
-                  <span style="color: #a3a3a3">口座番号</span><span style="font-family: Jost, 'Noto Sans JP', sans-serif">{{ bankNo }}</span>
-                  <span style="color: #a3a3a3">口座名義</span><span>{{ bankHolder }}</span>
+                  <span style="color: #e8e8e8">銀行名</span><span>{{ bankName }}</span>
+                  <span style="color: #e8e8e8">支店名</span><span>{{ bankBranch }}</span>
+                  <span style="color: #e8e8e8">口座種別</span><span>{{ bankType }}</span>
+                  <span style="color: #e8e8e8">店番号</span><span style="font-family: Jost, 'Noto Sans JP', sans-serif">{{ bankBranchNo }}</span>
+                  <span style="color: #e8e8e8">口座番号</span><span style="font-family: Jost, 'Noto Sans JP', sans-serif">{{ bankNo }}</span>
+                  <span style="color: #e8e8e8">口座名義</span><span>{{ bankHolder }}</span>
                 </div>
               </div>
             </sc-if>
@@ -607,10 +606,10 @@
           <sc-if value="{{ ptOn }}" hint-placeholder-val="{{ true }}">
           <div style="background: #1c1c1c; padding: 32px">
             <div style="display: flex; align-items: baseline; gap: 14px; margin-bottom: 20px">
-              <span style="font-family: Jost, 'Noto Sans JP', sans-serif; font-size: 12px; letter-spacing: 0.2em; color: #a3a3a3">03</span>
+              <span style="font-family: Jost, 'Noto Sans JP', sans-serif; font-size: 12px; letter-spacing: 0.2em; color: #e8e8e8">03</span>
               <span style="font-size: 18px; font-weight: 500">クーポン・ポイント</span>
             </div>
-            <label for="co-coupon" style="display: block; font-size: 13px; color: #c4c4c4; margin-bottom: 10px">クーポンコード</label>
+            <label for="co-coupon" style="display: block; font-size: 13px; color: #e8e8e8; margin-bottom: 10px">クーポンコード</label>
             <sc-if value="{{ cpNone }}" hint-placeholder-val="{{ true }}">
               <div style="display: flex; gap: 10px; flex-wrap: wrap">
                 <input id="co-coupon" type="text" value="{{ cpInput }}" onChange="{{ setCpInput }}" placeholder="例：WELCOME1000" autocomplete="off" autocapitalize="characters" autocorrect="off" spellcheck="false" enterkeyhint="done" style="flex: 1 1 220px; min-width: 0; height: 50px; box-sizing: border-box; background: #272727; border: 1px solid rgba(232,232,232,0.24); color: #e8e8e8; padding: 0 18px; font-family: Jost, 'Noto Sans JP', sans-serif; font-size: 15px; letter-spacing: 0.08em; text-transform: uppercase" style-focus="border-color:#e8e8e8;outline:none" />
@@ -620,20 +619,20 @@
             <sc-if value="{{ cpApplied }}" hint-placeholder-val="{{ false }}">
               <div style="border: 1px solid #e8e8e8; background: #272727; padding: 16px 20px; display: flex; flex-wrap: wrap; gap: 8px 16px; align-items: center">
                 <span style="font-family: Jost, 'Noto Sans JP', sans-serif; font-size: 15px; letter-spacing: 0.08em">{{ cpCode }}</span>
-                <span style="font-size: 14px; color: #c4c4c4">{{ cpLabel }}</span>
-                <span style="font-size: 12px; color: #a3a3a3">{{ cpUntil }}</span>
+                <span style="font-size: 14px; color: #e8e8e8">{{ cpLabel }}</span>
+                <span style="font-size: 12px; color: #e8e8e8">{{ cpUntil }}</span>
                 <span style="margin-left: auto; font-family: Jost, 'Noto Sans JP', sans-serif; font-size: 16px">−¥{{ cpDisc }}</span>
-                <button type="button" onClick="{{ removeCoupon }}" style="border: none; background: transparent; color: #a3a3a3; padding: 6px 4px; font-family: inherit; font-size: 13px; cursor: pointer; text-decoration: underline" style-hover="color:#e8e8e8">解除</button>
+                <button type="button" onClick="{{ removeCoupon }}" style="border: none; background: transparent; color: #e8e8e8; padding: 6px 4px; font-family: inherit; font-size: 13px; cursor: pointer; text-decoration: underline" style-hover="color:#e8e8e8">解除</button>
               </div>
             </sc-if>
             <sc-if value="{{ hasCpErr }}" hint-placeholder-val="{{ false }}"><div style="margin-top: 12px; border: 1px solid #e8b4ae; background: #2a1414; color: #f0a49a; padding: 12px 14px; font-size: 13px; line-height: 1.8">{{ cpErr }}</div></sc-if>
 
             <div style="margin-top: 28px; padding-top: 24px; border-top: 1px solid rgba(232,232,232,0.14)">
               <div style="display: flex; flex-wrap: wrap; align-items: baseline; gap: 6px 14px; margin-bottom: 6px">
-                <span style="font-size: 13px; color: #c4c4c4">ポイント</span>
+                <span style="font-size: 13px; color: #e8e8e8">ポイント</span>
                 <span style="font-size: 14px">保有 <span style="font-family: Jost, 'Noto Sans JP', sans-serif; font-size: 20px">{{ ptHave }}</span> pt</span>
               </div>
-              <sc-if value="{{ hasPtExpiry }}" hint-placeholder-val="{{ false }}"><div style="font-size: 12px; color: #a3a3a3; margin-bottom: 4px">{{ ptExpiryNote }}</div></sc-if>
+              <sc-if value="{{ hasPtExpiry }}" hint-placeholder-val="{{ false }}"><div style="font-size: 12px; color: #e8e8e8; margin-bottom: 4px">{{ ptExpiryNote }}</div></sc-if>
               <div style="display: flex; flex-direction: column; gap: 10px; margin-top: 14px">
                 <sc-for list="{{ ptOpts }}" as="po" hint-placeholder-count="3">
                   <button type="button" onClick="{{ po.pick }}" style="border: 1px solid {{ po.bd }}; background: #272727; padding: 16px 20px; text-align: left; font-family: inherit; color: #e8e8e8; cursor: {{ po.cursor }}; opacity: {{ po.op }}; display: grid; grid-template-columns: 20px minmax(0, 1fr); gap: 14px; align-items: center">
@@ -644,40 +643,40 @@
               </div>
               <sc-if value="{{ ptIsPart }}" hint-placeholder-val="{{ false }}">
                 <div style="display: flex; align-items: center; gap: 12px; margin-top: 12px; flex-wrap: wrap">
-                  <label for="co-points" style="font-size: 13px; color: #c4c4c4">使うポイント</label>
+                  <label for="co-points" style="font-size: 13px; color: #e8e8e8">使うポイント</label>
                   <input id="co-points" type="number" inputmode="numeric" min="0" max="{{ ptMax }}" value="{{ ptInput }}" onChange="{{ setPtInput }}" style="width: 140px; height: 46px; box-sizing: border-box; background: #272727; border: 1px solid rgba(232,232,232,0.24); color: #e8e8e8; padding: 0 14px; font-family: Jost, 'Noto Sans JP', sans-serif; font-size: 16px; text-align: right" style-focus="border-color:#e8e8e8;outline:none" />
-                  <span style="font-size: 13px; color: #a3a3a3">pt（最大 {{ ptMax }}pt）</span>
+                  <span style="font-size: 13px; color: #e8e8e8">pt（最大 {{ ptMax }}pt）</span>
                 </div>
               </sc-if>
-              <p style="font-size: 12px; line-height: 1.9; color: #a3a3a3; margin: 14px 0 0">1ポイント＝1円として、商品代金（送料を除く）のお支払いに使えます。有効期限の近いポイントから使われます。</p>
+              <p style="font-size: 12px; line-height: 1.9; color: #e8e8e8; margin: 14px 0 0">1ポイント＝1円として、商品代金（送料を除く）のお支払いに使えます。有効期限の近いポイントから使われます。</p>
             </div>
           </div>
           </sc-if>
           <div style="background: #1c1c1c; padding: 32px">
             <div style="display: flex; align-items: baseline; gap: 14px; margin-bottom: 20px">
-              <span style="font-family: Jost, 'Noto Sans JP', sans-serif; font-size: 12px; letter-spacing: 0.2em; color: #a3a3a3">{{ noteNo }}</span>
+              <span style="font-family: Jost, 'Noto Sans JP', sans-serif; font-size: 12px; letter-spacing: 0.2em; color: #e8e8e8">{{ noteNo }}</span>
               <span style="font-size: 18px; font-weight: 500">備考</span>
-              <span style="font-size: 12px; color: #a3a3a3">任意</span>
+              <span style="font-size: 12px; color: #e8e8e8">任意</span>
             </div>
-            <label for="co-note" style="display: block; font-size: 13px; color: #c4c4c4; margin-bottom: 10px">ご要望・ご連絡事項</label>
+            <label for="co-note" style="display: block; font-size: 13px; color: #e8e8e8; margin-bottom: 10px">ご要望・ご連絡事項</label>
             <textarea id="co-note" value="{{ orderNote }}" onChange="{{ setOrderNote }}" rows="4" maxlength="500" placeholder="例：配達日時のご希望など" style="width: 100%; box-sizing: border-box; border: 1px solid rgba(232,232,232,0.24); background: #272727; color: #e8e8e8; border-radius: 12px; padding: 14px 16px; font-size: 16px; font-family: inherit; line-height: 1.8; resize: vertical" style-focus="border-color:#e8e8e8;outline:none"></textarea>
-            <p style="font-size: 12px; line-height: 1.9; color: #a3a3a3; margin: 10px 0 0">500文字まで。内容によってはご希望に添えない場合があります。</p>
+            <p style="font-size: 12px; line-height: 1.9; color: #e8e8e8; margin: 10px 0 0">500文字まで。内容によってはご希望に添えない場合があります。</p>
           </div>
         </div>
 
         <div style="background: #1c1c1c; padding: 32px; position: sticky; top: 100px; flex: 1 1 320px">
           <div style="font-size: 18px; font-weight: 500; margin-bottom: 20px">ご注文内容</div>
           <sc-for list="{{ cartLines }}" as="l" hint-placeholder-count="2">
-            <div style="display: flex; justify-content: space-between; gap: 12px; font-size: 14px; color: #c4c4c4; padding-bottom: 10px"><span>{{ l.name }} × {{ l.qty }}</span><span style="font-family: Jost, 'Noto Sans JP', sans-serif">¥{{ l.total }}</span></div>
+            <div style="display: flex; justify-content: space-between; gap: 12px; font-size: 14px; color: #e8e8e8; padding-bottom: 10px"><span>{{ l.name }} × {{ l.qty }}</span><span style="font-family: Jost, 'Noto Sans JP', sans-serif">¥{{ l.total }}</span></div>
           </sc-for>
-          <div style="display: flex; justify-content: space-between; font-size: 15px; color: #c4c4c4; padding: 12px 0; border-top: 1px solid rgba(232,232,232,0.14)"><span>小計</span><span>¥{{ subtotal }}</span></div>
-          <sc-if value="{{ hasCpDisc }}" hint-placeholder-val="{{ false }}"><div style="display: flex; justify-content: space-between; gap: 12px; font-size: 15px; color: #c4c4c4; padding-bottom: 12px"><span>クーポン割引</span><span>−¥{{ cpDisc }}</span></div></sc-if>
-          <sc-if value="{{ hasPtUse }}" hint-placeholder-val="{{ false }}"><div style="display: flex; justify-content: space-between; gap: 12px; font-size: 15px; color: #c4c4c4; padding-bottom: 12px"><span>ポイント利用</span><span>−¥{{ ptUse }}</span></div></sc-if>
-          <div style="display: flex; justify-content: space-between; font-size: 15px; color: #c4c4c4; padding-bottom: 16px; border-bottom: 1px solid rgba(232,232,232,0.14)"><span>送料</span><span>{{ coShipping }}</span></div>
+          <div style="display: flex; justify-content: space-between; font-size: 15px; color: #e8e8e8; padding: 12px 0; border-top: 1px solid rgba(232,232,232,0.14)"><span>小計</span><span>¥{{ subtotal }}</span></div>
+          <sc-if value="{{ hasCpDisc }}" hint-placeholder-val="{{ false }}"><div style="display: flex; justify-content: space-between; gap: 12px; font-size: 15px; color: #e8e8e8; padding-bottom: 12px"><span>クーポン割引</span><span>−¥{{ cpDisc }}</span></div></sc-if>
+          <sc-if value="{{ hasPtUse }}" hint-placeholder-val="{{ false }}"><div style="display: flex; justify-content: space-between; gap: 12px; font-size: 15px; color: #e8e8e8; padding-bottom: 12px"><span>ポイント利用</span><span>−¥{{ ptUse }}</span></div></sc-if>
+          <div style="display: flex; justify-content: space-between; font-size: 15px; color: #e8e8e8; padding-bottom: 16px; border-bottom: 1px solid rgba(232,232,232,0.14)"><span>送料</span><span>{{ coShipping }}</span></div>
           <div style="display: flex; justify-content: space-between; align-items: baseline; padding: 18px 0 24px"><span style="font-size: 15px; font-weight: 500">合計（税込）</span><span style="font-family: Jost, 'Noto Sans JP', sans-serif; font-size: 30px">¥{{ coTotal }}</span></div>
-          <sc-if value="{{ ptOn }}" hint-placeholder-val="{{ true }}"><div style="display: flex; justify-content: space-between; gap: 12px; font-size: 13px; color: #c4c4c4; margin: -8px 0 22px"><span>獲得予定ポイント</span><span>{{ ptEarn }}pt（発送後に付与）</span></div></sc-if>
+          <sc-if value="{{ ptOn }}" hint-placeholder-val="{{ true }}"><div style="display: flex; justify-content: space-between; gap: 12px; font-size: 13px; color: #e8e8e8; margin: -8px 0 22px"><span>獲得予定ポイント</span><span>{{ ptEarn }}pt（発送後に付与）</span></div></sc-if>
           <button type="button" onClick="{{ placeOrder }}" style="border: none; background: #e8e8e8; color: #1c1c1c; padding: 18px 40px; border-radius: 999px; font-family: inherit; font-size: 15px; font-weight: 500; letter-spacing: 0.06em; cursor: pointer; width: 100%; transition: background 200ms" style-hover="background:#e8e8e8">注文を確定する</button>
-          <button type="button" onClick="{{ goCart }}" style="border: none; background: transparent; color: #a3a3a3; font-family: inherit; font-size: 13px; cursor: pointer; text-decoration: underline; width: 100%; margin-top: 14px" style-hover="color:#e8e8e8">カートに戻る</button>
+          <button type="button" onClick="{{ goCart }}" style="border: none; background: transparent; color: #e8e8e8; font-family: inherit; font-size: 13px; cursor: pointer; text-decoration: underline; width: 100%; margin-top: 14px" style-hover="color:#e8e8e8">カートに戻る</button>
         </div>
       </div>
     </div>
@@ -687,24 +686,24 @@
   <sc-if value="{{ isThanks }}" hint-placeholder-val="{{ false }}">
     <div style="background: #1c1c1c">
     <div style="max-width: 720px; margin: 0 auto; padding: 72px 32px 0">
-      <div style="font-family: Jost, 'Noto Sans JP', sans-serif; font-size: 12px; letter-spacing: 0.2em; color: #a3a3a3; margin-bottom: 14px">ORDER {{ doneNo }}</div>
+      <div style="font-family: Jost, 'Noto Sans JP', sans-serif; font-size: 12px; letter-spacing: 0.2em; color: #e8e8e8; margin-bottom: 14px">ORDER {{ doneNo }}</div>
       <h1 style="font-size: clamp(26px, 3.4vw, 34px); font-weight: 500; line-height: 1.5; margin: 0 0 14px">ご注文を受け付けました</h1>
-      <p style="font-size: 14px; line-height: 2; color: #c4c4c4; margin: 0 0 32px; text-wrap: pretty">{{ doneLead }}</p>
+      <p style="font-size: 14px; line-height: 2; color: #e8e8e8; margin: 0 0 32px; text-wrap: pretty">{{ doneLead }}</p>
       <div style="background: #1c1c1c; padding: 32px; display: flex; flex-direction: column; gap: 20px">
         <div style="display: flex; justify-content: space-between; align-items: baseline; padding-bottom: 18px; border-bottom: 1px solid rgba(232,232,232,0.14)"><span style="font-size: 15px; font-weight: 500">お支払い金額（税込）</span><span style="font-family: Jost, 'Noto Sans JP', sans-serif; font-size: 30px">¥{{ doneTotal }}</span></div>
-        <sc-if value="{{ doneHasExtra }}" hint-placeholder-val="{{ false }}"><div style="display: flex; flex-direction: column; gap: 8px; font-size: 14px; color: #c4c4c4; margin-top: -6px; padding-bottom: 18px; border-bottom: 1px solid rgba(232,232,232,0.14)"><sc-for list="{{ doneExtra }}" as="dx" hint-placeholder-count="2"><div style="display: flex; justify-content: space-between; gap: 12px"><span>{{ dx.k }}</span><span>{{ dx.v }}</span></div></sc-for></div></sc-if>
+        <sc-if value="{{ doneHasExtra }}" hint-placeholder-val="{{ false }}"><div style="display: flex; flex-direction: column; gap: 8px; font-size: 14px; color: #e8e8e8; margin-top: -6px; padding-bottom: 18px; border-bottom: 1px solid rgba(232,232,232,0.14)"><sc-for list="{{ doneExtra }}" as="dx" hint-placeholder-count="2"><div style="display: flex; justify-content: space-between; gap: 12px"><span>{{ dx.k }}</span><span>{{ dx.v }}</span></div></sc-for></div></sc-if>
         <sc-if value="{{ doneBank }}" hint-placeholder-val="{{ true }}">
           <div>
-            <div style="font-family: Jost, 'Noto Sans JP', sans-serif; font-size: 11px; letter-spacing: 0.2em; color: #a3a3a3; margin-bottom: 14px">TRANSFER ACCOUNT</div>
+            <div style="font-family: Jost, 'Noto Sans JP', sans-serif; font-size: 11px; letter-spacing: 0.2em; color: #e8e8e8; margin-bottom: 14px">TRANSFER ACCOUNT</div>
             <div style="background: #272727; border: 1px solid rgba(232,232,232,0.14); padding: 22px; display: grid; grid-template-columns: 110px minmax(0, 1fr); row-gap: 10px; font-size: 15px; line-height: 1.7">
-              <span style="color: #a3a3a3">銀行名</span><span>{{ bankName }}</span>
-              <span style="color: #a3a3a3">支店名</span><span>{{ bankBranch }}</span>
-                  <span style="color: #a3a3a3">口座種別</span><span>{{ bankType }}</span>
-              <span style="color: #a3a3a3">店番号</span><span style="font-family: Jost, 'Noto Sans JP', sans-serif">{{ bankBranchNo }}</span>
-              <span style="color: #a3a3a3">口座番号</span><span style="font-family: Jost, 'Noto Sans JP', sans-serif">{{ bankNo }}</span>
-                  <span style="color: #a3a3a3">口座名義</span><span>{{ bankHolder }}</span>
+              <span style="color: #e8e8e8">銀行名</span><span>{{ bankName }}</span>
+              <span style="color: #e8e8e8">支店名</span><span>{{ bankBranch }}</span>
+                  <span style="color: #e8e8e8">口座種別</span><span>{{ bankType }}</span>
+              <span style="color: #e8e8e8">店番号</span><span style="font-family: Jost, 'Noto Sans JP', sans-serif">{{ bankBranchNo }}</span>
+              <span style="color: #e8e8e8">口座番号</span><span style="font-family: Jost, 'Noto Sans JP', sans-serif">{{ bankNo }}</span>
+                  <span style="color: #e8e8e8">口座名義</span><span>{{ bankHolder }}</span>
             </div>
-            <ul style="font-size: 13px; line-height: 2; color: #a3a3a3; margin: 16px 0 0; padding-left: 20px">
+            <ul style="font-size: 13px; line-height: 2; color: #e8e8e8; margin: 16px 0 0; padding-left: 20px">
               <li>振込名義の先頭に注文番号（{{ doneNo }}）をご入力ください。</li>
               <li>ご注文から7日以内にお振込みください。期限を過ぎた場合はキャンセルとなります。</li>
               <li>振込手数料はお客様のご負担となります。</li>
@@ -714,13 +713,13 @@
         <sc-if value="{{ donePaypay }}" hint-placeholder-val="{{ false }}">
           <div style="display: flex; flex-direction: column; gap: 14px">
             <a href="{{ paypayUrl }}" target="_blank" rel="noopener" style="background: #e8e8e8; color: #1c1c1c; padding: 18px 40px; border-radius: 999px; font-size: 15px; font-weight: 500; letter-spacing: 0.06em; text-align: center; text-decoration: none; transition: background 200ms" style-hover="background:#e8e8e8">PayPayで支払う</a>
-            <p style="font-size: 13px; line-height: 2; color: #a3a3a3; margin: 0">決済リンクの有効期限は発行から24時間です。お支払い状況はマイページの注文履歴で確認できます。</p>
+            <p style="font-size: 13px; line-height: 2; color: #e8e8e8; margin: 0">決済リンクの有効期限は発行から24時間です。お支払い状況はマイページの注文履歴で確認できます。</p>
           </div>
         </sc-if>
       </div>
       <div style="display: flex; gap: 12px; flex-wrap: wrap; margin-top: 28px">
         <button type="button" onClick="{{ goAccount }}" style="border: 1px solid #e8e8e8; background: transparent; color: #e8e8e8; padding: 14px 30px; border-radius: 999px; font-family: inherit; font-size: 14px; cursor: pointer">注文履歴を見る</button>
-        <button type="button" onClick="{{ goList }}" style="border: none; background: transparent; color: #a3a3a3; padding: 14px 10px; font-family: inherit; font-size: 14px; cursor: pointer; text-decoration: underline">買い物を続ける</button>
+        <button type="button" onClick="{{ goList }}" style="border: none; background: transparent; color: #e8e8e8; padding: 14px 10px; font-family: inherit; font-size: 14px; cursor: pointer; text-decoration: underline">買い物を続ける</button>
       </div>
     </div>
     </div>
@@ -728,10 +727,10 @@
 
   <sc-if value="{{ isLegal }}" hint-placeholder-val="{{ false }}">
     <div style="max-width: 900px; margin: 0 auto; padding: 46px 24px 0">
-      <div style="font-family: Jost, 'Noto Sans JP', sans-serif; font-weight: 500; font-size: 11px; letter-spacing: 0.04em; color: #a3a3a3; margin-bottom: 22px">HOME / LEGAL</div>
+      <div style="font-family: Jost, 'Noto Sans JP', sans-serif; font-weight: 500; font-size: 11px; letter-spacing: 0.04em; color: #e8e8e8; margin-bottom: 22px">HOME / LEGAL</div>
       <div style="display: flex; align-items: baseline; gap: 16px; margin-bottom: 26px">
         <h1 style="font-family: Jost, 'Noto Sans JP', sans-serif; font-weight: 700; font-size: 40px; letter-spacing: 0.03em; margin: 0; color: #e8e8e8">LEGAL</h1>
-        <span style="font-family: Jost, 'Noto Sans JP', sans-serif; font-weight: 500; font-size: 12px; letter-spacing: 0.04em; color: #a3a3a3">各種表記・規約</span>
+        <span style="font-family: Jost, 'Noto Sans JP', sans-serif; font-weight: 500; font-size: 12px; letter-spacing: 0.04em; color: #e8e8e8">各種表記・規約</span>
       </div>
 
       <div style="display: flex; flex-wrap: wrap; gap: 8px; border-bottom: 1px solid rgba(232,232,232,0.14); padding-bottom: 18px; margin-bottom: 34px">
@@ -743,12 +742,12 @@
       <sc-if value="{{ legalIsTokusho }}" hint-placeholder-val="{{ true }}">
         <div>
           <div style="font-family: Jost, 'Noto Sans JP', sans-serif; font-weight: 700; font-size: 26px; letter-spacing: 0.03em; margin-bottom: 8px; color: #e8e8e8">特定商取引法に基づく表記</div>
-          <p style="font-size: 13px; line-height: 1.95; color: #a3a3a3; margin: 0 0 30px">特定商取引法第11条に基づき、通信販売についての表示を掲載しています。</p>
+          <p style="font-size: 13px; line-height: 1.95; color: #e8e8e8; margin: 0 0 30px">特定商取引法第11条に基づき、通信販売についての表示を掲載しています。</p>
           <div style="border-top: 1px solid rgba(232,232,232,0.14)">
             <sc-for list="{{ tokushoRows }}" as="r" hint-placeholder-count="12">
               <div style="display: grid; grid-template-columns: minmax(0, 220px) minmax(0, 1fr); gap: 20px; border-bottom: 1px solid rgba(232,232,232,0.14); padding: 18px 0">
                 <div style="font-family: Jost, 'Noto Sans JP', sans-serif; font-weight: 500; font-size: 12px; letter-spacing: 0.04em; color: #e8e8e8; line-height: 1.9">{{ r.k }}</div>
-                <div style="font-size: 14px; line-height: 2; color: #c4c4c4; white-space: pre-line">{{ r.v }}</div>
+                <div style="font-size: 14px; line-height: 2; color: #e8e8e8; white-space: pre-line">{{ r.v }}</div>
               </div>
             </sc-for>
           </div>
@@ -758,11 +757,11 @@
       <sc-if value="{{ legalIsPrivacy }}" hint-placeholder-val="{{ false }}">
         <div>
           <div style="font-family: Jost, 'Noto Sans JP', sans-serif; font-weight: 700; font-size: 26px; letter-spacing: 0.03em; margin-bottom: 8px; color: #e8e8e8">個人情報の取り扱い</div>
-          <p style="font-size: 13px; line-height: 1.95; color: #a3a3a3; margin: 0 0 30px">当店は、お客様の個人情報を以下の方針に基づき適切に管理いたします。</p>
+          <p style="font-size: 13px; line-height: 1.95; color: #e8e8e8; margin: 0 0 30px">当店は、お客様の個人情報を以下の方針に基づき適切に管理いたします。</p>
           <sc-for list="{{ privacySections }}" as="s" hint-placeholder-count="7">
             <div style="border-top: 1px solid rgba(232,232,232,0.14); padding: 22px 0">
               <div style="font-size: 15px; font-weight: 600; letter-spacing: 0.02em; margin-bottom: 12px; color: #e8e8e8">{{ s.h }}</div>
-              <p style="font-size: 14px; line-height: 2.05; color: #c4c4c4; margin: 0; white-space: pre-line">{{ s.b }}</p>
+              <p style="font-size: 14px; line-height: 2.05; color: #e8e8e8; margin: 0; white-space: pre-line">{{ s.b }}</p>
             </div>
           </sc-for>
         </div>
@@ -771,11 +770,11 @@
       <sc-if value="{{ legalIsTerms }}" hint-placeholder-val="{{ false }}">
         <div>
           <div style="font-family: Jost, 'Noto Sans JP', sans-serif; font-weight: 700; font-size: 26px; letter-spacing: 0.03em; margin-bottom: 8px; color: #e8e8e8">利用規約</div>
-          <p style="font-size: 13px; line-height: 1.95; color: #a3a3a3; margin: 0 0 30px">本規約は、当店が運営するオンラインストアのご利用条件を定めるものです。ご利用の前に必ずお読みください。</p>
+          <p style="font-size: 13px; line-height: 1.95; color: #e8e8e8; margin: 0 0 30px">本規約は、当店が運営するオンラインストアのご利用条件を定めるものです。ご利用の前に必ずお読みください。</p>
           <sc-for list="{{ termsSections }}" as="s" hint-placeholder-count="10">
             <div style="border-top: 1px solid rgba(232,232,232,0.14); padding: 22px 0">
               <div style="font-size: 15px; font-weight: 600; letter-spacing: 0.02em; margin-bottom: 12px; color: #e8e8e8">{{ s.h }}</div>
-              <p style="font-size: 14px; line-height: 2.05; color: #c4c4c4; margin: 0; white-space: pre-line">{{ s.b }}</p>
+              <p style="font-size: 14px; line-height: 2.05; color: #e8e8e8; margin: 0; white-space: pre-line">{{ s.b }}</p>
             </div>
           </sc-for>
         </div>
@@ -784,12 +783,12 @@
       <sc-if value="{{ legalIsCompany }}" hint-placeholder-val="{{ false }}">
         <div>
           <div style="font-family: Jost, 'Noto Sans JP', sans-serif; font-weight: 700; font-size: 26px; letter-spacing: 0.03em; margin-bottom: 8px; color: #e8e8e8">会社概要</div>
-          <p style="font-size: 13px; line-height: 1.95; color: #a3a3a3; margin: 0 0 30px">運営会社の基本情報です。</p>
+          <p style="font-size: 13px; line-height: 1.95; color: #e8e8e8; margin: 0 0 30px">運営会社の基本情報です。</p>
           <div style="border-top: 1px solid rgba(232,232,232,0.14)">
             <sc-for list="{{ companyRows }}" as="r" hint-placeholder-count="7">
               <div style="display: grid; grid-template-columns: minmax(0, 220px) minmax(0, 1fr); gap: 20px; border-bottom: 1px solid rgba(232,232,232,0.14); padding: 18px 0">
                 <div style="font-family: Jost, 'Noto Sans JP', sans-serif; font-weight: 500; font-size: 12px; letter-spacing: 0.04em; color: #e8e8e8; line-height: 1.9">{{ r.k }}</div>
-                <div style="font-size: 14px; line-height: 2; color: #c4c4c4; white-space: pre-line">{{ r.v }}</div>
+                <div style="font-size: 14px; line-height: 2; color: #e8e8e8; white-space: pre-line">{{ r.v }}</div>
               </div>
             </sc-for>
           </div>
@@ -798,18 +797,18 @@
 
       <div style="margin-top: 40px; border: 1px solid rgba(232,232,232,0.14); background: #1c1c1c; padding: 22px 24px">
         <div style="font-family: Jost, 'Noto Sans JP', sans-serif; font-weight: 500; font-size: 11px; letter-spacing: 0.04em; color: #e8e8e8; margin-bottom: 10px">NOTICE</div>
-        <p style="font-size: 13px; line-height: 2; color: #a3a3a3; margin: 0">当店で取り扱う商品はすべて、大麻取締法・麻薬及び向精神薬取締法に抵触しない範囲で製造・輸入されたものです。THCは検出限界以下（0.00%）であることを第三者機関の分析により確認しています。商品は嗜好品であり、医薬品ではありません。疾病の治療・予防を目的とした効能効果は一切表示しておりません。</p>
+        <p style="font-size: 13px; line-height: 2; color: #e8e8e8; margin: 0">当店で取り扱う商品はすべて、大麻取締法・麻薬及び向精神薬取締法に抵触しない範囲で製造・輸入されたものです。THCは検出限界以下（0.00%）であることを第三者機関の分析により確認しています。商品は嗜好品であり、医薬品ではありません。疾病の治療・予防を目的とした効能効果は一切表示しておりません。</p>
       </div>
-      <div style="font-family: Jost, 'Noto Sans JP', sans-serif; font-weight: 500; font-size: 11px; letter-spacing: 0.04em; color: #a3a3a3; margin-top: 18px">最終改定日：{{ legalRevised }}</div>
+      <div style="font-family: Jost, 'Noto Sans JP', sans-serif; font-weight: 500; font-size: 11px; letter-spacing: 0.04em; color: #e8e8e8; margin-top: 18px">最終改定日：{{ legalRevised }}</div>
     </div>
   </sc-if>
 
   <sc-if value="{{ isSupport }}" hint-placeholder-val="{{ false }}">
     <div style="max-width: 900px; margin: 0 auto; padding: 46px 24px 0">
-      <div style="font-family: Jost, 'Noto Sans JP', sans-serif; font-weight: 500; font-size: 11px; letter-spacing: 0.04em; color: #a3a3a3; margin-bottom: 22px">HOME / SUPPORT</div>
+      <div style="font-family: Jost, 'Noto Sans JP', sans-serif; font-weight: 500; font-size: 11px; letter-spacing: 0.04em; color: #e8e8e8; margin-bottom: 22px">HOME / SUPPORT</div>
       <div style="display: flex; align-items: baseline; gap: 16px; margin-bottom: 26px">
         <h1 style="font-family: Jost, 'Noto Sans JP', sans-serif; font-weight: 700; font-size: 40px; letter-spacing: 0.03em; margin: 0; color: #e8e8e8">SUPPORT</h1>
-        <span style="font-family: Jost, 'Noto Sans JP', sans-serif; font-weight: 500; font-size: 12px; letter-spacing: 0.04em; color: #a3a3a3">サポート</span>
+        <span style="font-family: Jost, 'Noto Sans JP', sans-serif; font-weight: 500; font-size: 12px; letter-spacing: 0.04em; color: #e8e8e8">サポート</span>
       </div>
 
       <div style="display: flex; flex-wrap: wrap; gap: 8px; border-bottom: 1px solid rgba(232,232,232,0.14); padding-bottom: 18px; margin-bottom: 34px">
@@ -821,12 +820,12 @@
       <sc-if value="{{ supIsShip }}" hint-placeholder-val="{{ true }}">
         <div>
           <div style="font-family: Jost, 'Noto Sans JP', sans-serif; font-weight: 700; font-size: 26px; letter-spacing: 0.03em; margin-bottom: 8px; color: #e8e8e8">送料・配送について</div>
-          <p style="font-size: 13px; line-height: 1.95; color: #a3a3a3; margin: 0 0 30px">送料、発送の時期、お支払い方法についてのご案内です。</p>
+          <p style="font-size: 13px; line-height: 1.95; color: #e8e8e8; margin: 0 0 30px">送料、発送の時期、お支払い方法についてのご案内です。</p>
           <div style="border-top: 1px solid rgba(232,232,232,0.14)">
             <sc-for list="{{ supShipRows }}" as="r" hint-placeholder-count="5">
               <div style="display: grid; grid-template-columns: minmax(0, 220px) minmax(0, 1fr); gap: 20px; border-bottom: 1px solid rgba(232,232,232,0.14); padding: 18px 0">
                 <div style="font-family: Jost, 'Noto Sans JP', sans-serif; font-weight: 500; font-size: 12px; letter-spacing: 0.04em; color: #e8e8e8; line-height: 1.9">{{ r.k }}</div>
-                <div style="font-size: 14px; line-height: 2; color: #c4c4c4; white-space: pre-line">{{ r.v }}</div>
+                <div style="font-size: 14px; line-height: 2; color: #e8e8e8; white-space: pre-line">{{ r.v }}</div>
               </div>
             </sc-for>
           </div>
@@ -836,12 +835,12 @@
       <sc-if value="{{ supIsFaq }}" hint-placeholder-val="{{ false }}">
         <div>
           <div style="font-family: Jost, 'Noto Sans JP', sans-serif; font-weight: 700; font-size: 26px; letter-spacing: 0.03em; margin-bottom: 8px; color: #e8e8e8">よくある質問</div>
-          <p style="font-size: 13px; line-height: 1.95; color: #a3a3a3; margin: 0 0 30px">質問をクリックすると回答が開きます。</p>
+          <p style="font-size: 13px; line-height: 1.95; color: #e8e8e8; margin: 0 0 30px">質問をクリックすると回答が開きます。</p>
           <div style="border-top: 1px solid rgba(232,232,232,0.14)">
             <sc-for list="{{ faqs }}" as="q" hint-placeholder-count="3">
               <div style="border-bottom: 1px solid rgba(232,232,232,0.14)">
                 <button type="button" onClick="{{ q.toggle }}" style="width: 100%; border: none; background: transparent; padding: 22px 4px; display: flex; gap: 16px; align-items: center; cursor: pointer; font-family: inherit; font-size: 16px; font-weight: 500; color: #e8e8e8; text-align: left"><span style="flex: 1">{{ q.q }}</span><span style="font-family: Jost, 'Noto Sans JP', sans-serif; font-size: 22px; font-weight: 300; width: 28px; text-align: center">{{ q.icon }}</span></button>
-                <sc-if value="{{ q.open }}" hint-placeholder-val="{{ false }}"><p style="margin: 0; padding: 0 60px 24px 4px; font-size: 14px; line-height: 2; color: #c4c4c4">{{ q.a }}</p></sc-if>
+                <sc-if value="{{ q.open }}" hint-placeholder-val="{{ false }}"><p style="margin: 0; padding: 0 60px 24px 4px; font-size: 14px; line-height: 2; color: #e8e8e8">{{ q.a }}</p></sc-if>
               </div>
             </sc-for>
           </div>
@@ -851,12 +850,12 @@
       <sc-if value="{{ supIsCoa }}" hint-placeholder-val="{{ false }}">
         <div>
           <div style="font-family: Jost, 'Noto Sans JP', sans-serif; font-weight: 700; font-size: 26px; letter-spacing: 0.03em; margin-bottom: 8px; color: #e8e8e8">成分分析（COA）</div>
-          <p style="font-size: 13px; line-height: 1.95; color: #a3a3a3; margin: 0 0 30px">第三者機関による成分分析の結果についてのご案内です。</p>
+          <p style="font-size: 13px; line-height: 1.95; color: #e8e8e8; margin: 0 0 30px">第三者機関による成分分析の結果についてのご案内です。</p>
           <div style="border-top: 1px solid rgba(232,232,232,0.14)">
             <sc-for list="{{ supCoaRows }}" as="r" hint-placeholder-count="3">
               <div style="display: grid; grid-template-columns: minmax(0, 220px) minmax(0, 1fr); gap: 20px; border-bottom: 1px solid rgba(232,232,232,0.14); padding: 18px 0">
                 <div style="font-family: Jost, 'Noto Sans JP', sans-serif; font-weight: 500; font-size: 12px; letter-spacing: 0.04em; color: #e8e8e8; line-height: 1.9">{{ r.k }}</div>
-                <div style="font-size: 14px; line-height: 2; color: #c4c4c4; white-space: pre-line">{{ r.v }}</div>
+                <div style="font-size: 14px; line-height: 2; color: #e8e8e8; white-space: pre-line">{{ r.v }}</div>
               </div>
             </sc-for>
           </div>
@@ -867,18 +866,18 @@
       <sc-if value="{{ supIsContact }}" hint-placeholder-val="{{ false }}">
         <div>
           <div style="font-family: Jost, 'Noto Sans JP', sans-serif; font-weight: 700; font-size: 26px; letter-spacing: 0.03em; margin-bottom: 8px; color: #e8e8e8">お問い合わせ</div>
-          <p style="font-size: 13px; line-height: 1.95; color: #a3a3a3; margin: 0 0 30px">下のフォームからお送りください。ご入力いただいたメールアドレスへ返信いたします。お送りいただく前に、よくある質問もご確認ください。</p>
+          <p style="font-size: 13px; line-height: 1.95; color: #e8e8e8; margin: 0 0 30px">下のフォームからお送りください。ご入力いただいたメールアドレスへ返信いたします。お送りいただく前に、よくある質問もご確認ください。</p>
 
           <sc-if value="{{ cfShowForm }}" hint-placeholder-val="{{ true }}">
             <div style="display: flex; flex-direction: column; gap: 22px; border-top: 1px solid rgba(232,232,232,0.14); padding-top: 28px">
               <label style="display: block"><span style="display: block; font-family: Jost, 'Noto Sans JP', sans-serif; font-weight: 500; font-size: 12px; letter-spacing: 0.04em; color: #e8e8e8; margin-bottom: 9px">お名前<span style="color: #e0a493; margin-left: 6px">必須</span></span><input type="text" value="{{ cfName }}" onChange="{{ setCfName }}" autocomplete="name" style="width: 100%; box-sizing: border-box; border: 1px solid rgba(232,232,232,0.24); background: #272727; color: #e8e8e8; border-radius: 12px; padding: 14px 16px; font-size: 16px; font-family: inherit" style-focus="border-color:#e8e8e8;outline:none" /></label>
               <label style="display: block"><span style="display: block; font-family: Jost, 'Noto Sans JP', sans-serif; font-weight: 500; font-size: 12px; letter-spacing: 0.04em; color: #e8e8e8; margin-bottom: 9px">メールアドレス<span style="color: #e0a493; margin-left: 6px">必須</span></span><input type="email" value="{{ cfEmail }}" onChange="{{ setCfEmail }}" autocomplete="email" placeholder="mail@example.com" style="width: 100%; box-sizing: border-box; border: 1px solid rgba(232,232,232,0.24); background: #272727; color: #e8e8e8; border-radius: 12px; padding: 14px 16px; font-size: 16px; font-family: inherit" style-focus="border-color:#e8e8e8;outline:none" /></label>
-              <label style="display: block"><span style="display: block; font-family: Jost, 'Noto Sans JP', sans-serif; font-weight: 500; font-size: 12px; letter-spacing: 0.04em; color: #e8e8e8; margin-bottom: 9px">ご注文番号<span style="color: #a3a3a3; margin-left: 6px">ご注文に関するお問い合わせの場合</span></span><input type="text" value="{{ cfOrder }}" onChange="{{ setCfOrder }}" style="width: 100%; box-sizing: border-box; border: 1px solid rgba(232,232,232,0.24); background: #272727; color: #e8e8e8; border-radius: 12px; padding: 14px 16px; font-size: 16px; font-family: inherit" style-focus="border-color:#e8e8e8;outline:none" /></label>
+              <label style="display: block"><span style="display: block; font-family: Jost, 'Noto Sans JP', sans-serif; font-weight: 500; font-size: 12px; letter-spacing: 0.04em; color: #e8e8e8; margin-bottom: 9px">ご注文番号<span style="color: #e8e8e8; margin-left: 6px">ご注文に関するお問い合わせの場合</span></span><input type="text" value="{{ cfOrder }}" onChange="{{ setCfOrder }}" style="width: 100%; box-sizing: border-box; border: 1px solid rgba(232,232,232,0.24); background: #272727; color: #e8e8e8; border-radius: 12px; padding: 14px 16px; font-size: 16px; font-family: inherit" style-focus="border-color:#e8e8e8;outline:none" /></label>
               <label style="display: block"><span style="display: block; font-family: Jost, 'Noto Sans JP', sans-serif; font-weight: 500; font-size: 12px; letter-spacing: 0.04em; color: #e8e8e8; margin-bottom: 9px">お問い合わせ内容<span style="color: #e0a493; margin-left: 6px">必須</span></span><textarea value="{{ cfBody }}" onChange="{{ setCfBody }}" rows="7" style="width: 100%; box-sizing: border-box; border: 1px solid rgba(232,232,232,0.24); background: #272727; color: #e8e8e8; border-radius: 12px; padding: 14px 16px; font-size: 16px; font-family: inherit; line-height: 1.8; resize: vertical" style-focus="border-color:#e8e8e8;outline:none"></textarea></label>
               <sc-if value="{{ cfHasErr }}" hint-placeholder-val="{{ false }}"><div role="alert" style="font-size: 14px; line-height: 1.9; color: #f0a48f">{{ cfErr }}</div></sc-if>
               <div style="display: flex; gap: 12px; flex-wrap: wrap; align-items: center">
                 <button type="button" onClick="{{ sendContact }}" style="border: none; background: #e8e8e8; color: #1c1c1c; padding: 16px 40px; border-radius: 999px; font-family: inherit; font-size: 15px; font-weight: 500; cursor: pointer" style-hover="background:#e8e8e8">{{ cfBtn }}</button>
-                <button type="button" onClick="{{ goFaq }}" style="border: none; background: transparent; color: #c4c4c4; padding: 14px 10px; font-family: inherit; font-size: 14px; cursor: pointer; text-decoration: underline">よくある質問を見る</button>
+                <button type="button" onClick="{{ goFaq }}" style="border: none; background: transparent; color: #e8e8e8; padding: 14px 10px; font-family: inherit; font-size: 14px; cursor: pointer; text-decoration: underline">よくある質問を見る</button>
               </div>
             </div>
           </sc-if>
@@ -886,7 +885,7 @@
           <sc-if value="{{ cfDone }}" hint-placeholder-val="{{ false }}">
             <div style="border: 1px solid rgba(232,232,232,0.14); background: #1c1c1c; padding: 28px 28px">
               <div style="font-size: 18px; font-weight: 500; color: #e8e8e8; margin-bottom: 10px">お問い合わせを送信しました</div>
-              <p style="font-size: 14px; line-height: 2; color: #c4c4c4; margin: 0 0 20px">内容を確認のうえ、ご入力いただいたメールアドレスへご連絡いたします。</p>
+              <p style="font-size: 14px; line-height: 2; color: #e8e8e8; margin: 0 0 20px">内容を確認のうえ、ご入力いただいたメールアドレスへご連絡いたします。</p>
               <button type="button" onClick="{{ cfAgain }}" style="border: 1px solid #e8e8e8; background: transparent; color: #e8e8e8; padding: 12px 26px; border-radius: 999px; font-family: inherit; font-size: 14px; cursor: pointer">別のお問い合わせをする</button>
             </div>
           </sc-if>
@@ -899,9 +898,9 @@
     <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(360px, 1fr)); min-height: calc(100vh - 120px); background: #1c1c1c">
       <div style="background-color: #1c1c1c; background-image: linear-gradient(160deg, #272727 0%, #1c1c1c 60%); background-size: cover; background-position: center top; color: #e8e8e8; padding: clamp(40px, 6vw, 88px); display: flex; flex-direction: column; justify-content: flex-end; gap: 26px; min-height: 480px">
         <img src="assets/vq-s/logo-light2.png" alt="v_Q" style="height: 84px; width: auto; max-width: 100%; object-fit: contain; align-self: flex-start; display: block" />
-        <span style="font-family: Jost, 'Noto Sans JP', sans-serif; font-size: 14px; font-weight: 300; letter-spacing: 0.34em; color: rgba(232,232,232,0.8)">MEMBERS ONLY</span>
-        <p style="font-size: 16px; line-height: 1.95; color: rgba(232,232,232,0.85); margin: 0; max-width: 460px">ご購入は会員登録された方に限らせていただいております。</p>
-        <div style="display: flex; flex-direction: column; gap: 12px"><div style="display: flex; gap: 18px; align-items: baseline; font-size: 16px"><span style="font-family: Jost, 'Noto Sans JP', sans-serif; font-size: 14px; font-weight: 300; letter-spacing: 0.2em; color: rgba(232,232,232,0.6)">01</span>メールアドレスで登録</div><div style="display: flex; gap: 18px; align-items: baseline; font-size: 16px"><span style="font-family: Jost, 'Noto Sans JP', sans-serif; font-size: 14px; font-weight: 300; letter-spacing: 0.2em; color: rgba(232,232,232,0.6)">02</span>生年月日で年齢確認（20歳以上）</div><div style="display: flex; gap: 18px; align-items: baseline; font-size: 16px"><span style="font-family: Jost, 'Noto Sans JP', sans-serif; font-size: 14px; font-weight: 300; letter-spacing: 0.2em; color: rgba(232,232,232,0.6)">03</span>ログインしてお買い物</div></div>
+        <span style="font-family: Jost, 'Noto Sans JP', sans-serif; font-size: 14px; font-weight: 300; letter-spacing: 0.34em; color: #e8e8e8">MEMBERS ONLY</span>
+        <p style="font-size: 16px; line-height: 1.95; color: #e8e8e8; margin: 0; max-width: 460px">ご購入は会員登録された方に限らせていただいております。</p>
+        <div style="display: flex; flex-direction: column; gap: 12px"><div style="display: flex; gap: 18px; align-items: baseline; font-size: 16px"><span style="font-family: Jost, 'Noto Sans JP', sans-serif; font-size: 14px; font-weight: 300; letter-spacing: 0.2em; color: #e8e8e8">01</span>メールアドレスで登録</div><div style="display: flex; gap: 18px; align-items: baseline; font-size: 16px"><span style="font-family: Jost, 'Noto Sans JP', sans-serif; font-size: 14px; font-weight: 300; letter-spacing: 0.2em; color: #e8e8e8">02</span>生年月日で年齢確認（20歳以上）</div><div style="display: flex; gap: 18px; align-items: baseline; font-size: 16px"><span style="font-family: Jost, 'Noto Sans JP', sans-serif; font-size: 14px; font-weight: 300; letter-spacing: 0.2em; color: #e8e8e8">03</span>ログインしてお買い物</div></div>
       </div>
       <div style="padding: clamp(36px, 6vw, 80px) clamp(24px, 5vw, 72px); display: flex; justify-content: center; align-items: center">
         <div style="width: 100%; max-width: 480px; background: #272727; border-radius: 32px; padding: clamp(28px, 4vw, 48px)">
@@ -920,25 +919,25 @@
               <sc-if value="{{ hasAuthError }}" hint-placeholder-val="{{ false }}"><div style="background: #2a1414; color: #b42318; padding: 14px 18px; border-radius: 16px; font-size: 14px; font-weight: 700; line-height: 1.8">{{ authError }}</div></sc-if>
               <button type="button" onClick="{{ doLogin }}" style="border: none; background: #e8e8e8; color: #1c1c1c; height: 58px; border-radius: 999px; font-family: inherit; font-size: 16px; font-weight: 700; cursor: pointer" style-hover="background:rgba(232,232,232,0.14)">ログイン</button>
               <a href="#" onClick="{{ tabSignup }}" style="font-size: 14px; font-weight: 700; color: #e8e8e8">はじめての方は新規登録へ →</a>
-              <span style="font-size: 13px; color: #a3a3a3; line-height: 1.8">パスワードをお忘れの場合は、登録メールアドレスへ再設定リンクをお送りします。</span>
-              <sc-if value="{{ showDemo }}" hint-placeholder-val="{{ false }}"><div style="font-size: 12px; color: #a3a3a3; background: #1c1c1c; border-radius: 12px; padding: 10px 14px">DEMO 会員：{{ demoEmail }} / {{ demoPw }}<br />DEMO 管理者：{{ demoAdmin }}</div></sc-if>
+              <span style="font-size: 13px; color: #e8e8e8; line-height: 1.8">パスワードをお忘れの場合は、登録メールアドレスへ再設定リンクをお送りします。</span>
+              <sc-if value="{{ showDemo }}" hint-placeholder-val="{{ false }}"><div style="font-size: 12px; color: #e8e8e8; background: #1c1c1c; border-radius: 12px; padding: 10px 14px">DEMO 会員：{{ demoEmail }} / {{ demoPw }}<br />DEMO 管理者：{{ demoAdmin }}</div></sc-if>
             </div>
           </sc-if>
           <sc-if value="{{ isSignupTab }}" hint-placeholder-val="{{ false }}">
             <div style="display: flex; flex-direction: column; gap: 20px">
               <h1 style="font-size: 28px; font-weight: 700; margin: 0">新規会員登録</h1>
               <label style="display: block"><span style="display: block; font-size: 14px; font-weight: 700; margin-bottom: 8px">お名前</span><input type="text" value="{{ suName }}" onChange="{{ setSuName }}" placeholder="山田 太郎" style="width: 100%; box-sizing: border-box; border: 1.5px solid rgba(232,232,232,0.14); background: #272727; color: #e8e8e8; padding: 17px 20px; border-radius: 16px; font-size: 16px; font-family: inherit" style-focus="border-color:#1c1c1c;outline:none;box-shadow:0 0 0 4px #e8e8e8" /></label>
-              <div><span style="display: block; font-size: 14px; font-weight: 700; margin-bottom: 8px">生年月日（必須）</span><div style="display: grid; grid-template-columns: 1.4fr 1fr 1fr; gap: 10px"><input type="text" value="{{ suY }}" onChange="{{ setSuY }}" placeholder="1998" style="width: 100%; box-sizing: border-box; border: 1.5px solid rgba(232,232,232,0.14); background: #272727; color: #e8e8e8; padding: 17px 20px; border-radius: 16px; font-size: 16px; font-family: inherit" style-focus="border-color:#1c1c1c;outline:none;box-shadow:0 0 0 4px #e8e8e8" /><input type="text" value="{{ suM }}" onChange="{{ setSuM }}" placeholder="04" style="width: 100%; box-sizing: border-box; border: 1.5px solid rgba(232,232,232,0.14); background: #272727; color: #e8e8e8; padding: 17px 20px; border-radius: 16px; font-size: 16px; font-family: inherit" style-focus="border-color:#1c1c1c;outline:none;box-shadow:0 0 0 4px #e8e8e8" /><input type="text" value="{{ suD }}" onChange="{{ setSuD }}" placeholder="12" style="width: 100%; box-sizing: border-box; border: 1.5px solid rgba(232,232,232,0.14); background: #272727; color: #e8e8e8; padding: 17px 20px; border-radius: 16px; font-size: 16px; font-family: inherit" style-focus="border-color:#1c1c1c;outline:none;box-shadow:0 0 0 4px #e8e8e8" /></div><span style="display: block; font-size: 13px; color: #a3a3a3; margin-top: 8px">20歳未満の方はご登録いただけません。</span></div>
+              <div><span style="display: block; font-size: 14px; font-weight: 700; margin-bottom: 8px">生年月日（必須）</span><div style="display: grid; grid-template-columns: 1.4fr 1fr 1fr; gap: 10px"><input type="text" value="{{ suY }}" onChange="{{ setSuY }}" placeholder="1998" style="width: 100%; box-sizing: border-box; border: 1.5px solid rgba(232,232,232,0.14); background: #272727; color: #e8e8e8; padding: 17px 20px; border-radius: 16px; font-size: 16px; font-family: inherit" style-focus="border-color:#1c1c1c;outline:none;box-shadow:0 0 0 4px #e8e8e8" /><input type="text" value="{{ suM }}" onChange="{{ setSuM }}" placeholder="04" style="width: 100%; box-sizing: border-box; border: 1.5px solid rgba(232,232,232,0.14); background: #272727; color: #e8e8e8; padding: 17px 20px; border-radius: 16px; font-size: 16px; font-family: inherit" style-focus="border-color:#1c1c1c;outline:none;box-shadow:0 0 0 4px #e8e8e8" /><input type="text" value="{{ suD }}" onChange="{{ setSuD }}" placeholder="12" style="width: 100%; box-sizing: border-box; border: 1.5px solid rgba(232,232,232,0.14); background: #272727; color: #e8e8e8; padding: 17px 20px; border-radius: 16px; font-size: 16px; font-family: inherit" style-focus="border-color:#1c1c1c;outline:none;box-shadow:0 0 0 4px #e8e8e8" /></div><span style="display: block; font-size: 13px; color: #e8e8e8; margin-top: 8px">20歳未満の方はご登録いただけません。</span></div>
               <label style="display: block"><span style="display: block; font-size: 14px; font-weight: 700; margin-bottom: 8px">メールアドレス</span><input type="email" value="{{ suEmail }}" onChange="{{ setSuEmail }}" placeholder="you@example.com" style="width: 100%; box-sizing: border-box; border: 1.5px solid rgba(232,232,232,0.14); background: #272727; color: #e8e8e8; padding: 17px 20px; border-radius: 16px; font-size: 16px; font-family: inherit" style-focus="border-color:#1c1c1c;outline:none;box-shadow:0 0 0 4px #e8e8e8" /></label>
               <label style="display: block"><span style="display: block; font-size: 14px; font-weight: 700; margin-bottom: 8px">パスワード（8文字以上）</span><input type="password" value="{{ suPw }}" onChange="{{ setSuPw }}" placeholder="••••••••" style="width: 100%; box-sizing: border-box; border: 1.5px solid rgba(232,232,232,0.14); background: #272727; color: #e8e8e8; padding: 17px 20px; border-radius: 16px; font-size: 16px; font-family: inherit" style-focus="border-color:#1c1c1c;outline:none;box-shadow:0 0 0 4px #e8e8e8" /></label>
               <label style="display: block"><span style="display: block; font-size: 14px; font-weight: 700; margin-bottom: 8px">パスワード（確認）</span><input type="password" value="{{ suPw2 }}" onChange="{{ setSuPw2 }}" placeholder="••••••••" style="width: 100%; box-sizing: border-box; border: 1.5px solid rgba(232,232,232,0.14); background: #272727; color: #e8e8e8; padding: 17px 20px; border-radius: 16px; font-size: 16px; font-family: inherit" style-focus="border-color:#1c1c1c;outline:none;box-shadow:0 0 0 4px #e8e8e8" /></label>
               <label style="display: flex; gap: 12px; align-items: flex-start; cursor: pointer">
                 <input type="checkbox" checked="{{ suAgree }}" onChange="{{ setSuAgree }}" style="margin-top: 4px; width: 18px; height: 18px; accent-color: #1c1c1c" />
-                <span style="font-size: 14px; line-height: 1.8; color: #c4c4c4">利用規約および個人情報の取り扱いに同意します。また、私は20歳以上です。</span>
+                <span style="font-size: 14px; line-height: 1.8; color: #e8e8e8">利用規約および個人情報の取り扱いに同意します。また、私は20歳以上です。</span>
               </label>
               <sc-if value="{{ hasAuthError }}" hint-placeholder-val="{{ false }}"><div style="background: #2a1414; color: #b42318; padding: 14px 18px; border-radius: 16px; font-size: 14px; font-weight: 700; line-height: 1.8">{{ authError }}</div></sc-if>
               <button type="button" onClick="{{ doSignup }}" style="border: none; background: #e8e8e8; color: #1c1c1c; height: 58px; border-radius: 999px; font-family: inherit; font-size: 16px; font-weight: 700; cursor: pointer" style-hover="background:#e8e8e8">登録して続ける</button>
-              <sc-if value="{{ showDemo }}" hint-placeholder-val="{{ false }}"><div style="font-size: 12px; color: #a3a3a3; background: #1c1c1c; border-radius: 12px; padding: 10px 14px">DEMO CODE：{{ demoCode }}</div></sc-if>
+              <sc-if value="{{ showDemo }}" hint-placeholder-val="{{ false }}"><div style="font-size: 12px; color: #e8e8e8; background: #1c1c1c; border-radius: 12px; padding: 10px 14px">DEMO CODE：{{ demoCode }}</div></sc-if>
             </div>
           </sc-if>
         </div>
@@ -948,12 +947,12 @@
 
   <sc-if value="{{ isMypage }}" hint-placeholder-val="{{ false }}">
     <div style="max-width: 1240px; margin: 0 auto; padding: 46px 24px 0">
-      <div style="font-family: Jost, 'Noto Sans JP', sans-serif; font-weight: 500; font-size: 11px; letter-spacing: 0.04em; color: #a3a3a3; margin-bottom: 22px">HOME / MY PAGE</div>
+      <div style="font-family: Jost, 'Noto Sans JP', sans-serif; font-weight: 500; font-size: 11px; letter-spacing: 0.04em; color: #e8e8e8; margin-bottom: 22px">HOME / MY PAGE</div>
       <div style="display: flex; flex-wrap: wrap; align-items: flex-end; gap: 18px; margin-bottom: 36px">
         <h1 style="font-family: Jost, 'Noto Sans JP', sans-serif; font-weight: 700; font-size: 40px; letter-spacing: 0.03em; margin: 0">MY PAGE</h1>
-        <div style="font-size: 14px; color: #c4c4c4">{{ userName }} 様</div>
+        <div style="font-size: 14px; color: #e8e8e8">{{ userName }} 様</div>
         <sc-if value="{{ ptOn }}" hint-placeholder-val="{{ true }}"><button type="button" onClick="{{ goPoints }}" style="border: 1px solid rgba(232,232,232,0.24); background: transparent; color: #e8e8e8; padding: 8px 16px; border-radius: 999px; font-family: inherit; font-size: 13px; cursor: pointer" style-hover="border-color:#e8e8e8">保有ポイント <span style="font-family: Jost, 'Noto Sans JP', sans-serif; font-size: 15px">{{ ptHave }}</span> pt</button></sc-if>
-        <div style="margin-left: auto; font-family: Jost, 'Noto Sans JP', sans-serif; font-weight: 500; font-size: 11px; letter-spacing: 0.04em; color: #a3a3a3">MEMBER ID {{ userId }}</div>
+        <div style="margin-left: auto; font-family: Jost, 'Noto Sans JP', sans-serif; font-weight: 500; font-size: 11px; letter-spacing: 0.04em; color: #e8e8e8">MEMBER ID {{ userId }}</div>
       </div>
 
       <div class="vq-my-grid" style="display: grid; grid-template-columns: minmax(0, 220px) minmax(0, 1fr); gap: 34px; align-items: start">
@@ -961,7 +960,7 @@
           <sc-for list="{{ myTabs }}" as="t" hint-placeholder-count="8">
             <button type="button" onClick="{{ t.select }}" style="border-radius: 0; border: none; border-bottom: 1px solid rgba(232,232,232,0.14); background: {{ t.bg }}; color: {{ t.fg }}; padding: 15px 16px; text-align: left; font-size: 13px; letter-spacing: 0.06em; cursor: pointer">{{ t.label }}</button>
           </sc-for>
-          <button type="button" onClick="{{ doLogout }}" style="border-radius: 999px; border: none; background: transparent; color: #a3a3a3; padding: 15px 16px; text-align: left; font-family: Jost, 'Noto Sans JP', sans-serif; font-weight: 500; font-size: 12px; letter-spacing: 0.04em; cursor: pointer" style-hover="color:#e8e8e8">LOG OUT</button>
+          <button type="button" onClick="{{ doLogout }}" style="border-radius: 999px; border: none; background: transparent; color: #e8e8e8; padding: 15px 16px; text-align: left; font-family: Jost, 'Noto Sans JP', sans-serif; font-weight: 500; font-size: 12px; letter-spacing: 0.04em; cursor: pointer" style-hover="color:#e8e8e8">LOG OUT</button>
         </div>
 
         <div>
@@ -972,21 +971,21 @@
                 <div style="border: 1px solid rgba(232,232,232,0.14); background: #272727; margin-bottom: 14px">
                   <div style="display: flex; flex-wrap: wrap; gap: 16px; align-items: center; border-bottom: 1px solid rgba(232,232,232,0.14); padding: 14px 18px">
                     <span style="font-family: Jost, 'Noto Sans JP', sans-serif; font-weight: 500; font-size: 12px; letter-spacing: 0.04em; color: #e8e8e8">{{ o.no }}</span>
-                    <span style="font-size: 13px; color: #a3a3a3">{{ o.date }}</span>
-                    <span style="font-size: 12px; color: #a3a3a3">{{ o.payLabel }}</span>
-                    <sc-if value="{{ o.hasPt }}" hint-placeholder-val="{{ false }}"><span style="font-size: 12px; color: #a3a3a3">{{ o.ptNote }}</span></sc-if>
+                    <span style="font-size: 13px; color: #e8e8e8">{{ o.date }}</span>
+                    <span style="font-size: 12px; color: #e8e8e8">{{ o.payLabel }}</span>
+                    <sc-if value="{{ o.hasPt }}" hint-placeholder-val="{{ false }}"><span style="font-size: 12px; color: #e8e8e8">{{ o.ptNote }}</span></sc-if>
                     <span style="margin-left: auto; font-family: Jost, 'Noto Sans JP', sans-serif; font-weight: 700; font-size: 18px">¥{{ o.total }}</span>
                   </div>
                   <div style="display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); border-bottom: 1px solid rgba(232,232,232,0.14)">
                     <div style="padding: 14px 18px; border-right: 1px solid rgba(232,232,232,0.14); display: flex; flex-direction: column; gap: 6px">
-                      <span style="font-size: 11px; color: #a3a3a3; letter-spacing: 0.04em">支払い状況</span>
+                      <span style="font-size: 11px; color: #e8e8e8; letter-spacing: 0.04em">支払い状況</span>
                       <span style="display: flex; align-items: center; gap: 8px; font-size: 14px; font-weight: 500; color: {{ o.payFg }}"><span style="width: 8px; height: 8px; border-radius: 50%; background: {{ o.payFg }}"></span>{{ o.payStatus }}</span>
-                      <span style="font-size: 12px; color: #a3a3a3">{{ o.payNote }}</span>
+                      <span style="font-size: 12px; color: #e8e8e8">{{ o.payNote }}</span>
                     </div>
                     <div style="padding: 14px 18px; display: flex; flex-direction: column; gap: 6px">
-                      <span style="font-size: 11px; color: #a3a3a3; letter-spacing: 0.04em">配送状況</span>
+                      <span style="font-size: 11px; color: #e8e8e8; letter-spacing: 0.04em">配送状況</span>
                       <span style="display: flex; align-items: center; gap: 8px; font-size: 14px; font-weight: 500; color: {{ o.shipFg }}"><span style="width: 8px; height: 8px; border-radius: 50%; background: {{ o.shipFg }}"></span>{{ o.shipStatus }}</span>
-                      <span style="font-size: 12px; color: #a3a3a3">{{ o.shipNote }}</span>
+                      <span style="font-size: 12px; color: #e8e8e8">{{ o.shipNote }}</span>
                     </div>
                   </div>
                   <div style="display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 4px; padding: 16px 18px 4px">
@@ -999,7 +998,7 @@
                   </div>
                   <sc-if value="{{ o.sim }}" hint-placeholder-val="{{ false }}">
                     <div style="display: flex; flex-wrap: wrap; gap: 8px; align-items: center; margin: 12px 18px 0; padding: 10px 12px; border: 1px dashed rgba(232,232,232,0.24)">
-                      <span style="font-size: 11px; color: #a3a3a3">管理サイト操作（デモ）</span>
+                      <span style="font-size: 11px; color: #e8e8e8">管理サイト操作（デモ）</span>
                       <button type="button" onClick="{{ o.simPay }}" style="border: 1px solid rgba(232,232,232,0.24); background: #272727; padding: 6px 12px; font-family: inherit; font-size: 12px; cursor: pointer">入金確認</button>
                       <button type="button" onClick="{{ o.simShip }}" style="border: 1px solid rgba(232,232,232,0.24); background: #272727; padding: 6px 12px; font-family: inherit; font-size: 12px; cursor: pointer">発送開始</button>
                       <button type="button" onClick="{{ o.simDeliver }}" style="border: 1px solid rgba(232,232,232,0.24); background: #272727; padding: 6px 12px; font-family: inherit; font-size: 12px; cursor: pointer">配達完了</button>
@@ -1011,7 +1010,7 @@
                         <div style="width: 56px; height: 56px; border-radius: 14px; background-color: #272727; background-image: url('{{ it.img }}'); background-size: cover; background-position: center; flex-shrink: 0"></div>
                         <div style="min-width: 0">
                           <div style="font-size: 14px; line-height: 1.6">{{ it.name }}</div>
-                          <div style="font-family: Jost, 'Noto Sans JP', sans-serif; font-weight: 500; font-size: 11px; letter-spacing: 0.04em; color: #a3a3a3; margin-top: 4px">× {{ it.qty }}</div>
+                          <div style="font-family: Jost, 'Noto Sans JP', sans-serif; font-weight: 500; font-size: 11px; letter-spacing: 0.04em; color: #e8e8e8; margin-top: 4px">× {{ it.qty }}</div>
                         </div>
                       </div>
                     </sc-for>
@@ -1019,7 +1018,7 @@
                   <div style="display: flex; flex-wrap: wrap; gap: 10px; border-top: 1px solid rgba(232,232,232,0.14); padding: 14px 18px">
                     <button type="button" onClick="{{ o.reorder }}" style="border-radius: 999px; border: 1px solid #e8e8e8; background: transparent; color: #e8e8e8; padding: 10px 16px; font-family: Jost, 'Noto Sans JP', sans-serif; font-weight: 500; font-size: 12px; letter-spacing: 0.04em; cursor: pointer" style-hover="background:#e8e8e8;color:#1c1c1c">再注文</button>
                     <sc-if value="{{ o.canReceipt }}" hint-placeholder-val="{{ false }}"><button type="button" onClick="{{ o.receipt }}" style="border-radius: 999px; border: 1px solid #e8e8e8; background: transparent; color: #e8e8e8; padding: 10px 16px; font-family: Jost, 'Noto Sans JP', sans-serif; font-weight: 500; font-size: 12px; letter-spacing: 0.04em; cursor: pointer" style-hover="background:#e8e8e8;color:#1c1c1c">領収書（PDF）</button></sc-if>
-                    <span style="font-size: 12px; color: #a3a3a3; align-self: center">{{ o.track }}</span>
+                    <span style="font-size: 12px; color: #e8e8e8; align-self: center">{{ o.track }}</span>
                   </div>
                 </div>
               </sc-for>
@@ -1031,14 +1030,14 @@
               <div style="font-family: Jost, 'Noto Sans JP', sans-serif; font-weight: 700; font-size: 24px; letter-spacing: 0.03em; margin-bottom: 20px">ポイント</div>
               <div style="border: 1px solid rgba(232,232,232,0.14); background: #272727; padding: 24px; display: flex; flex-wrap: wrap; gap: 20px 40px; align-items: flex-end; margin-bottom: 14px">
                 <div>
-                  <div style="font-size: 12px; color: #a3a3a3; letter-spacing: 0.04em; margin-bottom: 6px">利用できるポイント</div>
+                  <div style="font-size: 12px; color: #e8e8e8; letter-spacing: 0.04em; margin-bottom: 6px">利用できるポイント</div>
                   <div style="font-family: Jost, 'Noto Sans JP', sans-serif; font-size: 44px; font-weight: 300; line-height: 1">{{ ptHave }}<span style="font-size: 16px; margin-left: 6px">pt</span></div>
                 </div>
-                <div style="font-size: 13px; line-height: 1.9; color: #c4c4c4">{{ ptExpiryLong }}</div>
+                <div style="font-size: 13px; line-height: 1.9; color: #e8e8e8">{{ ptExpiryLong }}</div>
               </div>
               <div style="border: 1px solid rgba(232,232,232,0.14); padding: 18px 22px; margin-bottom: 28px">
                 <div style="font-size: 13px; font-weight: 500; margin-bottom: 8px">ポイントのしくみ</div>
-                <ul style="margin: 0; padding-left: 20px; font-size: 13px; line-height: 2; color: #c4c4c4">
+                <ul style="margin: 0; padding-left: 20px; font-size: 13px; line-height: 2; color: #e8e8e8">
                   <li>お買い物：商品代金（クーポン・ポイント利用後、送料を除く）100円につき1ポイント。商品の発送時に付与します。</li>
                   <li>ログイン：ログインするたびに1ポイント（24時間に1回まで）。</li>
                   <li>有効期限：付与された日から6ヶ月間。期限を過ぎたポイントは失効します。</li>
@@ -1047,12 +1046,12 @@
                 </ul>
               </div>
               <div style="font-size: 15px; font-weight: 500; margin-bottom: 12px">ポイント履歴</div>
-              <sc-if value="{{ ptNoHist }}" hint-placeholder-val="{{ false }}"><div style="font-size: 13px; color: #a3a3a3; padding: 18px 0">まだポイントの履歴はありません。</div></sc-if>
+              <sc-if value="{{ ptNoHist }}" hint-placeholder-val="{{ false }}"><div style="font-size: 13px; color: #e8e8e8; padding: 18px 0">まだポイントの履歴はありません。</div></sc-if>
               <div style="border-top: 1px solid rgba(232,232,232,0.14)">
                 <sc-for list="{{ ptHist }}" as="h" hint-placeholder-count="5">
                   <div style="display: grid; grid-template-columns: minmax(0, 120px) minmax(0, 1fr) minmax(0, 90px); gap: 4px 16px; padding: 14px 4px; border-bottom: 1px solid rgba(232,232,232,0.14); align-items: baseline">
-                    <span style="font-size: 12px; color: #a3a3a3">{{ h.date }}</span>
-                    <span style="font-size: 14px; line-height: 1.6">{{ h.note }}<span style="display: block; font-size: 11px; color: #a3a3a3">{{ h.sub }}</span></span>
+                    <span style="font-size: 12px; color: #e8e8e8">{{ h.date }}</span>
+                    <span style="font-size: 14px; line-height: 1.6">{{ h.note }}<span style="display: block; font-size: 11px; color: #e8e8e8">{{ h.sub }}</span></span>
                     <span style="font-family: Jost, 'Noto Sans JP', sans-serif; font-size: 16px; text-align: right; color: {{ h.fg }}">{{ h.amount }}</span>
                   </div>
                 </sc-for>
@@ -1063,7 +1062,7 @@
           <sc-if value="{{ myIsSubs }}" hint-placeholder-val="{{ false }}">
             <div>
               <div style="font-family: Jost, 'Noto Sans JP', sans-serif; font-weight: 700; font-size: 24px; letter-spacing: 0.03em; margin-bottom: 8px">定期購入の管理</div>
-              <p style="font-size: 13px; line-height: 1.9; color: #a3a3a3; margin: 0 0 22px">次回お届け日の3日前まで、内容の変更・スキップ・解約が可能です。</p>
+              <p style="font-size: 13px; line-height: 1.9; color: #e8e8e8; margin: 0 0 22px">次回お届け日の3日前まで、内容の変更・スキップ・解約が可能です。</p>
               <sc-for list="{{ subs }}" as="sb" hint-placeholder-count="1">
                 <div style="border: 1px solid rgba(232,232,232,0.14); background: #272727; padding: 20px; margin-bottom: 14px; display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 20px; align-items: center">
                   <div style="display: flex; gap: 16px; align-items: center; min-width: 0">
@@ -1071,7 +1070,7 @@
                     <div style="min-width: 0">
                       <div style="font-size: 14px; line-height: 1.6">{{ sb.name }}</div>
                       <div style="font-family: Jost, 'Noto Sans JP', sans-serif; font-weight: 500; font-size: 11px; letter-spacing: 0.04em; color: #e8e8e8; margin-top: 6px">{{ sb.cycle }} / 次回 {{ sb.next }}</div>
-                      <div style="font-size: 12px; color: #a3a3a3; margin-top: 5px">{{ sb.priceNote }}</div>
+                      <div style="font-size: 12px; color: #e8e8e8; margin-top: 5px">{{ sb.priceNote }}</div>
                     </div>
                   </div>
                   <div style="display: flex; flex-direction: column; gap: 8px">
@@ -1096,7 +1095,7 @@
                       <div style="font-family: Jost, 'Noto Sans JP', sans-serif; font-weight: 700; font-size: 17px; margin-bottom: 12px">¥{{ f.price }}</div>
                       <div style="display: flex; gap: 8px">
                         <button type="button" onClick="{{ f.add }}" style="border-radius: 999px; flex: 1; border: 1px solid #e8e8e8; background: transparent; color: #e8e8e8; padding: 9px; font-size: 12px; letter-spacing: 0.04em; cursor: pointer" style-hover="background:#e8e8e8;color:#1c1c1c">カートへ</button>
-                        <button type="button" onClick="{{ f.remove }}" style="border-radius: 999px; border: 1px solid rgba(232,232,232,0.24); background: transparent; color: #a3a3a3; padding: 9px 11px; font-size: 12px; cursor: pointer" style-hover="color:#c62f2a">削除</button>
+                        <button type="button" onClick="{{ f.remove }}" style="border-radius: 999px; border: 1px solid rgba(232,232,232,0.24); background: transparent; color: #e8e8e8; padding: 9px 11px; font-size: 12px; cursor: pointer" style-hover="color:#c62f2a">削除</button>
                       </div>
                     </div>
                   </div>
@@ -1117,7 +1116,7 @@
                         <span style="background: #1c1c1c; color: #e8e8e8; padding: 3px 9px; font-family: Jost, 'Noto Sans JP', sans-serif; font-weight: 500; font-size: 11px; letter-spacing: 0.04em">DEFAULT</span>
                       </sc-if>
                     </div>
-                    <div style="font-size: 13px; line-height: 2; color: #c4c4c4">{{ a.zip }}<br />{{ a.addr }}<br />TEL {{ a.tel }}</div>
+                    <div style="font-size: 13px; line-height: 2; color: #e8e8e8">{{ a.zip }}<br />{{ a.addr }}<br />TEL {{ a.tel }}</div>
                   </div>
                   <div style="display: flex; flex-direction: column; gap: 8px">
                     <button type="button" onClick="{{ a.makeDefault }}" style="border-radius: 999px; border: 1px solid rgba(232,232,232,0.24); background: transparent; color: #e8e8e8; padding: 9px 14px; font-size: 12px; cursor: pointer" style-hover="border-color:#e8e8e8">既定にする</button>
@@ -1132,14 +1131,14 @@
               <sc-if value="{{ afIsOpen }}" hint-placeholder-val="{{ false }}">
                 <div style="border: 1px solid #e8e8e8; background: #272727; padding: 22px; display: flex; flex-direction: column; gap: 14px">
                   <div style="font-size: 15px; font-weight: 500">新しい住所</div>
-                  <label style="display: block"><span style="display: block; font-size: 12px; color: #c4c4c4; margin-bottom: 6px">お名前（宛名）</span><input type="text" value="{{ afName }}" onChange="{{ setAfName }}" placeholder="山田 太郎" style="width: 100%; box-sizing: border-box; border: 1px solid rgba(232,232,232,0.24); padding: 12px 14px; font-family: inherit; font-size: 14px; background: #272727" /></label>
-                  <label style="display: block"><span style="display: block; font-size: 12px; color: #c4c4c4; margin-bottom: 6px">郵便番号</span><input type="text" value="{{ afZip }}" onChange="{{ setAfZip }}" placeholder="150-0042" style="width: 180px; box-sizing: border-box; border: 1px solid rgba(232,232,232,0.24); padding: 12px 14px; font-family: inherit; font-size: 14px; background: #272727" /></label>
-                  <label style="display: block"><span style="display: block; font-size: 12px; color: #c4c4c4; margin-bottom: 6px">住所（都道府県から建物名・部屋番号まで）</span><input type="text" value="{{ afAddr }}" onChange="{{ setAfAddr }}" placeholder="東京都渋谷区宇田川町0-0 ○○マンション502" style="width: 100%; box-sizing: border-box; border: 1px solid rgba(232,232,232,0.24); padding: 12px 14px; font-family: inherit; font-size: 14px; background: #272727" /></label>
-                  <label style="display: block"><span style="display: block; font-size: 12px; color: #c4c4c4; margin-bottom: 6px">電話番号</span><input type="tel" value="{{ afTel }}" onChange="{{ setAfTel }}" placeholder="090-0000-0000" style="width: 220px; box-sizing: border-box; border: 1px solid rgba(232,232,232,0.24); padding: 12px 14px; font-family: inherit; font-size: 14px; background: #272727" /></label>
+                  <label style="display: block"><span style="display: block; font-size: 12px; color: #e8e8e8; margin-bottom: 6px">お名前（宛名）</span><input type="text" value="{{ afName }}" onChange="{{ setAfName }}" placeholder="山田 太郎" style="width: 100%; box-sizing: border-box; border: 1px solid rgba(232,232,232,0.24); padding: 12px 14px; font-family: inherit; font-size: 14px; background: #272727" /></label>
+                  <label style="display: block"><span style="display: block; font-size: 12px; color: #e8e8e8; margin-bottom: 6px">郵便番号</span><input type="text" value="{{ afZip }}" onChange="{{ setAfZip }}" placeholder="150-0042" style="width: 180px; box-sizing: border-box; border: 1px solid rgba(232,232,232,0.24); padding: 12px 14px; font-family: inherit; font-size: 14px; background: #272727" /></label>
+                  <label style="display: block"><span style="display: block; font-size: 12px; color: #e8e8e8; margin-bottom: 6px">住所（都道府県から建物名・部屋番号まで）</span><input type="text" value="{{ afAddr }}" onChange="{{ setAfAddr }}" placeholder="東京都渋谷区宇田川町0-0 ○○マンション502" style="width: 100%; box-sizing: border-box; border: 1px solid rgba(232,232,232,0.24); padding: 12px 14px; font-family: inherit; font-size: 14px; background: #272727" /></label>
+                  <label style="display: block"><span style="display: block; font-size: 12px; color: #e8e8e8; margin-bottom: 6px">電話番号</span><input type="tel" value="{{ afTel }}" onChange="{{ setAfTel }}" placeholder="090-0000-0000" style="width: 220px; box-sizing: border-box; border: 1px solid rgba(232,232,232,0.24); padding: 12px 14px; font-family: inherit; font-size: 14px; background: #272727" /></label>
                   <sc-if value="{{ afHasErr }}" hint-placeholder-val="{{ false }}"><div style="color: #c62f2a; font-size: 13px">{{ afErr }}</div></sc-if>
                   <div style="display: flex; gap: 10px; flex-wrap: wrap">
                     <button type="button" onClick="{{ afSave }}" style="border-radius: 999px; border: none; background: #e8e8e8; color: #1c1c1c; padding: 13px 28px; font-family: inherit; font-size: 14px; cursor: pointer" style-hover="background:#e8e8e8">この住所を保存</button>
-                    <button type="button" onClick="{{ afCancel }}" style="border: none; background: transparent; color: #a3a3a3; font-family: inherit; font-size: 13px; cursor: pointer; text-decoration: underline">キャンセル</button>
+                    <button type="button" onClick="{{ afCancel }}" style="border: none; background: transparent; color: #e8e8e8; font-family: inherit; font-size: 13px; cursor: pointer; text-decoration: underline">キャンセル</button>
                   </div>
                 </div>
               </sc-if>
@@ -1164,13 +1163,13 @@
                 </label>
                 <div style="border-top: 1px solid rgba(232,232,232,0.14); padding-top: 18px; display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap: 18px">
                   <div>
-                    <div style="font-family: Jost, 'Noto Sans JP', sans-serif; font-weight: 500; font-size: 11px; letter-spacing: 0.04em; color: #a3a3a3; margin-bottom: 7px">生年月日（変更不可）</div>
+                    <div style="font-family: Jost, 'Noto Sans JP', sans-serif; font-weight: 500; font-size: 11px; letter-spacing: 0.04em; color: #e8e8e8; margin-bottom: 7px">生年月日（変更不可）</div>
                     <div style="font-size: 14px">{{ userDob }}</div>
                   </div>
                 </div>
                 <label style="display: flex; gap: 12px; align-items: center; cursor: pointer">
                   <input type="checkbox" checked="{{ pfMail }}" onChange="{{ setPfMail }}" style="border-radius: 12px; accent-color: #1c1c1c" />
-                  <span style="font-size: 13px; color: #c4c4c4">新商品・再入荷のお知らせを受け取る</span>
+                  <span style="font-size: 13px; color: #e8e8e8">新商品・再入荷のお知らせを受け取る</span>
                 </label>
                 <button type="button" onClick="{{ saveProfile }}" style="border-radius: 999px; border: none; background: #e8e8e8; color: #1c1c1c; padding: 15px; font-family: Jost, 'Noto Sans JP', sans-serif; font-weight: 700; font-size: 14px; letter-spacing: 0.04em; cursor: pointer; align-self: flex-start; padding-left: 34px; padding-right: 34px" style-hover="background:rgba(232,232,232,0.14)">{{ saveLabel }}</button>
               </div>
@@ -1206,14 +1205,14 @@
             <div>
               <div style="font-family: Jost, 'Noto Sans JP', sans-serif; font-weight: 700; font-size: 24px; letter-spacing: 0.03em; margin-bottom: 20px">退会</div>
               <div style="border: 1px solid #f0c6c3; background: #2a1414; padding: 26px">
-                <p style="font-size: 14px; line-height: 2.05; color: #c4c4c4; margin: 0 0 18px">退会すると、注文履歴、お気に入り、登録住所はすべて無効となります。</p>
-                <ul style="font-size: 13px; line-height: 2.1; color: #a3a3a3; margin: 0 0 22px; padding-left: 20px">
+                <p style="font-size: 14px; line-height: 2.05; color: #e8e8e8; margin: 0 0 18px">退会すると、注文履歴、お気に入り、登録住所はすべて無効となります。</p>
+                <ul style="font-size: 13px; line-height: 2.1; color: #e8e8e8; margin: 0 0 22px; padding-left: 20px">
                   <li>進行中の定期購入は自動的に解約されます。</li>
                   <li>発送前のご注文がある場合、退会手続きは完了できません。</li>
                 </ul>
                 <label style="display: flex; gap: 12px; align-items: flex-start; cursor: pointer; margin-bottom: 20px">
                   <input type="checkbox" checked="{{ quitAgree }}" onChange="{{ setQuitAgree }}" style="border-radius: 12px; margin-top: 3px; accent-color: #c62f2a" />
-                  <span style="font-size: 13px; line-height: 1.9; color: #c4c4c4">上記に同意のうえ退会します。</span>
+                  <span style="font-size: 13px; line-height: 1.9; color: #e8e8e8">上記に同意のうえ退会します。</span>
                 </label>
                 <button type="button" onClick="{{ doQuit }}" style="border-radius: 999px; border: 1px solid {{ quitBd }}; background: transparent; color: {{ quitFg }}; padding: 14px 30px; font-family: Jost, 'Noto Sans JP', sans-serif; font-weight: 500; font-size: 13px; letter-spacing: 0.04em; cursor: pointer">退会する</button>
               </div>
@@ -1227,9 +1226,9 @@
   <div style="background: #1c1c1c; padding: 120px 32px">
     <div style="max-width: 1400px; margin: 0 auto; background: #1c1c1c; padding: clamp(32px, 5vw, 64px); display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 32px; align-items: center">
       <div style="display: flex; flex-direction: column; gap: 12px">
-        <span style="font-family: Jost, 'Noto Sans JP', sans-serif; font-size: 13px; font-weight: 400; letter-spacing: 0.32em; color: #a3a3a3">NEWSLETTER</span>
+        <span style="font-family: Jost, 'Noto Sans JP', sans-serif; font-size: 13px; font-weight: 400; letter-spacing: 0.32em; color: #e8e8e8">NEWSLETTER</span>
         <div style="font-size: clamp(22px, 2.6vw, 30px); font-weight: 500; line-height: 1.5">メルマガ登録</div>
-        <p style="font-size: 15px; line-height: 1.95; color: #c4c4c4; margin: 0">新作・再入荷・限定ドロップの情報をお届けします。</p>
+        <p style="font-size: 15px; line-height: 1.95; color: #e8e8e8; margin: 0">新作・再入荷・限定ドロップの情報をお届けします。</p>
       </div>
       <div style="display: flex; gap: 10px; flex-wrap: wrap">
         <input type="email" placeholder="mail@example.com" style="flex: 1 1 240px; min-width: 0; height: 58px; box-sizing: border-box; background: #272727; border: 1px solid rgba(232,232,232,0.14); color: #e8e8e8; padding: 0 24px; border-radius: 999px; font-size: 16px; font-family: inherit" style-focus="border-color:#1c1c1c;outline:none" />
@@ -1240,12 +1239,12 @@
 
   <footer style="background: #1c1c1c; color: #e8e8e8; padding: 88px 32px 40px">
     <div style="max-width: 1400px; margin: 0 auto; display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 48px">
-      <div style="display: flex; flex-direction: column; gap: 22px"><img src="assets/vq-s/logo-light2.png" alt="v_Q" style="height: 64px; width: auto; display: block" /><div style="font-family: Jost, 'Noto Sans JP', sans-serif; font-size: 13px; font-weight: 300; letter-spacing: 0.3em; color: rgba(232,232,232,0.7)">CHOOSE YOUR VIBE.</div></div>
-      <div style="display: flex; flex-direction: column; gap: 14px; font-size: 14px"><div style="font-family: Jost, 'Noto Sans JP', sans-serif; font-size: 12px; font-weight: 400; letter-spacing: 0.24em; color: #e8e8e8; margin-bottom: 6px">PRODUCTS</div><a href="#" onClick="{{ goList }}" style="color: rgba(232,232,232,0.7)" style-hover="color:#e8e8e8">製品一覧</a><sc-for list="{{ footItems }}" as="fi" hint-placeholder-count="4"><a href="#" onClick="{{ fi.open }}" style="color: rgba(232,232,232,0.7)" style-hover="color:#e8e8e8">{{ fi.label }}</a></sc-for></div>
-      <div style="display: flex; flex-direction: column; gap: 14px; font-size: 14px"><div style="font-family: Jost, 'Noto Sans JP', sans-serif; font-size: 12px; font-weight: 400; letter-spacing: 0.24em; color: #e8e8e8; margin-bottom: 6px">SUPPORT</div><a href="#" onClick="{{ goShip }}" style="color: rgba(232,232,232,0.7)" style-hover="color:#e8e8e8">送料・配送について</a><a href="#" onClick="{{ goFaq }}" style="color: rgba(232,232,232,0.7)" style-hover="color:#e8e8e8">よくある質問</a><a href="#" onClick="{{ goCoa }}" style="color: rgba(232,232,232,0.7)" style-hover="color:#e8e8e8">成分分析（COA）</a><a href="#" onClick="{{ goContact }}" style="color: rgba(232,232,232,0.7)" style-hover="color:#e8e8e8">お問い合わせ</a></div>
-      <div style="display: flex; flex-direction: column; gap: 14px; font-size: 14px"><div style="font-family: Jost, 'Noto Sans JP', sans-serif; font-size: 12px; font-weight: 400; letter-spacing: 0.24em; color: #e8e8e8; margin-bottom: 6px">COMPANY</div><a href="#" onClick="{{ goTokusho }}" style="color: rgba(232,232,232,0.7)" style-hover="color:#e8e8e8">特定商取引法に基づく表記</a><a href="#" onClick="{{ goPrivacy }}" style="color: rgba(232,232,232,0.7)" style-hover="color:#e8e8e8">個人情報の取り扱い</a><a href="#" onClick="{{ goTerms }}" style="color: rgba(232,232,232,0.7)" style-hover="color:#e8e8e8">利用規約</a><a href="#" onClick="{{ goCompany }}" style="color: rgba(232,232,232,0.7)" style-hover="color:#e8e8e8">会社概要</a></div>
+      <div style="display: flex; flex-direction: column; gap: 22px"><img src="assets/vq-s/logo-light2.png" alt="v_Q" style="height: 64px; width: auto; display: block" /><div style="font-family: Jost, 'Noto Sans JP', sans-serif; font-size: 13px; font-weight: 300; letter-spacing: 0.3em; color: #e8e8e8">CHOOSE YOUR VIBE.</div></div>
+      <div style="display: flex; flex-direction: column; gap: 14px; font-size: 14px"><div style="font-family: Jost, 'Noto Sans JP', sans-serif; font-size: 12px; font-weight: 400; letter-spacing: 0.24em; color: #e8e8e8; margin-bottom: 6px">PRODUCTS</div><a href="#" onClick="{{ goList }}" style="color: #e8e8e8" style-hover="color:#e8e8e8">製品一覧</a><sc-for list="{{ footItems }}" as="fi" hint-placeholder-count="4"><a href="#" onClick="{{ fi.open }}" style="color: #e8e8e8" style-hover="color:#e8e8e8">{{ fi.label }}</a></sc-for></div>
+      <div style="display: flex; flex-direction: column; gap: 14px; font-size: 14px"><div style="font-family: Jost, 'Noto Sans JP', sans-serif; font-size: 12px; font-weight: 400; letter-spacing: 0.24em; color: #e8e8e8; margin-bottom: 6px">SUPPORT</div><a href="#" onClick="{{ goShip }}" style="color: #e8e8e8" style-hover="color:#e8e8e8">送料・配送について</a><a href="#" onClick="{{ goFaq }}" style="color: #e8e8e8" style-hover="color:#e8e8e8">よくある質問</a><a href="#" onClick="{{ goCoa }}" style="color: #e8e8e8" style-hover="color:#e8e8e8">成分分析（COA）</a><a href="#" onClick="{{ goContact }}" style="color: #e8e8e8" style-hover="color:#e8e8e8">お問い合わせ</a></div>
+      <div style="display: flex; flex-direction: column; gap: 14px; font-size: 14px"><div style="font-family: Jost, 'Noto Sans JP', sans-serif; font-size: 12px; font-weight: 400; letter-spacing: 0.24em; color: #e8e8e8; margin-bottom: 6px">COMPANY</div><a href="#" onClick="{{ goTokusho }}" style="color: #e8e8e8" style-hover="color:#e8e8e8">特定商取引法に基づく表記</a><a href="#" onClick="{{ goPrivacy }}" style="color: #e8e8e8" style-hover="color:#e8e8e8">個人情報の取り扱い</a><a href="#" onClick="{{ goTerms }}" style="color: #e8e8e8" style-hover="color:#e8e8e8">利用規約</a><a href="#" onClick="{{ goCompany }}" style="color: #e8e8e8" style-hover="color:#e8e8e8">会社概要</a></div>
     </div>
-    <div style="max-width: 1400px; margin: 64px auto 0; border-top: 1px solid rgba(232,232,232,0.12); padding-top: 28px; display: flex; gap: 18px; flex-wrap: wrap; justify-content: space-between; font-size: 13px; color: #787878"><span>© 2026 v_Q</span><span>20歳未満の方はご購入いただけません</span></div>
+    <div style="max-width: 1400px; margin: 64px auto 0; border-top: 1px solid rgba(232,232,232,0.12); padding-top: 28px; display: flex; gap: 18px; flex-wrap: wrap; justify-content: space-between; font-size: 13px; color: #e8e8e8"><span>© 2026 v_Q</span><span>20歳未満の方はご購入いただけません</span></div>
   </footer>
 </div>
 </sc-if>
@@ -1663,7 +1662,7 @@ class Component extends DCLogic {
       ptOpts: [opt('none', 'ポイントを使わない', false), opt('all', 'すべて使う（' + YEN(c.maxPts) + 'pt）', c.maxPts === 0), opt('part', '一部を使う', c.maxPts === 0)],
       hasPtExpiry: !!nx, ptExpiryNote: nx ? 'うち ' + YEN(nx.amount) + 'pt は ' + nx.date + ' に失効します' : '',
       ptExpiryLong: nx ? 'もっとも近い有効期限：' + nx.date + '（' + YEN(nx.amount) + 'pt）' + (nx.days <= 30 ? '　まもなく失効します。お早めにご利用ください。' : '') : '有効期限が近いポイントはありません。',
-      ptHist: hist.map(h => ({ date: h.date, note: h.note, amount: sign(h.amount) + 'pt', fg: h.amount > 0 ? '#e8e8e8' : '#a3a3a3',
+      ptHist: hist.map(h => ({ date: h.date, note: h.note, amount: sign(h.amount) + 'pt', fg: h.amount > 0 ? '#e8e8e8' : '#e8e8e8',
         sub: [h.orderNo ? '注文 ' + h.orderNo : '', h.until ? '有効期限 ' + h.until : ''].filter(Boolean).join('　') })),
       ptNoHist: !!L && hist.length === 0,
       cpNone: !ok, cpApplied: !!ok, cpInput: s.cpInput, setCpInput: e => this.setState({ cpInput: e.target.value, cpErr: '' }),
@@ -2124,7 +2123,7 @@ class Component extends DCLogic {
       supIsShip: (s.support || 'ship') === 'ship', supIsFaq: s.support === 'faq',
       supIsCoa: s.support === 'coa', supIsContact: s.support === 'contact',
       supTabs: SUPPORT_TABS.map(t => { const on = (s.support || 'ship') === t.key; return { label: t.label,
-        bd: on ? '#e8e8e8' : 'rgba(232,232,232,0.32)', bg: on ? '#e8e8e8' : 'transparent', fg: on ? '#1c1c1c' : '#c4c4c4',
+        bd: on ? '#e8e8e8' : 'rgba(232,232,232,0.32)', bg: on ? '#e8e8e8' : 'transparent', fg: on ? '#1c1c1c' : '#e8e8e8',
         select: () => this.setState({ support: t.key, faq: 0 }) }; }),
       supShipRows: [
         { k: '配送料', v: '全国一律 ' + YEN(this.shipRule().fee) + '円（税込）' },
@@ -2171,9 +2170,9 @@ class Component extends DCLogic {
       tabLogin: e => { if (e) e.preventDefault(); this.setState({ authTab: 'login', authError: '' }); },
       tabSignup: e => { if (e) e.preventDefault(); this.setState({ authTab: 'signup', authError: '' }); },
       loginTabBg: s.authTab === 'login' ? '#1c1c1c' : 'transparent',
-      loginTabFg: s.authTab === 'login' ? '#e8e8e8' : '#a3a3a3',
+      loginTabFg: s.authTab === 'login' ? '#e8e8e8' : '#e8e8e8',
       signupTabBg: s.authTab === 'signup' ? '#1c1c1c' : 'transparent',
-      signupTabFg: s.authTab === 'signup' ? '#e8e8e8' : '#a3a3a3',
+      signupTabFg: s.authTab === 'signup' ? '#e8e8e8' : '#e8e8e8',
       authNotice: s.authNotice, authError: s.authError, hasAuthError: !!s.authError,
       demoEmail: DEMO_USER.email, demoPw: DEMO_USER.pw, demoAdmin: ADMIN_USER.email + ' / ' + ADMIN_USER.pw,
       showAdmin: !!s.admin && s.adminView === 'admin', showStore: !s.admin || s.adminView === 'store', adminPreview: !!s.admin && s.adminView === 'store',
@@ -2194,7 +2193,7 @@ class Component extends DCLogic {
       userDob: u ? u.dob : '', userInvitedBy: u ? u.invitedBy : '—',
       myTabs: MY_TABS.filter(t => t.key !== 'points' || this.loy()).map(t => ({ label: t.label,
         bg: s.my === t.key ? '#e8e8e8' : 'transparent',
-        fg: s.my === t.key ? '#1c1c1c' : '#a3a3a3',
+        fg: s.my === t.key ? '#1c1c1c' : '#e8e8e8',
         select: () => this.setState({ my: t.key, pwMsg: '', saved: false }) })),
       myIsPoints: s.my === 'points', goPoints: () => this.setState({ my: 'points', pwMsg: '', saved: false }),
       myIsOrders: s.my === 'orders', myIsSubs: s.my === 'subs', myIsFavs: s.my === 'favs',
@@ -2207,14 +2206,14 @@ class Component extends DCLogic {
         const no = o.no;
         return { no: no, date: o.date, total: YEN(o.total),
         payLabel: o.pay === 'paypay' ? 'PayPay' : '銀行振込',
-        payStatus: cancelled ? (o.payStatus === 'expired' ? '期限切れ' : 'キャンセル') : o.payStatus === 'refunded' ? '返金済み' : paid ? '入金確認済み' : '入金待ち', payFg: cancelled ? '#a3a3a3' : paid ? '#e8e8e8' : '#ff6b5e',
+        payStatus: cancelled ? (o.payStatus === 'expired' ? '期限切れ' : 'キャンセル') : o.payStatus === 'refunded' ? '返金済み' : paid ? '入金確認済み' : '入金待ち', payFg: cancelled ? '#e8e8e8' : paid ? '#e8e8e8' : '#ff6b5e',
         payNote: paid ? (o.paidAt ? o.paidAt + ' 確認' : '') : (o.pay === 'paypay' ? '決済リンクからお支払いください' : 'ご注文から7日以内にお振込みください'),
-        shipStatus: cancelled ? '—' : ship === 'returned' ? '返品' : paid && ship === 'pending' ? '発送準備中' : shipMap[ship], shipFg: lvl >= 4 ? '#e8e8e8' : '#a3a3a3',
+        shipStatus: cancelled ? '—' : ship === 'returned' ? '返品' : paid && ship === 'pending' ? '発送準備中' : shipMap[ship], shipFg: lvl >= 4 ? '#e8e8e8' : '#e8e8e8',
         shipNote: ship === 'delivered' ? (o.deliveredAt || '') + ' 受領' : ship === 'shipped' ? (o.carrier || '') + ' / 追跡番号 ' + (o.trackNo || '') : paid ? '発送手続き後に追跡番号をお知らせします' : 'ご入金確認後に発送します',
         canReceipt: o.payStatus === 'paid' || o.payStatus === 'refunded',
         receipt: () => openReceipt(o, s.settings),
         track: cancelled ? '' : (o.payStatus === 'paid' || o.payStatus === 'refunded') ? '' : '領収書は入金確認後にダウンロードできます',
-        steps: ['ご注文受付', '入金確認', '発送準備中', '発送済み', '配達完了'].map((label, i) => ({ label: label, bar: i < lvl ? '#e8e8e8' : 'rgba(232,232,232,0.18)', fg: i < lvl ? '#e8e8e8' : '#a3a3a3' })),
+        steps: ['ご注文受付', '入金確認', '発送準備中', '発送済み', '配達完了'].map((label, i) => ({ label: label, bar: i < lvl ? '#e8e8e8' : 'rgba(232,232,232,0.18)', fg: i < lvl ? '#e8e8e8' : '#e8e8e8' })),
         sim: !!this.props.adminSim && !isProd(),
         simPay: () => this.updateOrder(no, { payStatus: 'paid', paidAt: jpDate(), shipStatus: 'preparing' }),
         simShip: () => this.updateOrder(no, { shipStatus: 'shipped', shippedAt: jpDate(), carrier: 'ヤマト運輸', trackNo: '4821-' + String(Date.now()).slice(-8, -4) + '-' + String(Date.now()).slice(-4) }),
@@ -2267,7 +2266,7 @@ class Component extends DCLogic {
       copyMyCode: () => this.copyMyCode(), myCopyLabel: s.myCopied ? 'コピーしました' : 'コードをコピー',
       codeStatus: u && u.invitedBy && u.invitedBy !== '—' ? '有効 — 紹介コード限定製品を閲覧できます' : '未登録 — 紹介コードをお持ちの方は限定製品ページから入力できます',
       quitAgree: s.quitAgree, setQuitAgree: e => this.setState({ quitAgree: e.target.checked }),
-      quitBd: s.quitAgree ? '#c62f2a' : '#f0c6c3', quitFg: s.quitAgree ? '#ff6b5e' : '#a3a3a3',
+      quitBd: s.quitAgree ? '#c62f2a' : '#f0c6c3', quitFg: s.quitAgree ? '#ff6b5e' : '#e8e8e8',
       doQuit: () => { if (!this.state.quitAgree) return; const F = window.VQFire;
         if (u && u.fire && F) F.withdraw().catch(e => console.warn('[VQFire withdraw]', e.code || e)).then(() => this.logout()); else this.logout(); },
       goTokusho: e => { if (e) e.preventDefault(); this.openLegal('tokusho'); },
@@ -2279,7 +2278,7 @@ class Component extends DCLogic {
       legalTabs: LEGAL_TABS.map(t => ({ label: t.label,
         bd: s.legal === t.key ? '#e8e8e8' : 'rgba(232,232,232,0.32)',
         bg: s.legal === t.key ? '#e8e8e8' : 'transparent',
-        fg: s.legal === t.key ? '#1c1c1c' : '#c4c4c4',
+        fg: s.legal === t.key ? '#1c1c1c' : '#e8e8e8',
         select: () => this.setState({ legal: t.key }) })),
       tokushoRows: TOKUSHO.map(r => r.v === '__SHIPPING__'
         ? { k: r.k, v: '配送料 ' + YEN(this.shipRule().fee) + '円（全国一律）。税込' + YEN(threshold) + '円以上のご注文で配送料無料。\nインターネット接続に係る通信費はお客様のご負担となります。' }
@@ -2315,7 +2314,7 @@ class Component extends DCLogic {
       activeCat: (GROUPS.find(g => g.key === fk) || GROUPS[0]).label,
       resultCount: listed.length,
       filters: GROUPS.filter(shown).map(c => ({ label: c.label, color: fk === c.key ? '#e8e8e8' : '#1c1c1c', bg: fk === c.key ? (c.key === 'REF' ? '#1c1c1c' : '#1c1c1c') : 'rgba(232,232,232,0.85)', select: () => this.setState({ filter: c.key }) })),
-      listSections: GROUPS.filter(g => g.key !== 'ALL' && (fk === 'ALL' || fk === g.key)).map(g => { const items = PRODUCTS.filter(x => inGroup(x, g.key)); return { label: g.label, en: g.en, note: g.note, count: items.length + '件', accent: '#a3a3a3', lineColor: 'rgba(232,232,232,0.24)', items: items.map(x => this.card(x)) }; }).filter(g => g.items.length),
+      listSections: GROUPS.filter(g => g.key !== 'ALL' && (fk === 'ALL' || fk === g.key)).map(g => { const items = PRODUCTS.filter(x => inGroup(x, g.key)); return { label: g.label, en: g.en, note: g.note, count: items.length + '件', accent: '#e8e8e8', lineColor: 'rgba(232,232,232,0.24)', items: items.map(x => this.card(x)) }; }).filter(g => g.items.length),
       listed: listed.map(x => this.card(x)),
       qty: s.qty,
       incQty: () => this.setState(st => ({ qty: Math.min(Math.max(1, this.stockOf(st.pid)), st.qty + 1) })),
