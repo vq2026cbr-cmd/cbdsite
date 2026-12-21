@@ -424,16 +424,15 @@
             <div style="font-size: 13px; font-weight: 700; margin-bottom: 14px">分析書（PDF）を登録</div>
             <div style="display: flex; flex-wrap: wrap; gap: 12px; align-items: flex-end">
               <label style="display: block">
-                <span style="display: block; font-size: 11px; font-weight: 500; color: #4b5563; margin-bottom: 6px">商品</span>
-                <select value="{{ cfProduct }}" onChange="{{ setCfProduct }}" style="width: 240px; box-sizing: border-box; border: 1px solid #d3d6db; border-radius: 3px; padding: 8px 10px; font-size: 12px; background: #ffffff">
-                  <sc-for list="{{ coaProductOpts }}" as="op" hint-placeholder-count="3"><option value="{{ op.id }}">{{ op.name }}</option></sc-for>
-                </select>
+                <span style="display: block; font-size: 11px; font-weight: 500; color: #4b5563; margin-bottom: 6px">成分（必須）</span>
+                <input type="text" list="vqa-ings" value="{{ cfIng }}" onChange="{{ setCfIng }}" placeholder="例：CBX" style="width: 160px; box-sizing: border-box; border: 1px solid #d3d6db; border-radius: 3px; padding: 8px 10px; font-size: 12px; font-family: 'Roboto Mono', monospace" />
+                <datalist id="vqa-ings"><sc-for list="{{ coaIngOpts }}" as="op" hint-placeholder-count="6"><option value="{{ op }}"></option></sc-for></datalist>
               </label>
               <label style="display: block"><span style="display: block; font-size: 11px; font-weight: 500; color: #4b5563; margin-bottom: 6px">ロット番号</span><input type="text" value="{{ cfLot }}" onChange="{{ setCfLot }}" placeholder="LOT-26J-0001" style="width: 140px; box-sizing: border-box; border: 1px solid #d3d6db; border-radius: 3px; padding: 8px 10px; font-family: 'Roboto Mono', monospace; font-size: 12px" /></label>
               <label style="display: block"><span style="display: block; font-size: 11px; font-weight: 500; color: #4b5563; margin-bottom: 6px">検査機関</span><input type="text" value="{{ cfLab }}" onChange="{{ setCfLab }}" style="width: 160px; box-sizing: border-box; border: 1px solid #d3d6db; border-radius: 3px; padding: 8px 10px; font-size: 12px" /></label>
               <label style="display: block"><span style="display: block; font-size: 11px; font-weight: 500; color: #4b5563; margin-bottom: 6px">THC</span><input type="text" value="{{ cfThc }}" onChange="{{ setCfThc }}" style="width: 130px; box-sizing: border-box; border: 1px solid #d3d6db; border-radius: 3px; padding: 8px 10px; font-size: 12px" /></label>
               <label style="display: block"><span style="display: block; font-size: 11px; font-weight: 500; color: #4b5563; margin-bottom: 6px">分析日</span><input type="date" value="{{ cfDate }}" onChange="{{ setCfDate }}" style="width: 150px; box-sizing: border-box; border: 1px solid #d3d6db; border-radius: 3px; padding: 7px 10px; font-size: 12px" /></label>
-              <label style="display: block"><span style="display: block; font-size: 11px; font-weight: 500; color: #4b5563; margin-bottom: 6px">PDF（1商品10ファイルまで・各5MBまで）</span><input type="file" accept="application/pdf" multiple="multiple" onChange="{{ setCfFile }}" style="font-size: 12px; width: 260px" /><span style="display: block; font-size: 11px; color: #6b7280; margin-top: 4px">{{ cfFileNote }}</span></label>
+              <label style="display: block"><span style="display: block; font-size: 11px; font-weight: 500; color: #4b5563; margin-bottom: 6px">PDF（1成分10ファイルまで・各5MBまで）</span><input type="file" accept="application/pdf" multiple="multiple" onChange="{{ setCfFile }}" style="font-size: 12px; width: 260px" /><span style="display: block; font-size: 11px; color: #6b7280; margin-top: 4px">{{ cfFileNote }}</span></label>
               <button type="button" onClick="{{ addCoa }}" style="border: none; background: #16181c; color: #ffffff; padding: 10px 18px; font-size: 12px; font-weight: 700; border-radius: 3px; cursor: pointer" style-hover="background:#1a6b3c">{{ cfBtn }}</button>
             </div>
             <sc-if value="{{ cfHasMsg }}" hint-placeholder-val="{{ false }}"><div style="margin-top: 12px; font-size: 12px; color: {{ cfMsgFg }}">{{ cfMsg }}</div></sc-if>
@@ -441,11 +440,11 @@
           <div style="background: #ffffff; border: 1px solid #e0e2e6; border-radius: 4px; overflow-x: auto">
             <div class="vqa-tw" style="min-width: 960px">
               <div class="vqa-th" style="display: grid; grid-template-columns: minmax(0, 1fr) 132px 130px 110px 100px minmax(0, 180px) 132px; gap: 12px; padding: 11px 16px; border-bottom: 1px solid #e0e2e6; background: #f7f8f9; font-size: 11px; font-weight: 700; color: #4b5563">
-                <span>商品</span><span>ロット番号</span><span>検査機関</span><span>THC</span><span>分析日</span><span>ファイル</span><span>操作</span>
+                <span>成分</span><span>ロット番号</span><span>検査機関</span><span>THC</span><span>分析日</span><span>ファイル</span><span>操作</span>
               </div>
               <sc-for list="{{ coaRows }}" as="c" hint-placeholder-count="3">
                 <div class="vqa-tr vqa-coa" style="display: grid; grid-template-columns: minmax(0, 1fr) 132px 130px 110px 100px minmax(0, 180px) 132px; gap: 12px; padding: 12px 16px; border-bottom: 1px solid #eceef1; font-size: 12px; align-items: center">
-                  <span data-l="商品" class="vqa-full" style="overflow: hidden; text-overflow: ellipsis; white-space: nowrap">{{ c.name }}</span>
+                  <span data-l="成分" class="vqa-full" style="overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font-weight: 700">{{ c.name }}</span>
                   <span data-l="ロット番号" style="font-family: 'Roboto Mono', monospace; font-size: 11.5px">{{ c.lot }}</span>
                   <span data-l="検査機関" style="font-size: 11.5px; color: #6b7280">{{ c.lab }}</span>
                   <span data-l="THC" style="font-size: 11.5px; color: #1a6b3c">{{ c.thc }}</span>
@@ -459,7 +458,7 @@
               </sc-for>
             </div>
           </div>
-          <div style="background: #fff9e8; border: 1px solid #ecd9a0; border-radius: 4px; padding: 14px 16px; font-size: 12px; line-height: 1.85; color: #6b5a25; margin-top: 14px">分析書は入荷ロットごとに登録してください。COAが登録されていない商品はダッシュボードの対応待ちに表示されます。</div>
+          <div style="background: #fff9e8; border: 1px solid #ecd9a0; border-radius: 4px; padding: 14px 16px; font-size: 12px; line-height: 1.85; color: #6b5a25; margin-top: 14px">分析書は成分ごとに登録してください（同じ成分の新しいロットは追加で登録）。ストアでは「成分分析（COA）」のページに成分ごとに並び、商品ページにはその商品の配合に入っている成分の分析書が出ます。成分名は商品ページの「配合」と同じ表記（例：CBX、CBGCRD、H4CBH）で入れてください。</div>
         </div>
       </sc-if>
 
@@ -716,9 +715,8 @@ const NAV = [
   { key: 'products', label: '商品管理', title: '商品管理', sub: '在庫・価格・公開状態' },
   { key: 'stock', label: '在庫アラート', title: '在庫アラート', sub: '閾値を下回った商品' },
   { key: 'customers', label: '顧客管理', title: '顧客管理', sub: '会員情報' },
-  { key: 'coa', label: 'COA／分析書管理', title: 'COA／分析書管理', sub: 'ロットごとの成分分析書' },
+  { key: 'coa', label: 'COA／分析書管理', title: 'COA／分析書管理', sub: '成分ごとの成分分析書' },
   { key: 'coupon', label: 'クーポン発行', title: 'クーポン発行', sub: '割引コードの作成と停止' },
-  { key: 'mail', label: 'メルマガ配信', title: 'メルマガ配信', sub: '受信同意済み会員への配信' },
   { key: 'report', label: '売上レポート', title: '売上レポート', sub: '月次推移' },
   { key: 'ship', label: '出荷・帳票設定', title: '出荷・帳票設定', sub: 'B2クラウド連携と納品書の発行者情報' }
 ];
@@ -767,12 +765,15 @@ const CODES = [
 ];
 
 const COA = [
-  { id: 'cbx10-og', lot: 'LOT-26G-0412', lab: '日本カンナビノイド分析', thc: '0.00%（不検出）', date: '2026/07/18', file: '公開中' },
-  { id: 'oni-kyusoku', lot: 'LOT-26H-0088', lab: '日本カンナビノイド分析', thc: '0.00%（不検出）', date: '2026/08/02', file: '公開中' },
-  { id: 'h4cbh-cbg', lot: 'LOT-26F-0301', lab: 'JCLA', thc: '0.00%（不検出）', date: '2026/06/27', file: '公開中' },
-  { id: 'cbg-power', lot: 'LOT-26H-0142', lab: 'JCLA', thc: '0.00%（不検出）', date: '2026/08/21', file: '公開中' },
-  { id: 'generation', lot: 'LOT-26I-0007', lab: '—', thc: '—', date: '—', file: '未添付' }
+  { ing: 'CBX', lot: 'LOT-26G-0412', lab: '日本カンナビノイド分析', thc: '0.00%（不検出）', date: '2026/07/18', file: '公開中' },
+  { ing: 'CBGCRD', lot: 'LOT-26H-0088', lab: '日本カンナビノイド分析', thc: '0.00%（不検出）', date: '2026/08/02', file: '公開中' },
+  { ing: 'H4CBH', lot: 'LOT-26F-0301', lab: 'JCLA', thc: '0.00%（不検出）', date: '2026/06/27', file: '公開中' },
+  { ing: 'CBG', lot: 'LOT-26H-0142', lab: 'JCLA', thc: '0.00%（不検出）', date: '2026/08/21', file: '公開中' },
+  { ing: 'CRDB', lot: 'LOT-26I-0007', lab: '—', thc: '—', date: '—', file: '未添付' }
 ];
+// 成分名のそろえ方（全角→半角・大文字・空白なし）。ストアの商品ページの「配合」と照らし合わせるのに使う
+const ingKey = v => { let t = String(v || ''); try { t = t.normalize('NFKC'); } catch (e) {} return t.toUpperCase().replace(/\s+/g, ''); };
+const ING_SUGGEST = ['CBD', 'CBG', 'CBN', 'CBX', 'CBGCRD', 'CRDB', 'H4CBD', 'H4CBH', 'テルペン'];
 
 const SEGMENTS = [
   { key: 'all', label: '受信同意済み全会員', n: 1842 },
@@ -894,8 +895,8 @@ class Component extends DCLogic {
     refundFor: null, rf: { amount: '', reason: '', restock: true },
     nc: { open: false, label: '', note: '', msg: '', ok: false, busy: false }, localCats: [],
     np: { name: '', sku: '', price: '', stock: '', cat: 'cbd', img: '', heroImg: '', body: '', specs: '', notes: '', discType: '', discVal: '', msg: '', ok: false, editId: null }, delFor: null,
-    coaList: (isProd() ? [] : COA).map((c, i) => ({ id: 'demo-' + i, productId: c.id, lot: c.lot, lab: c.lab, thc: c.thc, date: c.date, fileName: c.file === '未添付' ? '' : 'sample.pdf', url: null })),
-    cf: { productId: '', lot: '', lab: '', thc: '0.00%（不検出）', date: '', fileName: '', msg: '', ok: false, busy: false }, coaDelFor: null, products: isProd() ? [] : PRODUCTS, customers: isProd() ? [] : CUSTOMERS, codes: isProd() ? [] : CODES, staff: STAFF,
+    coaList: (isProd() ? [] : COA).map((c, i) => ({ id: 'demo-' + i, ingredient: c.ing, productId: '', lot: c.lot, lab: c.lab, thc: c.thc, date: c.date, fileName: c.file === '未添付' ? '' : 'sample.pdf', url: null })),
+    cf: { ingredient: '', productId: '', lot: '', lab: '', thc: '0.00%（不検出）', date: '', fileName: '', msg: '', ok: false, busy: false }, coaDelFor: null, products: isProd() ? [] : PRODUCTS, customers: isProd() ? [] : CUSTOMERS, codes: isProd() ? [] : CODES, staff: STAFF,
     savedId: null, issueTo: '', segment: 'all',
     cp: { code: '', type: 'pct', value: '', until: '', perMember: true, targets: [] }, cpMsg: '', cpOk: false,
     ml: { subject: '', body: '' }, sent: false,
@@ -945,7 +946,7 @@ class Component extends DCLogic {
     if (this.unSet) this.unSet();
     this.unSet = F.subscribeSettings(st => { if (st) this.setState({ storeSettings: st }); if (st && st.mail && !this.mailDirty) this.setState({ mail: Object.assign({ enabled: false, serviceId: '', templateId: '', publicKey: '' }, st.mail, { serviceId: (st.mail && st.mail.serviceId) || 'service_x3zi1c8', publicKey: (st.mail && st.mail.publicKey) || 'Nx-xtwcYU3kD_5Asi', templateId: (st.mail && st.mail.templateId) || 'template_s1op5rw', contactTemplateId: (st.mail && st.mail.contactTemplateId) || 'template_50xdkqg' }) }); if (st && st.shipping) this.setState({ shipCfg: Object.assign({}, SHIP_DEFAULT, st.shipping) }); }, e => this.setState({ fireErr: e.code || String(e) }));
     if (this.unCoa) this.unCoa();
-    this.unCoa = F.subscribeCoa(list => this.setState({ coaList: list.map(c => ({ id: c.id, productId: c.productId, lot: c.lot, lab: c.lab, thc: c.thc, date: c.date,
+    this.unCoa = F.subscribeCoa(list => this.setState({ coaList: list.map(c => ({ id: c.id, ingredient: c.ingredient || '', productId: c.productId || '', lot: c.lot, lab: c.lab, thc: c.thc, date: c.date,
       fileName: c.fileName || '', chunks: c.chunks || 0, url: null })) }), e => this.setState({ fireErr: e.code || String(e) }));
     if (this.unM) this.unM();
     this.unM = F.subscribeMembers(list => this.setState({ customers: list.map(m => ({ id: m.id, name: m.name || '—', email: m.email || '',
@@ -1233,15 +1234,15 @@ class Component extends DCLogic {
   cfSet(k, v) { this.setState(s => ({ cf: Object.assign({}, s.cf, { [k]: v, msg: '' }) })); }
   addCoa() {
     const c = this.state.cf, F = window.VQFire, files = this.coaFiles || [];
-    const pid = c.productId || (this.state.products[0] && this.state.products[0].id);
-    if (!pid || !c.lot.trim()) return this.cfSet('msg', '商品とロット番号を入力してください。');
+    const ing = ingKey(c.ingredient), key = ing; // 全角・小文字で入れても「H4CBD」のようにそろえて保存
+    if (!ing || !c.lot.trim()) return this.cfSet('msg', '成分とロット番号を入力してください。');
     if (!files.length) return this.cfSet('msg', 'PDFファイルを選択してください。');
     if (files.some(f => f.type && f.type !== 'application/pdf')) return this.cfSet('msg', 'PDFファイルのみ登録できます。');
     if (files.some(f => f.size > 5 * 1024 * 1024)) return this.cfSet('msg', '5MBを超えるファイルがあります。');
-    const have = this.state.coaList.filter(x => x.productId === pid && (x.fileName || x.chunks)).length;
-    if (have + files.length > 10) return this.cfSet('msg', 'この商品の分析書は最大10ファイルです（登録済み ' + have + '件、あと ' + Math.max(0, 10 - have) + '件まで）。');
-    const meta = { productId: pid, lot: c.lot.trim(), lab: c.lab.trim() || '—', thc: c.thc.trim() || '—', date: c.date ? c.date.replace(/-/g, '/') : '—' };
-    const reset = msg => { this.coaFiles = []; if (this.coaInput) this.coaInput.value = ''; this.setState({ cf: { productId: pid, lot: '', lab: c.lab, thc: c.thc, date: '', fileName: '', msg: msg, ok: true, busy: false } }); };
+    const have = this.state.coaList.filter(x => x.ingredient && ingKey(x.ingredient) === key && (x.fileName || x.chunks)).length;
+    if (have + files.length > 10) return this.cfSet('msg', 'この成分の分析書は最大10ファイルです（登録済み ' + have + '件、あと ' + Math.max(0, 10 - have) + '件まで）。');
+    const meta = { ingredient: ing, productId: '', lot: c.lot.trim(), lab: c.lab.trim() || '—', thc: c.thc.trim() || '—', date: c.date ? c.date.replace(/-/g, '/') : '—' };
+    const reset = msg => { this.coaFiles = []; if (this.coaInput) this.coaInput.value = ''; this.setState({ cf: { ingredient: ing, productId: '', lot: '', lab: c.lab, thc: c.thc, date: '', fileName: '', msg: msg, ok: true, busy: false } }); };
     if (this.state.fireOn) {
       this.setState(s => ({ cf: Object.assign({}, s.cf, { busy: true }) }));
       return files.reduce((pr, f) => pr.then(() => F.uploadCoa(meta, f)), Promise.resolve()).then(() => reset(files.length + '件の分析書を登録しました。'))
@@ -1445,7 +1446,7 @@ class Component extends DCLogic {
         { label: '発送待ちの注文', n: orders.filter(o => o.status === '発送準備中').length, dot: '#a32222', go: () => this.setState({ page: 'orders', orderFilter: '発送準備中' }) },
         { label: '入金待ちの注文', n: orders.filter(o => o.status === '入金待ち').length, dot: '#8a6116', go: () => this.setState({ page: 'orders', orderFilter: '入金待ち' }) },
         { label: '在庫10個未満の商品', n: low.length, dot: '#8a6116', go: () => this.go('stock') },
-        { label: 'COA未登録の商品', n: s.products.filter(p => !s.coaList.some(c => c.productId === p.id && c.fileName)).length, dot: '#a32222', go: () => this.go('coa') }
+        { label: 'PDF未添付のCOA', n: s.coaList.filter(c => !c.fileName && !c.chunks).length, dot: '#a32222', go: () => this.go('coa') }
       ],
       mix: mixList.map(x => ({ name: nameOf(x.id), amount: YEN(x.amt), pct: Math.round(x.amt / mixTot * 100) + '%', w: Math.round(x.amt / mixTot * 100) + '%' })),
 
@@ -1540,12 +1541,12 @@ class Component extends DCLogic {
       addProduct: () => this.addProduct(), cancelEdit: () => this.cancelEdit(),
       npEditing: !!s.np.editId, npTitle: s.np.editId ? '商品を編集' : '商品を追加', npBtn: s.np.editId ? '更新' : '追加',
       npFormBd: s.np.editId ? '#16181c' : '#e0e2e6', npFormRef: el => { this.npFormEl = el; },
-      coaProductOpts: s.products.map(p => ({ id: p.id, name: p.name })),
-      cfProduct: s.cf.productId || (s.products[0] ? s.products[0].id : ''), cfLot: s.cf.lot, cfLab: s.cf.lab, cfThc: s.cf.thc, cfDate: s.cf.date,
-      setCfProduct: e => this.cfSet('productId', e.target.value), setCfLot: e => this.cfSet('lot', e.target.value), setCfLab: e => this.cfSet('lab', e.target.value),
+      coaIngOpts: Array.from(new Set(ING_SUGGEST.concat(s.coaList.map(c => c.ingredient).filter(Boolean)))),
+      cfIng: s.cf.ingredient || '', setCfIng: e => this.cfSet('ingredient', e.target.value), cfLot: s.cf.lot, cfLab: s.cf.lab, cfThc: s.cf.thc, cfDate: s.cf.date,
+      setCfLot: e => this.cfSet('lot', e.target.value), setCfLab: e => this.cfSet('lab', e.target.value),
       setCfThc: e => this.cfSet('thc', e.target.value), setCfDate: e => this.cfSet('date', e.target.value),
       setCfFile: e => { this.coaInput = e.target; this.coaFiles = Array.from(e.target.files || []).slice(0, 10); this.cfSet('fileName', this.coaFiles.map(f => f.name).join('、')); },
-      cfFileNote: (() => { const pid = s.cf.productId || (s.products[0] ? s.products[0].id : ''); const have = s.coaList.filter(x => x.productId === pid && (x.fileName || x.chunks)).length; const sel = (this.coaFiles || []).length; return '登録済み ' + have + ' / 10件' + (sel ? '・選択中 ' + sel + '件' : ''); })(),
+      cfFileNote: (() => { const key = ingKey(s.cf.ingredient); const have = key ? s.coaList.filter(x => x.ingredient && ingKey(x.ingredient) === key && (x.fileName || x.chunks)).length : 0; const sel = (this.coaFiles || []).length; return '登録済み ' + have + ' / 10件' + (sel ? '・選択中 ' + sel + '件' : ''); })(),
       addCoa: () => this.addCoa(), cfBtn: s.cf.busy ? 'アップロード中…' : '登録',
       cfMsg: s.cf.msg, cfHasMsg: !!s.cf.msg, cfMsgFg: s.cf.ok ? '#1a6b3c' : '#a32222',
       shipCarrier: s.shipCarrier, shipTrack: s.shipTrack,
@@ -1606,7 +1607,7 @@ class Component extends DCLogic {
         toggle: () => s.fireOn ? window.VQFire.setCodeActive(r.code, !r.active).catch(e => this.setState({ fireErr: e.code || String(e) }))
           : this.setState(st => ({ codes: st.codes.map(x => x.code === r.code ? Object.assign({}, x, { active: !x.active }) : x) })) }; }),
 
-      coaRows: s.coaList.map(c => { const p = s.products.find(x => x.id === c.productId); return { name: p ? p.name : c.productId, lot: c.lot, lab: c.lab,
+      coaRows: s.coaList.slice().sort((a, b) => ingKey(a.ingredient || '~').localeCompare(ingKey(b.ingredient || '~')) || String(b.date || '').localeCompare(String(a.date || ''))).map(c => { const p = s.products.find(x => x.id === c.productId); return { name: c.ingredient || ((p ? p.name : c.productId) + '（以前の商品別の登録）'), lot: c.lot, lab: c.lab,
         thc: c.thc, date: c.date, file: c.fileName || '未添付', hasFile: !!(c.url || c.chunks),
         fFg: c.fileName ? '#1a6b3c' : '#a32222', view: () => this.viewCoa(c),
         removeLabel: s.coaDelFor === c.id ? '本当に削除' : '削除', remove: () => this.removeCoa(c) }; }),

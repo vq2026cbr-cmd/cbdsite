@@ -267,7 +267,7 @@
           <div style="display: flex; flex-direction: column; gap: 26px">
             <div style="display: flex; flex-direction: column; gap: 14px"><span style="font-family: Jost, 'Noto Sans JP', sans-serif; font-size: 13px; font-weight: 400; letter-spacing: 0.32em; color: #e8e8e8">QUALITY</span><h2 style="font-size: clamp(28px, 3.4vw, 42px); font-weight: 500; line-height: 1.4; margin: 0; color: #e8e8e8">品質を、数字で見せる。</h2></div>
             <div style="font-family: Jost, 'Noto Sans JP', sans-serif; font-weight: 200; font-size: clamp(64px, 9vw, 128px); line-height: 0.9; letter-spacing: 0.02em">THC 0.00%</div>
-            <p style="font-size: 16px; line-height: 1.95; color: #e8e8e8; margin: 0; max-width: 480px">全ロットで第三者機関の分析を実施。成分分析書（COA）はロット番号から製品ページで確認できます。</p>
+            <p style="font-size: 16px; line-height: 1.95; color: #e8e8e8; margin: 0; max-width: 480px">全ロットで第三者機関の分析を実施。成分分析書（COA）は成分ごとに公開し、製品ページでも確認できます。</p>
           </div>
           <div style="display: flex; flex-direction: column; border-top: 1px solid rgba(232,232,232,0.16)">
             <div style="padding: 28px 0; border-bottom: 1px solid rgba(232,232,232,0.16); display: flex; gap: 28px; align-items: baseline"><span style="font-family: Jost, 'Noto Sans JP', sans-serif; font-size: 14px; font-weight: 300; letter-spacing: 0.2em; color: #e8e8e8">01</span><div><div style="font-size: 18px; font-weight: 500">第三者機関で全ロット検査</div><div style="font-size: 14px; color: #e8e8e8; margin-top: 6px">COAを製品ページで公開</div></div></div>
@@ -410,8 +410,8 @@
             </sc-for>
           </div>
           <div style="background: {{ th.panel }}; padding: 26px; border: 1px solid {{ th.line }}">
-            <div style="font-family: Jost, 'Noto Sans JP', sans-serif; font-size: 12px; letter-spacing: 0.2em; color: {{ th.accent }}; margin-bottom: 10px">COA — {{ detailLot }}</div>
-            <p style="font-size: 14px; line-height: 1.9; color: {{ th.sub }}; margin: 0 0 14px">第三者機関による分析結果を公開しています。THCは検出されていません（検出限界以下）。</p>
+            <div style="font-family: Jost, 'Noto Sans JP', sans-serif; font-size: 12px; letter-spacing: 0.2em; color: {{ th.accent }}; margin-bottom: 10px">COA（成分分析書）</div>
+            <p style="font-size: 14px; line-height: 1.9; color: {{ th.sub }}; margin: 0 0 14px">第三者機関による分析結果を、配合している成分ごとに公開しています。THCは検出されていません（検出限界以下）。</p>
             <sc-if value="{{ detailHasCoa }}" hint-placeholder-val="{{ false }}">
               <div style="display: flex; flex-direction: column; gap: 10px">
                 <sc-for list="{{ detailCoa }}" as="f" hint-placeholder-count="1">
@@ -419,7 +419,8 @@
                 </sc-for>
               </div>
             </sc-if>
-            <sc-if value="{{ detailNoCoa }}" hint-placeholder-val="{{ true }}"><span style="font-size: 13px; color: {{ th.sub }}">成分分析書は準備中です。</span></sc-if>
+            <sc-if value="{{ detailNoCoa }}" hint-placeholder-val="{{ true }}"><span style="font-size: 13px; color: {{ th.sub }}">この商品の成分の分析書は準備中です。</span></sc-if>
+            <a href="#" onClick="{{ goCoa }}" style="display: inline-block; margin-top: 14px; font-size: 13px; color: {{ th.fg }}; text-underline-offset: 4px">成分ごとのCOA一覧を見る →</a>
           </div>
           <div>
             <div style="display: flex; flex-direction: column; gap: 24px">
@@ -859,7 +860,22 @@
               </div>
             </sc-for>
           </div>
-          <div style="margin-top: 28px"><button type="button" onClick="{{ goList }}" style="border: 1px solid #e8e8e8; background: transparent; color: #e8e8e8; padding: 14px 30px; border-radius: 999px; font-family: inherit; font-size: 14px; cursor: pointer" style-hover="background:#e8e8e8;color:#1c1c1c">製品一覧からCOAを見る</button></div>
+          <div style="font-family: Jost, 'Noto Sans JP', sans-serif; font-weight: 700; font-size: 18px; letter-spacing: 0.03em; margin: 40px 0 14px; color: #e8e8e8">成分ごとの分析書</div>
+          <sc-if value="{{ coaHasGroups }}" hint-placeholder-val="{{ true }}">
+            <div style="border-top: 1px solid rgba(232,232,232,0.14)">
+              <sc-for list="{{ coaGroups }}" as="g" hint-placeholder-count="3">
+                <div style="display: grid; grid-template-columns: minmax(0, 220px) minmax(0, 1fr); gap: 20px; border-bottom: 1px solid rgba(232,232,232,0.14); padding: 18px 0">
+                  <div style="font-family: Jost, 'Noto Sans JP', sans-serif; font-weight: 500; font-size: 16px; letter-spacing: 0.06em; color: #e8e8e8">{{ g.name }}</div>
+                  <div style="display: flex; flex-direction: column; gap: 10px">
+                    <sc-for list="{{ g.files }}" as="f" hint-placeholder-count="1">
+                      <a href="#" onClick="{{ f.open }}" style="display: flex; flex-wrap: wrap; gap: 4px 12px; align-items: baseline; font-size: 14px; color: #e8e8e8; text-decoration: none"><span style="text-decoration: underline; text-underline-offset: 4px">成分分析書を見る →</span><span style="font-size: 12px; color: #e8e8e8">{{ f.meta }}</span></a>
+                    </sc-for>
+                  </div>
+                </div>
+              </sc-for>
+            </div>
+          </sc-if>
+          <sc-if value="{{ coaNoGroups }}" hint-placeholder-val="{{ false }}"><p style="font-size: 14px; line-height: 2; color: #e8e8e8; margin: 0">分析書は準備中です。</p></sc-if>
         </div>
       </sc-if>
 
@@ -1167,10 +1183,6 @@
                     <div style="font-size: 14px">{{ userDob }}</div>
                   </div>
                 </div>
-                <label style="display: flex; gap: 12px; align-items: center; cursor: pointer">
-                  <input type="checkbox" checked="{{ pfMail }}" onChange="{{ setPfMail }}" style="border-radius: 12px; accent-color: #1c1c1c" />
-                  <span style="font-size: 13px; color: #e8e8e8">新商品・再入荷のお知らせを受け取る</span>
-                </label>
                 <button type="button" onClick="{{ saveProfile }}" style="border-radius: 999px; border: none; background: #e8e8e8; color: #1c1c1c; padding: 15px; font-family: Jost, 'Noto Sans JP', sans-serif; font-weight: 700; font-size: 14px; letter-spacing: 0.04em; cursor: pointer; align-self: flex-start; padding-left: 34px; padding-right: 34px" style-hover="background:rgba(232,232,232,0.14)">{{ saveLabel }}</button>
               </div>
             </div>
@@ -1226,13 +1238,13 @@
   <div style="background: #1c1c1c; padding: 120px 32px">
     <div style="max-width: 1400px; margin: 0 auto; background: #1c1c1c; padding: clamp(32px, 5vw, 64px); display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 32px; align-items: center">
       <div style="display: flex; flex-direction: column; gap: 12px">
-        <span style="font-family: Jost, 'Noto Sans JP', sans-serif; font-size: 13px; font-weight: 400; letter-spacing: 0.32em; color: #e8e8e8">NEWSLETTER</span>
-        <div style="font-size: clamp(22px, 2.6vw, 30px); font-weight: 500; line-height: 1.5">メルマガ登録</div>
+        <span style="font-family: Jost, 'Noto Sans JP', sans-serif; font-size: 13px; font-weight: 400; letter-spacing: 0.32em; color: #e8e8e8">FOLLOW US</span>
+        <div style="font-size: clamp(22px, 2.6vw, 30px); font-weight: 500; line-height: 1.5">最新情報はLINE・Instagramで</div>
         <p style="font-size: 15px; line-height: 1.95; color: #e8e8e8; margin: 0">新作・再入荷・限定ドロップの情報をお届けします。</p>
       </div>
-      <div style="display: flex; gap: 10px; flex-wrap: wrap">
-        <input type="email" placeholder="mail@example.com" style="flex: 1 1 240px; min-width: 0; height: 58px; box-sizing: border-box; background: #272727; border: 1px solid rgba(232,232,232,0.14); color: #e8e8e8; padding: 0 24px; border-radius: 999px; font-size: 16px; font-family: inherit" style-focus="border-color:#1c1c1c;outline:none" />
-        <button type="button" onClick="{{ noop }}" style="border: none; background: #e8e8e8; color: #1c1c1c; height: 58px; padding: 0 36px; border-radius: 999px; font-family: inherit; font-size: 15px; font-weight: 500; cursor: pointer" style-hover="background:#e8e8e8">登録する</button>
+      <div style="display: flex; gap: 12px; flex-wrap: wrap">
+        <a href="https://lin.ee/wKQNPQR" target="_blank" rel="noopener" style="flex: 1 1 240px; display: flex; align-items: center; justify-content: center; gap: 10px; height: 58px; box-sizing: border-box; padding: 0 20px; white-space: nowrap; border-radius: 999px; background: #e8e8e8; color: #1c1c1c; font-size: 15px; font-weight: 500; text-decoration: none" style-hover="opacity:0.85"><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M12 4c-4.97 0-9 3.13-9 7 0 2.4 1.55 4.52 3.93 5.78L6 20l3.6-2.2c.78.13 1.58.2 2.4.2 4.97 0 9-3.13 9-7s-4.03-7-9-7z"></path></svg>LINE公式で友だち追加</a>
+        <a href="https://www.instagram.com/v_q420/" target="_blank" rel="noopener" style="flex: 1 1 240px; display: flex; align-items: center; justify-content: center; gap: 10px; height: 58px; box-sizing: border-box; padding: 0 28px; border-radius: 999px; border: 1px solid #e8e8e8; color: #e8e8e8; font-size: 15px; font-weight: 500; text-decoration: none" style-hover="background:#272727"><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><rect x="3.5" y="3.5" width="17" height="17" rx="5"></rect><circle cx="12" cy="12" r="4"></circle><circle cx="17.2" cy="6.8" r="0.6"></circle></svg>Instagramをフォロー</a>
       </div>
     </div>
   </div>
@@ -1243,6 +1255,7 @@
       <div style="display: flex; flex-direction: column; gap: 14px; font-size: 14px"><div style="font-family: Jost, 'Noto Sans JP', sans-serif; font-size: 12px; font-weight: 400; letter-spacing: 0.24em; color: #e8e8e8; margin-bottom: 6px">PRODUCTS</div><a href="#" onClick="{{ goList }}" style="color: #e8e8e8" style-hover="color:#e8e8e8">製品一覧</a><sc-for list="{{ footItems }}" as="fi" hint-placeholder-count="4"><a href="#" onClick="{{ fi.open }}" style="color: #e8e8e8" style-hover="color:#e8e8e8">{{ fi.label }}</a></sc-for></div>
       <div style="display: flex; flex-direction: column; gap: 14px; font-size: 14px"><div style="font-family: Jost, 'Noto Sans JP', sans-serif; font-size: 12px; font-weight: 400; letter-spacing: 0.24em; color: #e8e8e8; margin-bottom: 6px">SUPPORT</div><a href="#" onClick="{{ goShip }}" style="color: #e8e8e8" style-hover="color:#e8e8e8">送料・配送について</a><a href="#" onClick="{{ goFaq }}" style="color: #e8e8e8" style-hover="color:#e8e8e8">よくある質問</a><a href="#" onClick="{{ goCoa }}" style="color: #e8e8e8" style-hover="color:#e8e8e8">成分分析（COA）</a><a href="#" onClick="{{ goContact }}" style="color: #e8e8e8" style-hover="color:#e8e8e8">お問い合わせ</a></div>
       <div style="display: flex; flex-direction: column; gap: 14px; font-size: 14px"><div style="font-family: Jost, 'Noto Sans JP', sans-serif; font-size: 12px; font-weight: 400; letter-spacing: 0.24em; color: #e8e8e8; margin-bottom: 6px">COMPANY</div><a href="#" onClick="{{ goTokusho }}" style="color: #e8e8e8" style-hover="color:#e8e8e8">特定商取引法に基づく表記</a><a href="#" onClick="{{ goPrivacy }}" style="color: #e8e8e8" style-hover="color:#e8e8e8">個人情報の取り扱い</a><a href="#" onClick="{{ goTerms }}" style="color: #e8e8e8" style-hover="color:#e8e8e8">利用規約</a><a href="#" onClick="{{ goCompany }}" style="color: #e8e8e8" style-hover="color:#e8e8e8">会社概要</a></div>
+      <div style="display: flex; flex-direction: column; gap: 14px; font-size: 14px"><div style="font-family: Jost, 'Noto Sans JP', sans-serif; font-size: 12px; font-weight: 400; letter-spacing: 0.24em; color: #e8e8e8; margin-bottom: 6px">FOLLOW</div><a href="https://lin.ee/wKQNPQR" target="_blank" rel="noopener" style="color: #e8e8e8" style-hover="text-decoration:underline">LINE公式アカウント</a><a href="https://www.instagram.com/v_q420/" target="_blank" rel="noopener" style="color: #e8e8e8" style-hover="text-decoration:underline">Instagram（@v_q420）</a></div>
     </div>
     <div style="max-width: 1400px; margin: 64px auto 0; border-top: 1px solid rgba(232,232,232,0.12); padding-top: 28px; display: flex; gap: 18px; flex-wrap: wrap; justify-content: space-between; font-size: 13px; color: #e8e8e8"><span>© 2026 v_Q</span><span>20歳未満の方はご購入いただけません</span></div>
   </footer>
@@ -1256,6 +1269,10 @@
 </x-dc>
 <script type="text/x-dc" data-dc-script data-props="{&quot;ageGate&quot;:{&quot;editor&quot;:&quot;boolean&quot;,&quot;default&quot;:true,&quot;tsType&quot;:&quot;boolean&quot;,&quot;section&quot;:&quot;Behavior&quot;},&quot;showRanking&quot;:{&quot;editor&quot;:&quot;boolean&quot;,&quot;default&quot;:true,&quot;tsType&quot;:&quot;boolean&quot;,&quot;section&quot;:&quot;Sections&quot;},&quot;freeShipThreshold&quot;:{&quot;editor&quot;:&quot;int&quot;,&quot;default&quot;:8000,&quot;min&quot;:3000,&quot;max&quot;:20000,&quot;step&quot;:500,&quot;unit&quot;:&quot;円&quot;,&quot;tsType&quot;:&quot;number&quot;,&quot;section&quot;:&quot;Behavior&quot;},&quot;shopName&quot;:{&quot;editor&quot;:&quot;text&quot;,&quot;default&quot;:&quot;v_Q&quot;,&quot;tsType&quot;:&quot;string&quot;,&quot;section&quot;:&quot;Brand&quot;},&quot;adminSim&quot;:{&quot;editor&quot;:&quot;boolean&quot;,&quot;default&quot;:false,&quot;tsType&quot;:&quot;boolean&quot;,&quot;label&quot;:&quot;管理サイト操作デモを表示&quot;,&quot;section&quot;:&quot;デモ&quot;}}">
 const YEN = n => n.toLocaleString('ja-JP');
+// COA（成分分析書）は成分ごと。成分名をそろえて（全角→半角・大文字・空白なし）商品の「配合」と照らし合わせる
+const ingKey = v => { let t = String(v || ''); try { t = t.normalize('NFKC'); } catch (e) {} return t.toUpperCase().replace(/\s+/g, ''); };
+const ingsOf = p => { const sp = (p && p.specs) || [], row = sp.find(r => r[0] === '配合') || sp.find(r => r[0] === '表記'); if (!row) return [];
+  return String(row[1] || '').split(/[\/／・、,，]/).map(t => t.replace(/[0-9.．]+\s*[%％]/g, '').replace(/配合|など|ほか/g, '').trim()).filter(Boolean); };
 // 割引（管理画面の discountType / discountValue）：'yen' = 円引き、'pct' = ％引き。割引後の税込価格を返す
 const discPrice = (price, type, val) => { price = Number(price) || 0; val = Number(val) || 0;
   if (type === 'sale' && val > 0 && val < price) return val;
@@ -2132,10 +2149,14 @@ class Component extends DCLogic {
         { k: 'お支払い方法', v: (TOKUSHO.find(r => r.k === 'お支払い方法') || {}).v || '' },
         { k: '年齢確認', v: (TOKUSHO.find(r => r.k === '年齢制限') || {}).v || '' }
       ],
+      coaGroups: (() => { const m = {}; (s.coa || []).filter(c => c.chunks && c.ingredient).forEach(c => { const k = ingKey(c.ingredient); (m[k] = m[k] || { name: k, list: [] }).list.push(c); });
+        return Object.keys(m).sort().map(k => ({ name: m[k].name, files: m[k].list.sort((x, y) => String(y.date || '').localeCompare(String(x.date || ''))).map(c => ({
+          meta: [c.lot, c.date && c.date !== '—' ? c.date : '', c.lab && c.lab !== '—' ? c.lab : ''].filter(Boolean).join(' / '), open: e => { if (e) e.preventDefault(); this.openCoa(c); } })) })); })(),
+      coaHasGroups: (s.coa || []).some(c => c.chunks && c.ingredient), coaNoGroups: !(s.coa || []).some(c => c.chunks && c.ingredient),
       supCoaRows: [
         { k: '分析の実施', v: '全ロットで第三者機関の分析を実施しています。' },
         { k: 'THC', v: '検出限界以下（0.00%）であることを確認しています。' },
-        { k: 'COAの確認方法', v: '成分分析書（COA）は、ロット番号から各製品ページで確認できます。' }
+        { k: 'COAの確認方法', v: '成分分析書（COA）は成分ごとに公開しています。下の一覧から成分を選んでご確認ください。各製品ページでも、その製品に配合している成分の分析書を確認できます。' }
       ],
       cfName: cf.name, cfEmail: cf.email, cfOrder: cf.order, cfBody: cf.body,
       setCfName: e => this.cfSet('name', e.target.value), setCfEmail: e => this.cfSet('email', e.target.value),
@@ -2308,7 +2329,7 @@ class Component extends DCLogic {
       genreTiles: GROUPS.filter(g => g.key !== 'ALL' && shown(g)).map(g => ({ label: g.label, img: (PRODUCTS.find(x => inGroup(x, g.key)) || {}).img || (g.img && g.img.indexOf('/') >= 0 ? g.img : IMG(g.img || 'hero-lineup')), isRef: g.key === 'REF', count: PRODUCTS.filter(x => inGroup(x, g.key)).length + ' ITEMS', open: () => { this.setState({ filter: g.key }); this.go('list'); } })),
       faqs: [
         ['購入するにはどうすればいいですか？', '会員登録（生年月日による年齢確認）のうえ、ログインしてご購入いただけます。'],
-        ['THCは含まれていますか？', '全ロットで第三者機関の分析を実施しており、THCは検出限界以下です。成分分析書（COA）は商品ページで確認できます。'],
+        ['THCは含まれていますか？', '全ロットで第三者機関の分析を実施しており、THCは検出限界以下です。成分分析書（COA）は成分ごとに公開しており、「成分分析（COA）」のページや各商品ページで確認できます。'],
         ['送料と発送について教えてください。', '全国一律 ¥550、¥' + YEN(threshold) + ' 以上で送料無料です。ご注文（銀行振込の場合はご入金確認）から3営業日以内に発送いたします。']
       ].map(([q, a], i) => ({ q, a, open: s.faq === i, icon: s.faq === i ? '−' : '+', iconBg: s.faq === i ? '#1c1c1c' : '#e8e8e8', iconFg: s.faq === i ? '#e8e8e8' : '#1c1c1c', toggle: () => this.setState({ faq: s.faq === i ? -1 : i }) })),
       activeCat: (GROUPS.find(g => g.key === fk) || GROUPS[0]).label,
@@ -2333,11 +2354,13 @@ class Component extends DCLogic {
     };
 
     if (p) {
-      const coaOf = (s.coa || []).filter(c => c.productId === p.id && c.chunks).sort((x, y) => String(y.date || '').localeCompare(String(x.date || ''))).slice(0, 10);
+      const myIngs = ingsOf(p).map(ingKey);
+      const coaOf = (s.coa || []).filter(c => c.chunks && (c.ingredient ? myIngs.indexOf(ingKey(c.ingredient)) >= 0 : c.productId === p.id))
+        .sort((x, y) => (myIngs.indexOf(ingKey(x.ingredient)) - myIngs.indexOf(ingKey(y.ingredient))) || String(y.date || '').localeCompare(String(x.date || ''))).slice(0, 20);
       Object.assign(v, {
         detailCat: p.cat, detailSku: p.sku, detailName: p.name, detailNameJa: p.nameJa,
         detailPrice: p.preview ? 'COMING SOON' : '¥' + YEN(p.price), detailTax: p.preview ? '' : '税込', detailBody: p.body, detailSlot: p.slot, detailLot: (coaOf[0] && coaOf[0].lot) || p.lot,
-        detailCoa: coaOf.map((c, i) => ({ label: '成分分析書を見る' + (coaOf.length > 1 ? '（' + (i + 1) + '）' : '') + ' →', meta: [c.lot, c.date && c.date !== '—' ? c.date : ''].filter(Boolean).join(' / '), open: e => { if (e) e.preventDefault(); this.openCoa(c); } })),
+        detailCoa: coaOf.map((c, i) => ({ label: (c.ingredient ? ingKey(c.ingredient) + ' の' : '') + '成分分析書を見る →', meta: [c.lot, c.date && c.date !== '—' ? c.date : ''].filter(Boolean).join(' / '), open: e => { if (e) e.preventDefault(); this.openCoa(c); } })),
         detailHasCoa: coaOf.length > 0, detailNoCoa: coaOf.length === 0,
         detailWas: p.was ? '¥' + YEN(p.was) : '', detailHasOff: !p.preview && !!offOf(p), detailOff: saleTag(p), detailSave: offOf(p) ? '¥' + YEN(p.was - p.price) + ' おトク' : '', detailSaveFg: (THEME[p.theme || p.cat] || THEME.DAY).light ? '#ff6b5e' : '#b42318', detailStock: p.preview ? '発売日はお知らせでご案内します' : this.stockOf(p.id) > 0 ? (this.stockOf(p.id) < 10 ? '残り ' + this.stockOf(p.id) + '個' : '在庫あり') : '在庫切れ',
         addLabel: p.preview ? '近日発売' : this.stockOf(p.id) > 0 ? 'カートに入れる' : '在庫切れ', addOpacity: this.stockOf(p.id) > 0 ? '1' : '0.4', addCursor: this.stockOf(p.id) > 0 ? 'pointer' : 'not-allowed',
