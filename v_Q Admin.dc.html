@@ -917,10 +917,19 @@ class Component extends DCLogic {
       this.setState({ auth: true, loggingIn: false, err: '', pw: '' });
     }).catch(e => this.setState({ loggingIn: false, err: F.msg(e) }));
   }
+  // 商品ごとの注文個数（キャンセル・期限切れ・返金を除く）を商品データの sold に保存する。ストアのトップの「PICK UP」の入れ替えに使う
+  queueSold() { clearTimeout(this.soldT); this.soldT = setTimeout(() => this.syncSold(), 1500); }
+  syncSold() {
+    const s = this.state, F = window.VQFire; if (!s.fireOn || !F || !F.saveProduct || !s.products.length) return;
+    const n = {};
+    (s.orders || []).forEach(o => { if (['cancelled', 'expired', 'refunded'].indexOf(o.payStatus) >= 0) return;
+      (o.lines || []).forEach(l => { if (l && l.id) n[l.id] = (n[l.id] || 0) + (Number(l.qty) || 0); }); });
+    s.products.forEach(p => { const v = n[p.id] || 0; if (v !== (p.sold || 0)) F.saveProduct(p.id, { sold: v }).catch(e => console.warn('[sold]', p.id, e && (e.code || e))); });
+  }
   componentDidMount() {
     const start = () => { if (!VQO()) return setTimeout(start, 100);
       this.setState({ orders: VQO().load() });
-      this.unsub = VQO().subscribe(list => this.setState({ orders: list })); };
+      this.unsub = VQO().subscribe(list => this.setState({ orders: list }, () => this.queueSold())); };
     start();
     try { const v = JSON.parse(localStorage.getItem('vq_shipcfg')); if (v) this.setState({ shipCfg: Object.assign({}, SHIP_DEFAULT, v) }); } catch (e) {}
     if (window.VQLoyalty) this.unL = window.VQLoyalty.subscribe(() => this.forceUpdate());
@@ -941,7 +950,7 @@ class Component extends DCLogic {
     const ymd = d => d.getFullYear() + '/' + String(d.getMonth() + 1).padStart(2, '0') + '/' + String(d.getDate()).padStart(2, '0');
     this.unP = F.subscribeProducts(list => {
       this.setState({ fireEmpty: list.length === 0, fireLoaded: true });
-      this.setState({ products: list.sort((x, y) => (x.sort || 0) - (y.sort || 0)).map(p => ({ id: p.id, name: p.name, sku: p.sku, price: p.price, stock: p.stock, pub: p.published !== false, img: p.img || '', heroImg: p.heroImg || '', category: p.category || 'cbd', body: p.body || '', specs: p.specs || '', notes: p.notes || '', discountType: p.discountType || '', discountValue: Number(p.discountValue) || 0 })) });
+      this.setState({ products: list.sort((x, y) => (x.sort || 0) - (y.sort || 0)).map(p => ({ id: p.id, name: p.name, sku: p.sku, price: p.price, stock: p.stock, pub: p.published !== false, img: p.img || '', heroImg: p.heroImg || '', category: p.category || 'cbd', body: p.body || '', specs: p.specs || '', notes: p.notes || '', discountType: p.discountType || '', discountValue: Number(p.discountValue) || 0, sold: Number(p.sold) || 0 })) }, () => this.queueSold());
     }, e => this.setState({ fireErr: e.code || String(e) }));
     if (this.unSet) this.unSet();
     this.unSet = F.subscribeSettings(st => { if (st) this.setState({ storeSettings: st }); if (st && st.mail && !this.mailDirty) this.setState({ mail: Object.assign({ enabled: false, serviceId: '', templateId: '', publicKey: '' }, st.mail, { serviceId: (st.mail && st.mail.serviceId) || 'service_x3zi1c8', publicKey: (st.mail && st.mail.publicKey) || 'Nx-xtwcYU3kD_5Asi', templateId: (st.mail && st.mail.templateId) || 'template_s1op5rw', contactTemplateId: (st.mail && st.mail.contactTemplateId) || 'template_50xdkqg' }) }); if (st && st.shipping) this.setState({ shipCfg: Object.assign({}, SHIP_DEFAULT, st.shipping) }); }, e => this.setState({ fireErr: e.code || String(e) }));

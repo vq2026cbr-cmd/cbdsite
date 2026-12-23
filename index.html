@@ -236,7 +236,7 @@
           <div class="vq-swipe" style="display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 300px), 1fr)); gap: 28px">
             <sc-for list="{{ genreTiles }}" as="g" hint-placeholder-count="4">
               <button type="button" onClick="{{ g.open }}" style="position: relative; border: none; padding: 0; cursor: pointer; font-family: inherit; aspect-ratio: 1 / 1; border-radius: 12px; overflow: hidden; background-color: #c9c6c1; background-image: url('{{ g.img }}'); background-size: cover; background-position: center; color: #e8e8e8; transition: transform 300ms" style-hover="transform:translateY(-2px)">
-                <span style="position: absolute; inset: 0; background: rgba(0,0,0,0.38)"></span>
+                <span style="position: absolute; inset: 0; background: rgba(0,0,0,0.58)"></span>
                 <span style="position: absolute; inset: 0; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 12px; padding: 24px; text-align: center">
                   <sc-if value="{{ g.isRef }}" hint-placeholder-val="{{ false }}"><svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><rect x="5" y="11" width="14" height="10" rx="1"></rect><path d="M8 11V8a4 4 0 0 1 8 0v3"></path></svg></sc-if>
                   <span style="font-size: clamp(30px, 3.4vw, 48px); font-weight: 700; line-height: 1.2; text-shadow: 0 2px 16px rgba(0,0,0,0.35)">{{ g.label }}</span>
@@ -250,12 +250,21 @@
       </div>
 
       <div style="max-width: 1400px; margin: 0 auto; padding: 120px 32px 0">
-        <div class="vq-swipe" style="display: grid; grid-template-columns: repeat(auto-fit, minmax(320px, 1fr)); gap: 16px">
-          <sc-for list="{{ features }}" as="f" hint-placeholder-count="2">
-          <div style="position: relative; min-height: 520px; background-color: #272727; background-image: linear-gradient(180deg, rgba(28,28,28,0) 40%, rgba(28,28,28,0.85) 100%), url('{{ f.img }}'); background-size: cover; background-position: center; color: #e8e8e8; display: flex; flex-direction: column; justify-content: flex-end; padding: 40px; gap: 14px">
-            <span style="font-family: Jost, 'Noto Sans JP', sans-serif; font-size: 13px; font-weight: 400; letter-spacing: 0.32em; color: #e8e8e8">{{ f.label }}</span>
-            <div style="font-size: clamp(24px, 2.6vw, 32px); font-weight: 500; line-height: 1.5">{{ f.jp }}</div>
-            <div><button type="button" onClick="{{ f.open }}" style="border: none; background: transparent; color: #e8e8e8; box-shadow: inset 0 0 0 1px rgba(232,232,232,0.7); padding: 18px 40px; border-radius: 999px; font-family: inherit; font-size: 15px; font-weight: 500; letter-spacing: 0.06em; cursor: pointer; display: inline-flex; align-items: center; justify-content: center; gap: 12px; transition: background 200ms" style-hover="background:#e8e8e8;color:#1c1c1c">詳しく見る</button></div>
+        <div style="display: flex; align-items: flex-end; justify-content: space-between; gap: 16px; flex-wrap: wrap; margin-bottom: 28px">
+          <div style="display: flex; flex-direction: column; gap: 10px"><span style="font-family: Jost, 'Noto Sans JP', sans-serif; font-size: 13px; font-weight: 400; letter-spacing: 0.32em; color: #e8e8e8">PICK UP</span><h2 style="font-size: clamp(26px, 3vw, 40px); font-weight: 700; line-height: 1.3; margin: 0">注目のアイテム</h2></div>
+          <sc-if value="{{ featMore }}" hint-placeholder-val="{{ true }}"><button type="button" onClick="{{ goList }}" style="border: 1px solid #e8e8e8; background: transparent; color: #e8e8e8; padding: 12px 26px; border-radius: 999px; font-family: inherit; font-size: 14px; cursor: pointer" style-hover="background:#e8e8e8;color:#1c1c1c">もっと見る（全{{ featTotal }}商品）</button></sc-if>
+        </div>
+        <div class="vq-swipe" style="display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 16px">
+          <sc-for list="{{ features }}" as="f" hint-placeholder-count="4">
+          <div style="display: flex; flex-direction: column; background: #272727; color: #e8e8e8">
+            <button type="button" onClick="{{ f.open }}" aria-label="{{ f.label }}" style="display: block; border: none; padding: 0; cursor: pointer; width: 100%; aspect-ratio: 1 / 1; background-color: #1c1c1c; background-image: url('{{ f.img }}'); background-size: cover; background-position: center"></button>
+            <div style="display: flex; flex-direction: column; gap: 10px; padding: 22px 22px 26px; flex: 1">
+              <sc-if value="{{ f.hasTag }}" hint-placeholder-val="{{ true }}"><span style="align-self: flex-start; border: 1px solid #e8e8e8; color: #e8e8e8; font-size: 11px; letter-spacing: 0.1em; padding: 3px 10px; border-radius: 999px">{{ f.tag }}</span></sc-if>
+              <span style="font-family: Jost, 'Noto Sans JP', sans-serif; font-size: 13px; font-weight: 400; letter-spacing: 0.24em; color: #e8e8e8; line-height: 1.6">{{ f.label }}</span>
+              <div style="font-size: 17px; font-weight: 500; line-height: 1.6; color: #e8e8e8">{{ f.jp }}</div>
+              <div style="font-size: 18px; font-weight: 500; color: #e8e8e8">{{ f.price }}</div>
+              <div style="margin-top: auto; padding-top: 6px"><button type="button" onClick="{{ f.open }}" style="border: none; background: transparent; color: #e8e8e8; box-shadow: inset 0 0 0 1px rgba(232,232,232,0.7); padding: 13px 30px; border-radius: 999px; font-family: inherit; font-size: 14px; font-weight: 500; letter-spacing: 0.06em; cursor: pointer" style-hover="background:#e8e8e8;color:#1c1c1c">詳しく見る</button></div>
+            </div>
           </div>
           </sc-for>
         </div>
@@ -1508,6 +1517,7 @@ const syncProducts = list => {
     // トップの大きな画像（管理画面の「トップ画像」）
     const himg = typeof d.heroImg === 'string' ? d.heroImg.trim() : '';
     p.heroImg = himg && /^(https?:|data:|blob:|\.?\/?assets\/)/.test(himg) ? safeImg(himg) : '';
+    p.sold = Number(d.sold) || 0; // 注文個数（管理画面が集計）
     if (d.name && p.isNew && p.rank === 99) p.name = d.name; if (typeof d.body === 'string' && d.body.trim()) p.body = d.body;
     if (typeof d.specs === 'string' && d.specs.trim()) p.specs = d.specs.split('\n').map(l => l.trim()).filter(Boolean).map(l => { const i = l.search(/[：:]/); return i > 0 ? [l.slice(0, i).trim(), l.slice(i + 1).trim()] : ['', l]; });
     if (typeof d.specs === 'string' && d.specs.trim()) { const mix = (p.specs || []).find(r => r[0] === '配合'); if (mix) p.spec = mix[1]; }
@@ -2312,7 +2322,13 @@ class Component extends DCLogic {
       vibeLine: homeItems().length ? homeItems().slice(0, 8).map(shortName).join('、') + '。' + (homeItems().length > 1 ? homeItems().length + 'つの v_Q から、あなたの1本を。' : '') : '新しい v_Q を準備しています。',
       tickerItems: (() => { const a = ['v_Q'].concat(homeItems().slice(0, 8).map(shortName), ['20歳以上の方のみご購入いただけます', '¥8,000以上で送料無料']); return a.concat(a); })(),
       bandItems: (() => { const a = homeItems().slice(0, 8).map(shortName); const b = a.length ? a : ['v_Q']; return b.concat(b, b, b).slice(0, Math.max(8, b.length * 2)); })(),
-      features: homeItems().slice(0, 2).map(p => ({ img: p.img, label: 'v_Q ' + shortName(p) + (subName(p) ? ' / ' + subName(p) : ''), jp: firstLine(p.body), open: () => this.openProduct(p.id) })),
+      // トップの「PICK UP」：注文個数の多い2つ＋少ない2つ（商品が4つ以下ならすべて）。注文個数は管理画面が商品データの sold に入れる
+      features: (() => { const all = homeItems().filter(p => !p.preview), sold = p => Number(p.sold) || 0, bySort = (a, b) => (a.sort ?? 999) - (b.sort ?? 999);
+        const top = all.slice().sort((a, b) => sold(b) - sold(a) || bySort(a, b));
+        const picks = top.length <= 4 ? top : top.slice(0, 2).concat(top.slice(2).sort((a, b) => sold(a) - sold(b) || bySort(a, b)).slice(0, 2));
+        return picks.map((p, i) => ({ img: p.img, label: 'v_Q ' + shortName(p) + (subName(p) ? ' / ' + subName(p) : ''), jp: firstLine(p.body), price: '¥' + YEN(p.price) + ' 税込',
+          tag: i < 2 && sold(p) > 0 && top.length > 4 ? '人気' : '', hasTag: i < 2 && sold(p) > 0 && top.length > 4, open: () => this.openProduct(p.id) })); })(),
+      featMore: homeItems().filter(p => !p.preview).length > 4, featTotal: homeItems().filter(p => !p.preview).length,
       footItems: homeItems().slice(0, 6).map(p => ({ label: shortName(p), open: e => { if (e) e.preventDefault(); this.openProduct(p.id); } })),
       goDay: e => { if (e) e.preventDefault(); this.openLineup('RISE'); },
       goNight: e => { if (e) e.preventDefault(); this.openLineup('VANQUISH'); },
