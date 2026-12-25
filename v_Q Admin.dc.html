@@ -1385,7 +1385,12 @@ class Component extends DCLogic {
     const nav = NAV.find(n => n.key === s.page) || NAV[0];
     const pByid = id => s.products.find(p => p.id === id);
     const pd = o => { if (o.createdAt && o.createdAt.toDate) return o.createdAt.toDate(); const m = /(\d+)年(\d+)月(\d+)日/.exec(o.date || ''); return m ? new Date(+m[1], m[2] - 1, +m[3]) : null; };
-    const net = o => o.payStatus === 'refunded' ? Math.max(0, (o.total || 0) - (o.refundAmount != null ? o.refundAmount : (o.total || 0))) : (o.total || 0);
+    // 売上は実際に請求した額（クーポン・ポイントを引いたあとの支払い合計、送料込み）で数える。返金した分は差し引く
+    const priceOf = id => { const p = s.products.find(x => x.id === id); return p ? Number(p.price) || 0 : 0; };
+    const lineAmt = l => (Number(l.price) || priceOf(l.id)) * (Number(l.qty) || 0);
+    const billed = o => { if (o.total != null && o.total !== '' && !isNaN(Number(o.total))) return Number(o.total);
+      const sub = (o.lines || []).reduce((n, l) => n + lineAmt(l), 0); return Math.max(0, sub - (Number(o.couponDiscount) || 0) - (Number(o.pointsUsed) || 0)) + (Number(o.shippingFee) || 0); };
+    const net = o => o.payStatus === 'refunded' ? Math.max(0, billed(o) - (o.refundAmount != null ? Number(o.refundAmount) || 0 : billed(o))) : billed(o);
     const paid = s.orders.filter(o => o.payStatus === 'paid' || o.payStatus === 'refunded').map(o => ({ o: o, d: pd(o), v: net(o) })).filter(x => x.d && (x.v > 0 || x.o.payStatus === 'paid'));
     const now = new Date(), ym = d => d.getFullYear() + '/' + String(d.getMonth() + 1).padStart(2, '0');
     const sum = l => l.reduce((n, x) => n + x.v, 0);
@@ -1400,10 +1405,11 @@ class Component extends DCLogic {
     const daily = Array.from({ length: 14 }, (_, i) => { const d = new Date(now.getFullYear(), now.getMonth(), now.getDate() - 13 + i);
       return { d: d, v: sum(paid.filter(x => dayKey(x.d) === dayKey(d))) }; });
     const max = Math.max(1, ...daily.map(x => x.v));
-    const priceOf = id => { const p = s.products.find(x => x.id === id); return p ? Number(p.price) || 0 : 0; };
     const nameOf = id => { const p = s.products.find(x => x.id === id); return p ? p.name : id; };
     const mixMap = {};
-    paid.filter(x => ym(x.d) === cur.month).forEach(x => (x.o.lines || []).forEach(l => { mixMap[l.id] = (mixMap[l.id] || 0) + priceOf(l.id) * l.qty; }));
+    // 商品別：請求した商品代金（送料を除く）を、各商品の定価の割合で分ける（クーポンの割引分は入れない）
+    paid.filter(x => ym(x.d) === cur.month).forEach(x => { const ls = x.o.lines || [], goods = ls.reduce((n, l) => n + lineAmt(l), 0), pay = Math.max(0, x.v - (Number(x.o.shippingFee) || 0));
+      ls.forEach(l => { mixMap[l.id] = (mixMap[l.id] || 0) + (goods ? Math.round(lineAmt(l) / goods * pay) : 0); }); });
     const mixList = Object.keys(mixMap).map(id => ({ id: id, amt: mixMap[id] })).sort((p, q) => q.amt - p.amt);
     const mixTot = mixList.reduce((n, x) => n + x.amt, 0) || 1;
     const diff = (c, p) => p ? (c >= p ? '+' : '') + Math.round((c - p) / p * 100) + '%' : '—';
@@ -1600,7 +1606,7 @@ class Component extends DCLogic {
         ciLabel: canIssue ? '可' : '不可', ciFg: canIssue ? '#1a6b3c' : '#9ca3af', ciBd: canIssue ? '#bcd9c6' : '#e0e2e6',
         toggleIssue: () => s.fireOn ? window.VQFire.setMemberCanIssue(c.id, !canIssue).catch(e => this.setState({ fireErr: e.code || String(e) }))
           : this.setState(st => ({ customers: st.customers.map(x => x.id === c.id ? Object.assign({}, x, { canIssue: !canIssue }) : x) })), shortId: c.id.length > 12 ? c.id.slice(0, 8) + '…' : c.id, name: c.name, email: c.email, code: c.code, invitedBy: c.invitedBy,
-        orders: mine ? mine.length : c.orders, ltv: YEN(mine ? mine.reduce((n, o) => n + (o.total || 0), 0) : c.ltv),
+        orders: mine ? mine.length : c.orders, ltv: YEN(mine ? mine.filter(o => o.payStatus === 'paid' || o.payStatus === 'refunded').reduce((n, o) => n + net(o), 0) : c.ltv),
         state: c.status === 'withdrawn' ? '退会' : c.active ? '有効' : '停止中',
         bd: c.active ? '#1a6b3c' : '#f0c2c2', bg: c.active ? '#e8f3ec' : '#fdeeee', fg: c.active ? '#1a6b3c' : '#a32222',
         toggle: () => s.fireOn ? window.VQFire.setMemberStatus(c.id, c.active ? 'suspended' : 'active').catch(e => this.setState({ fireErr: e.code || String(e) }))
